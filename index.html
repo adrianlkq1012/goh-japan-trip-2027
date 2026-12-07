@@ -212,7 +212,7 @@ function drawWeather(d){
     const t = w.t, tips = [];
     if (w.lo <= 0) tips.push("below freezing at night: warm layers, gloves");
     if (t[3] >= 10) tips.push("snow on " + t[3] + "% of days");
-    txt = "<b>Typical early Feb · " + area + "</b><br>Rain or snow on about " + t[2] + "% of days" + (tips.length ? " · " + tips.join(" · ") : "") + ". The real forecast shows about 2 weeks before.";
+    txt = "<b>Typical early Feb · " + area + "</b><br>" + (t[3] ? "Rain or snow" : "Rain") + " on about " + t[2] + "% of days" + (tips.length ? " · " + tips.join(" · ") : "") + ". The real forecast shows about 2 weeks before.";
   }
   box.innerHTML = '<div class="wx"><div class="ic">' + w.icon + '</div><div class="tp">' + w.hi + '°<span> / ' + w.lo + '°</span></div><div class="ds">' + txt + "</div></div>";
 }
