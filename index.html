@@ -129,7 +129,10 @@ async function load(){
     const [d, s] = await Promise.all(["Days","Stops"].map(t => fetch(csvUrl(t)).then(r => { if (!r.ok) throw r.status; return r.text(); })));
     const data = {days: parseCSV(d), stops: parseCSV(s), at: Date.now()};
     if (!data.days.length) throw "empty";
+    const prev = JSON.parse(localStorage.getItem("gjt27") || "null");
     localStorage.setItem("gjt27", JSON.stringify(data));
+    // Coming back to the tab (e.g. from Google Maps): only redraw if the plan actually changed
+    if (DAYS.length && prev && JSON.stringify([prev.days, prev.stops]) === JSON.stringify([data.days, data.stops])){ upNext(); return false; }
     build(data, false);
   } catch (e) {
     const c = localStorage.getItem("gjt27");
