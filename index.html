@@ -62,6 +62,10 @@ body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system
 .more img{width:100%;height:200px;object-fit:cover;display:block;background:var(--line)}
 .more .body{padding:12px}
 .more p{margin:0 0 10px;font-size:14px;white-space:pre-line}
+.stay{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;background:var(--line);color:var(--text);margin:3px 0 0 4px;font-weight:600}
+.timing{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.timing span{flex:1 1 0;min-width:84px;background:var(--blue-bg);border-radius:12px;padding:8px 10px;font-size:12px;color:var(--muted)}
+.timing b{display:block;font-size:16px;color:var(--text);font-variant-numeric:tabular-nums}
 .food{background:var(--blue-bg);border-radius:12px;padding:10px 12px;margin:0 0 10px;font-size:13px}
 .food h4{margin:0 0 6px;font-size:13px;color:var(--blue)}
 .food div{display:grid;grid-template-columns:78px 1fr;gap:8px;padding:3px 0;border-top:1px solid var(--line)}
@@ -148,6 +152,11 @@ function gallery(imgs, caps, alt){
 }
 const photo = p => !p ? "" : /^https?:\/\//.test(p) ? p : "photos/" + p.replace(/\.jpe?g$/i, "") + ".jpg";
 const dir = (b, mode, a) => "https://www.google.com/maps/dir/?api=1" + (a ? "&origin=" + a.lat + "," + a.lng : "") + "&destination=" + b.lat + "," + b.lng + "&travelmode=" + mode;
+const toMin = t => { const m = /^(\d{1,2}):(\d{2})$/.exec(t || ""); return m ? +m[1] * 60 + +m[2] : null; };
+const hhmm = n => String(Math.floor(n / 60) % 24).padStart(2, "0") + ":" + String(n % 60).padStart(2, "0");
+const stayMin = s => { const v = parseInt(s["Stay (min)"], 10); return isNaN(v) ? null : v; };
+const leaveAt = s => { const a = toMin(s.Time), v = stayMin(s); return a != null && v != null ? a + v : null; };
+const dur = n => n >= 60 ? Math.floor(n / 60) + " h" + (n % 60 ? " " + (n % 60) + " min" : "") : n + " min";
 const short = n => n.split(/[,:]/)[0].trim();
 const fmtDate = iso => new Date(iso + "T12:00:00Z").toLocaleDateString("en-GB", {weekday:"short", day:"numeric", month:"short", timeZone:"UTC"});
 const WMO = c => c === 0 ? ["☀️","Clear"] : c <= 2 ? ["🌤️","Mostly sunny"] : c === 3 ? ["☁️","Cloudy"] : c <= 48 ? ["🌫️","Fog"] : c <= 57 ? ["🌦️","Drizzle"] : c <= 67 ? ["🌧️","Rain"] : c <= 77 ? ["🌨️","Snow"] : c <= 82 ? ["🌧️","Showers"] : c <= 86 ? ["🌨️","Snow showers"] : ["⛈️","Thunderstorms"];
@@ -292,7 +301,10 @@ function show(i, initial){
       (os.length ? os : [null]).forEach(o => {
         const l = document.createElement("a"); l.className = "leg"; l.target = "_blank"; l.rel = "noopener";
         l.href = dir(o || s, m, from);
-        l.innerHTML = o ? icon + " " + verb + " to " + esc(o.label) + " from " + esc(short(prev.Place)) + " <b>›</b>"
+        const lv = leaveAt(prev), ar = toMin(s.Time), go = lv != null && ar != null && ar >= lv ? ar - lv : null;
+        const when = lv != null ? "Leave " + esc(short(prev.Place)) + " at " + hhmm(lv) + (go != null ? " · about " + dur(go) + " " + (m === "driving" ? "drive" : m === "walking" ? "walk" : "by train") : "") + " → " : "";
+        l.innerHTML = when ? icon + " " + when + (o ? esc(o.label) : esc(short(s.Place))) + " <b>›</b>"
+          : o ? icon + " " + verb + " to " + esc(o.label) + " from " + esc(short(prev.Place)) + " <b>›</b>"
           : (m === "driving" ? "🚗 Driving route" : m === "walking" ? "🚶 Walking route" : "🚇 Train route") + " · " + esc(short(prev.Place)) + " → " + esc(short(s.Place)) + " <b>›</b>";
         list.appendChild(l);
       });
@@ -302,8 +314,8 @@ function show(i, initial){
     const alt = m === "driving" ? "transit" : "driving";
     el.innerHTML =
       '<button class="row" aria-expanded="false">' + (img ? '<img class="thumb" loading="lazy" src="' + esc(img) + '" alt="">' : '<div class="ph">📍</div>') +
-      '<div style="flex:1;min-width:0"><div class="time"><span class="n">' + (k+1) + "</span>" + esc(s.Time) + '</div><div class="name">' + esc(s.Place) + "</div>" + (s.Tag ? '<span class="tag">' + esc(s.Tag) + "</span>" : "") + '</div><div class="chev">⌄</div></button>' +
-      '<div class="more">' + gallery(imgs, os.map(o => o.label), s.Place) + '<div class="body">' + (s.Note ? "<p>" + esc(s.Note) + "</p>" : "") + foodBox(s.Food) + '<div class="btns">' +
+      '<div style="flex:1;min-width:0"><div class="time"><span class="n">' + (k+1) + "</span>" + esc(s.Time) + (leaveAt(s) != null && stayMin(s) > 0 ? " – " + hhmm(leaveAt(s)) : "") + '</div><div class="name">' + esc(s.Place) + "</div>" + (s.Tag ? '<span class="tag">' + esc(s.Tag) + "</span>" : "") + (stayMin(s) > 0 ? '<span class="stay">⏱ ' + dur(stayMin(s)) + "</span>" : "") + '</div><div class="chev">⌄</div></button>' +
+      '<div class="more">' + gallery(imgs, os.map(o => o.label), s.Place) + '<div class="body">' + (stayMin(s) != null && toMin(s.Time) != null ? '<div class="timing">' + (stayMin(s) > 0 ? "<span>Arrive<b>" + esc(s.Time) + "</b></span><span>Spend about<b>" + dur(stayMin(s)) + "</b></span><span>Leave by<b>" + hhmm(leaveAt(s)) + "</b></span>" : "<span>Leave at<b>" + esc(s.Time) + "</b></span>") + "</div>" : "") + (s.Note ? "<p>" + esc(s.Note) + "</p>" : "") + foodBox(s.Food) + '<div class="btns">' +
       (prev ? (os.length ? os.map(o => '<a class="btn go" target="_blank" rel="noopener" href="' + dir(o, m, from) + '">' + icon + " " + verb + " to " + esc(o.label) + " from " + esc(short(prev.Place)) + "</a>").join("")
         : '<a class="btn go" target="_blank" rel="noopener" href="' + dir(s, m, from) + '">' + icon + " " + verb + " from " + esc(short(prev.Place)) + "</a>") : "") +
       (os.length ? os.map(o => '<a class="btn" target="_blank" rel="noopener" href="' + dir(o, m) + '">🧭 ' + esc(o.label.split("·")[0].trim()) + " from where I am</a>").join("")
