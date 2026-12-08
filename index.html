@@ -67,6 +67,18 @@ body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system
 .food div{display:grid;grid-template-columns:78px 1fr;gap:8px;padding:3px 0;border-top:1px solid var(--line)}
 .food div:first-of-type{border-top:0}
 .food b{color:var(--muted);font-weight:600}
+.food h5{margin:14px -12px 4px;padding:10px 12px 0;border-top:3px solid var(--card);font-size:14px;color:var(--accent)}
+.food h4 + h5{margin-top:0;padding-top:0;border-top:0}
+.food h5 + div{border-top:0}
+.gal{position:relative}
+.gal .strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.gal .strip::-webkit-scrollbar{display:none}
+.gal figure{flex:0 0 100%;margin:0;scroll-snap-align:start;position:relative}
+.gal figcaption{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;font-weight:600;padding:3px 8px;border-radius:999px}
+.gal .hint{position:absolute;right:8px;top:8px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;padding:3px 8px;border-radius:999px;pointer-events:none}
+.gal .dots{position:absolute;right:8px;bottom:10px;display:flex;gap:5px}
+.gal .dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.55)}
+.gal .dots i.on{background:#fff}
 .btns{display:flex;gap:8px;flex-wrap:wrap}
 .btn{flex:1 1 auto;display:flex;gap:6px;align-items:center;justify-content:center;text-decoration:none;font-size:14px;font-weight:600;border-radius:12px;padding:11px 12px;min-height:44px;border:1px solid var(--line);color:var(--text);background:var(--card)}
 .btn.go{background:var(--blue);border-color:var(--blue);color:var(--on-blue);flex-basis:100%}
@@ -92,7 +104,7 @@ body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system
     <div id="wx"></div>
     <div id="map"></div>
     <div class="list" id="list"><div class="skel"></div><div class="skel"></div></div>
-    <div class="foot"><span id="upd"></span><br>Weather by <a href="https://open-meteo.com/">Open-Meteo</a> · Map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · Photos from Wikimedia Commons (credited on each stop)</div>
+    <div class="foot"><span id="upd"></span><br>Weather by <a href="https://open-meteo.com/">Open-Meteo</a> · Map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · Photos from Wikimedia Commons and Google Maps (credited on each stop)</div>
   </div>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
@@ -108,7 +120,7 @@ const TZ = d => d.Day === "0" ? "+08:00" : "+09:00"; // Day 0 is in Malaysia, th
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function foodBox(f){
   if (!f) return "";
-  const rows = f.split("\n").filter(Boolean).map(l => { const i = l.indexOf(":"); return i > 0 && i < 16 ? "<div><b>" + esc(l.slice(0, i)) + "</b><span>" + esc(l.slice(i + 1).trim()) + "</span></div>" : "<div><b></b><span>" + esc(l) + "</span></div>"; });
+  const rows = f.split("\n").filter(Boolean).map(l => { if (/^Option [A-Z]\b/.test(l)) return "<h5>" + esc(l) + "</h5>"; const i = l.indexOf(":"); return i > 0 && i < 16 ? "<div><b>" + esc(l.slice(0, i)) + "</b><span>" + esc(l.slice(i + 1).trim()) + "</span></div>" : "<div><b></b><span>" + esc(l) + "</span></div>"; });
   return '<div class="food"><h4>🍽 Food info</h4>' + rows.join("") + "</div>";
 }
 function parseCSV(text){
@@ -124,6 +136,15 @@ function parseCSV(text){
   if (f !== "" || row.length){ row.push(f); rows.push(row); }
   const head = rows.shift().map(h => h.trim());
   return rows.filter(r => r.some(v => v.trim() !== "")).map(r => Object.fromEntries(head.map((h,i) => [h, (r[i] ?? "").trim()])));
+}
+const photos = p => (p || "").split(",").map(x => x.trim()).filter(Boolean).map(photo);
+// Options column: one line per choice, "Label|lat|lng" (e.g. "Option A · Sawayaka|35.31|138.92")
+const opts = s => (s.Options || "").split("\n").map(l => l.split("|").map(x => x.trim())).filter(o => o.length >= 3 && o[1] && o[2]).map(o => ({label:o[0], lat:+o[1], lng:+o[2]}));
+const credit = c => c ? "Photo: " + esc(c) + (/\bCC\b|CC0|public domain/i.test(c) ? " · Wikimedia Commons" : "") : "";
+function gallery(imgs, caps, alt){
+  if (imgs.length < 2) return imgs.length ? '<img loading="lazy" src="' + esc(imgs[0]) + '" alt="' + esc(alt) + '">' : "";
+  return '<div class="gal"><div class="strip">' + imgs.map((u, j) => '<figure><img loading="lazy" src="' + esc(u) + '" alt="' + esc(caps[j] || alt) + '">' + (caps[j] ? "<figcaption>" + esc(caps[j]) + "</figcaption>" : "") + "</figure>").join("") +
+    '</div><span class="hint">Swipe for more →</span><div class="dots">' + imgs.map((_, j) => "<i" + (j ? "" : ' class="on"') + "></i>").join("") + "</div></div>";
 }
 const photo = p => !p ? "" : /^https?:\/\//.test(p) ? p : "photos/" + p.replace(/\.jpe?g$/i, "") + ".jpg";
 const dir = (b, mode, a) => "https://www.google.com/maps/dir/?api=1" + (a ? "&origin=" + a.lat + "," + a.lng : "") + "&destination=" + b.lat + "," + b.lng + "&travelmode=" + mode;
@@ -153,7 +174,7 @@ async function load(){
 }
 function build(data, cached){
   DAYS = data.days.map(d => ({...d, stops: data.stops.filter(s => s.Day === d.Day && s.Lat && s.Lng)
-    .map(s => ({...s, lat: +s.Lat, lng: +s.Lng}))}));
+    .map(s => ({...s, lat: +s.Lat, lng: +s.Lng, opts: opts(s)}))}));
   document.getElementById("upd").textContent = (cached ? "Offline copy from " : "Live from the family trip sheet · loaded ") + new Date(data.at).toLocaleString("en-GB", {day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"});
   drawChips();
   const t = todayIndex();
@@ -265,24 +286,33 @@ function show(i, initial){
   if (pts.length > 1) map.fitBounds(pts, {padding:[28,28]}); else map.setView(pts[0], 14);
   d.stops.forEach((s, k) => {
     const prev = d.stops[k-1], m = mode(s);
+    const os = opts(s), icon = m === "driving" ? "🚗" : m === "walking" ? "🚶" : "🚇", verb = m === "driving" ? "Drive" : m === "walking" ? "Walk" : "Train";
+    const from = prev && prev.opts.length ? prev.opts[0] : prev; // leaving an options stop: they're next door, use the first
     if (prev){
-      const l = document.createElement("a"); l.className = "leg"; l.target = "_blank"; l.rel = "noopener";
-      l.href = dir(s, m, prev);
-      l.innerHTML = (m === "driving" ? "🚗 Driving route" : m === "walking" ? "🚶 Walking route" : "🚇 Train route") + " · " + esc(short(prev.Place)) + " → " + esc(short(s.Place)) + " <b>›</b>";
-      list.appendChild(l);
+      (os.length ? os : [null]).forEach(o => {
+        const l = document.createElement("a"); l.className = "leg"; l.target = "_blank"; l.rel = "noopener";
+        l.href = dir(o || s, m, from);
+        l.innerHTML = o ? icon + " " + verb + " to " + esc(o.label) + " from " + esc(short(prev.Place)) + " <b>›</b>"
+          : (m === "driving" ? "🚗 Driving route" : m === "walking" ? "🚶 Walking route" : "🚇 Train route") + " · " + esc(short(prev.Place)) + " → " + esc(short(s.Place)) + " <b>›</b>";
+        list.appendChild(l);
+      });
     }
-    const img = photo(s.Photo);
+    const imgs = photos(s.Photo), img = imgs[0] || "", credits = (s["Photo credit"] || "").split("|").map(x => x.trim()).filter(Boolean);
     const el = document.createElement("div"); el.className = "stop"; el.id = "s" + k;
     const alt = m === "driving" ? "transit" : "driving";
     el.innerHTML =
       '<button class="row" aria-expanded="false">' + (img ? '<img class="thumb" loading="lazy" src="' + esc(img) + '" alt="">' : '<div class="ph">📍</div>') +
       '<div style="flex:1;min-width:0"><div class="time"><span class="n">' + (k+1) + "</span>" + esc(s.Time) + '</div><div class="name">' + esc(s.Place) + "</div>" + (s.Tag ? '<span class="tag">' + esc(s.Tag) + "</span>" : "") + '</div><div class="chev">⌄</div></button>' +
-      '<div class="more">' + (img ? '<img loading="lazy" src="' + esc(img) + '" alt="' + esc(s.Place) + '">' : "") + '<div class="body">' + (s.Note ? "<p>" + esc(s.Note) + "</p>" : "") + foodBox(s.Food) + '<div class="btns">' +
-      (prev ? '<a class="btn go" target="_blank" rel="noopener" href="' + dir(s, m, prev) + '">' + (m === "driving" ? "🚗 Drive" : m === "walking" ? "🚶 Walk" : "🚇 Train") + " from " + esc(short(prev.Place)) + "</a>" : "") +
-      '<a class="btn' + (prev ? "" : " go") + '" target="_blank" rel="noopener" href="' + dir(s, m) + '">🧭 From where I am</a>' +
+      '<div class="more">' + gallery(imgs, os.map(o => o.label), s.Place) + '<div class="body">' + (s.Note ? "<p>" + esc(s.Note) + "</p>" : "") + foodBox(s.Food) + '<div class="btns">' +
+      (prev ? (os.length ? os.map(o => '<a class="btn go" target="_blank" rel="noopener" href="' + dir(o, m, from) + '">' + icon + " " + verb + " to " + esc(o.label) + " from " + esc(short(prev.Place)) + "</a>").join("")
+        : '<a class="btn go" target="_blank" rel="noopener" href="' + dir(s, m, from) + '">' + icon + " " + verb + " from " + esc(short(prev.Place)) + "</a>") : "") +
+      (os.length ? os.map(o => '<a class="btn" target="_blank" rel="noopener" href="' + dir(o, m) + '">🧭 ' + esc(o.label.split("·")[0].trim()) + " from where I am</a>").join("")
+        : '<a class="btn' + (prev ? "" : " go") + '" target="_blank" rel="noopener" href="' + dir(s, m) + '">🧭 From where I am</a>') +
       '<a class="btn" target="_blank" rel="noopener" href="' + dir(s, alt, prev) + '">' + (alt === "transit" ? "🚇 Train instead" : "🚕 Taxi instead") + "</a>" +
-      "</div>" + (img && s["Photo credit"] ? '<div class="credit">Photo: ' + esc(s["Photo credit"]) + " · Wikimedia Commons</div>" : "") + "</div></div>";
+      "</div>" + (img && credits.length ? '<div class="credit">' + credits.map(credit).join("<br>") + "</div>" : "") + "</div></div>";
     const row = el.querySelector(".row");
+    const strip = el.querySelector(".strip");
+    if (strip) strip.addEventListener("scroll", () => { const j = Math.round(strip.scrollLeft / strip.clientWidth); el.querySelectorAll(".dots i").forEach((d, n) => d.classList.toggle("on", n === j)); const h = el.querySelector(".hint"); if (h && j > 0) h.remove(); }, {passive:true});
     row.onclick = () => { el.classList.toggle("open"); row.setAttribute("aria-expanded", el.classList.contains("open")); };
     list.appendChild(el);
   });
