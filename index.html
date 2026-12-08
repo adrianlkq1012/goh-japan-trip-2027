@@ -302,7 +302,7 @@ function show(i, initial){
         const l = document.createElement("a"); l.className = "leg"; l.target = "_blank"; l.rel = "noopener";
         l.href = dir(o || s, m, from);
         const lv = leaveAt(prev), ar = toMin(s.Time), go = lv != null && ar != null && ar >= lv ? ar - lv : null;
-        const when = lv != null ? "Leave " + esc(short(prev.Place)) + " at " + hhmm(lv) + (go != null ? " · about " + dur(go) + " " + (m === "driving" ? "drive" : m === "walking" ? "walk" : "by train") : "") + " → " : "";
+        const when = lv != null ? "Leave " + hhmm(lv) + (go ? " · about " + dur(go) + " " + (m === "driving" ? "drive" : m === "walking" ? "walk" : "by train") : "") + " → " : "";
         l.innerHTML = when ? icon + " " + when + (o ? esc(o.label) : esc(short(s.Place))) + " <b>›</b>"
           : o ? icon + " " + verb + " to " + esc(o.label) + " from " + esc(short(prev.Place)) + " <b>›</b>"
           : (m === "driving" ? "🚗 Driving route" : m === "walking" ? "🚶 Walking route" : "🚇 Train route") + " · " + esc(short(prev.Place)) + " → " + esc(short(s.Place)) + " <b>›</b>";
