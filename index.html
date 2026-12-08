@@ -66,6 +66,14 @@ body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system
 .timing{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
 .timing span{flex:1 1 0;min-width:84px;background:var(--blue-bg);border-radius:12px;padding:8px 10px;font-size:12px;color:var(--muted)}
 .timing b{display:block;font-size:16px;color:var(--text);font-variant-numeric:tabular-nums}
+.bk{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;background:#dc2626;color:#fff;margin:3px 0 0 4px;font-weight:700}
+.bk.ok{background:#16a34a}
+.food div.book{background:#dc2626;color:#fff;border-radius:8px;padding:6px 8px;margin:2px 0 4px;border-top:0}
+.food div.book b{color:#fff}
+.food div.book.ok{background:#16a34a}
+.tobook{margin:8px 0 0;background:#fee2e2;color:#991b1b;border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.5}
+.tobook a{color:inherit;font-weight:600}
+@media (prefers-color-scheme: dark){.tobook{background:#450a0a;color:#fecaca}}
 .food{background:var(--blue-bg);border-radius:12px;padding:10px 12px;margin:0 0 10px;font-size:13px}
 .food h4{margin:0 0 6px;font-size:13px;color:var(--blue)}
 .food div{display:grid;grid-template-columns:78px 1fr;gap:8px;padding:3px 0;border-top:1px solid var(--line)}
@@ -101,7 +109,7 @@ body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system
     <span class="badge">View only</span>
     <div class="t"><h1>Goh Japan Trip 2027</h1><p>2 to 10 Feb · 6 of us · Fuji lakes, Enoshima, Kamakura and Tokyo</p></div>
   </div>
-  <div class="pad"><div class="next" id="next">Loading the plan…</div></div>
+  <div class="pad"><div class="next" id="next">Loading the plan…</div><div class="tobook" id="tobook" hidden></div></div>
   <div class="chips" id="chips"></div>
   <div class="pad">
     <div class="dayhead"><h2 id="dt">&nbsp;</h2><p id="ds">&nbsp;</p></div>
@@ -124,7 +132,9 @@ const TZ = d => d.Day === "0" ? "+08:00" : "+09:00"; // Day 0 is in Malaysia, th
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function foodBox(f){
   if (!f) return "";
-  const rows = f.split("\n").filter(Boolean).map(l => { if (/^Option [A-Z]\b/.test(l)) return "<h5>" + esc(l) + "</h5>"; const i = l.indexOf(":"); return i > 0 && i < 16 ? "<div><b>" + esc(l.slice(0, i)) + "</b><span>" + esc(ampm(l.slice(i + 1).trim())) + "</span></div>" : "<div><b></b><span>" + esc(ampm(l)) + "</span></div>"; });
+  const rows = f.split("\n").filter(Boolean).map(l => { if (/^Option [A-Z]\b/.test(l)) return "<h5>" + esc(l) + "</h5>";
+    const bk = /^(Book|Booked):\s*(.*)$/.exec(l);
+    if (bk) return '<div class="book' + (bk[1] === "Booked" ? " ok" : "") + '"><b>' + (bk[1] === "Booked" ? "✅ Booked" : "📅 Book") + "</b><span>" + esc(ampm(bk[2])) + "</span></div>"; const i = l.indexOf(":"); return i > 0 && i < 16 ? "<div><b>" + esc(l.slice(0, i)) + "</b><span>" + esc(ampm(l.slice(i + 1).trim())) + "</span></div>" : "<div><b></b><span>" + esc(ampm(l)) + "</span></div>"; });
   return '<div class="food"><h4>🍽 Food info</h4>' + rows.join("") + "</div>";
 }
 function parseCSV(text){
@@ -157,6 +167,8 @@ const toMin = t => { const m = /^(\d{1,2}):(\d{2})$/.exec(t || ""); return m ? +
 const hhmm = n => { const h = Math.floor(n / 60) % 24; return ((h + 11) % 12 + 1) + ":" + String(n % 60).padStart(2, "0") + (h < 12 ? " AM" : " PM"); };
 // Any 24-hour time inside free text (notes, food info, subtitles) shown as AM/PM too
 const ampm = txt => String(txt ?? "").replace(/\b([01]?\d|2[0-3]):([0-5]\d)\b/g, (_, h, m) => hhmm(+h * 60 + +m));
+// Booking reminder: a Food line "Book: ..." = still to book, "Booked: ..." = done
+const bookState = s => /^Booked:/m.test(s.Food || "") ? "booked" : /^Book:/m.test(s.Food || "") ? "book" : "";
 const t12 = t => toMin(t) != null ? hhmm(toMin(t)) : (t || "");
 // "1:30 – 2:00 PM" when both are in the same half of the day, else "11:30 AM – 12:15 PM"
 const span = (a, b) => { const x = hhmm(a), y = hhmm(b); return x.slice(-2) === y.slice(-2) ? x.slice(0, -3) + " – " + y : x + " – " + y; };
@@ -204,7 +216,15 @@ function todayIndex(){
   const now = new Date();
   return DAYS.findIndex(d => { const s = at(d); return now >= s && now < new Date(s.getTime() + 864e5); });
 }
+function toBook(){
+  const el = document.getElementById("tobook");
+  const list = DAYS.flatMap((d, i) => d.stops.map((s, k) => ({d, i, s, k}))).filter(x => bookState(x.s) === "book");
+  el.hidden = !list.length;
+  el.innerHTML = "📅 <b>Still to book:</b> " + list.map((x, j) => '<a href="#" data-j="' + j + '">' + esc(((/^Book:\s*(.*)$/m.exec(x.s.Food) || [])[1] || short(x.s.Place)).split(/[,.(]/)[0].trim()) + "</a> (Day " + esc(x.d.Day) + ")").join(", ");
+  el.querySelectorAll("a").forEach(a => a.onclick = e => { e.preventDefault(); const x = list[+a.dataset.j]; show(x.i); openStop(x.k); });
+}
 function upNext(){
+  toBook();
   const el = document.getElementById("next"), now = new Date();
   const all = DAYS.flatMap((d, i) => d.stops.map((s, k) => ({d, i, s, k, when: at(d, s.Time)})));
   const first = DAYS[0] && at(DAYS[0]);
@@ -320,7 +340,7 @@ function show(i, initial){
     const alt = m === "driving" ? "transit" : "driving";
     el.innerHTML =
       '<button class="row" aria-expanded="false">' + (img ? '<img class="thumb" loading="lazy" src="' + esc(img) + '" alt="">' : '<div class="ph">📍</div>') +
-      '<div style="flex:1;min-width:0"><div class="time"><span class="n">' + (k+1) + "</span>" + esc(leaveAt(s) != null && stayMin(s) > 0 ? span(toMin(s.Time), leaveAt(s)) : t12(s.Time)) + '</div><div class="name">' + esc(s.Place) + "</div>" + (s.Tag ? '<span class="tag">' + esc(s.Tag) + "</span>" : "") + (stayMin(s) > 0 ? '<span class="stay">⏱ ' + dur(stayMin(s)) + "</span>" : "") + '</div><div class="chev">⌄</div></button>' +
+      '<div style="flex:1;min-width:0"><div class="time"><span class="n">' + (k+1) + "</span>" + esc(leaveAt(s) != null && stayMin(s) > 0 ? span(toMin(s.Time), leaveAt(s)) : t12(s.Time)) + '</div><div class="name">' + esc(s.Place) + "</div>" + (s.Tag ? '<span class="tag">' + esc(s.Tag) + "</span>" : "") + (stayMin(s) > 0 ? '<span class="stay">⏱ ' + dur(stayMin(s)) + "</span>" : "") + (bookState(s) === "book" ? '<span class="bk">📅 Book ahead</span>' : bookState(s) === "booked" ? '<span class="bk ok">✅ Booked</span>' : "") + '</div><div class="chev">⌄</div></button>' +
       '<div class="more">' + gallery(imgs, os.map(o => o.label), s.Place) + '<div class="body">' + (stayMin(s) != null && toMin(s.Time) != null ? '<div class="timing">' + (stayMin(s) > 0 ? "<span>Arrive<b>" + esc(t12(s.Time)) + "</b></span><span>Spend about<b>" + dur(stayMin(s)) + "</b></span><span>Leave by<b>" + hhmm(leaveAt(s)) + "</b></span>" : "<span>Leave at<b>" + esc(t12(s.Time)) + "</b></span>") + "</div>" : "") + (s.Note ? "<p>" + esc(ampm(s.Note)) + "</p>" : "") + foodBox(s.Food) + '<div class="btns">' +
       (prev ? (os.length ? os.map(o => '<a class="btn go" target="_blank" rel="noopener" href="' + dir(o, m, from) + '">' + icon + " " + verb + " to " + esc(o.label) + " from " + esc(short(prev.Place)) + "</a>").join("")
         : '<a class="btn go" target="_blank" rel="noopener" href="' + dir(s, m, from) + '">' + icon + " " + verb + " from " + esc(short(prev.Place)) + "</a>") : "") +
