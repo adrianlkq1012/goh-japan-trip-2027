@@ -148,7 +148,7 @@ function gallery(imgs, caps, alt){
 }
 const photo = p => !p ? "" : /^https?:\/\//.test(p) ? p : "photos/" + p.replace(/\.jpe?g$/i, "") + ".jpg";
 const dir = (b, mode, a) => "https://www.google.com/maps/dir/?api=1" + (a ? "&origin=" + a.lat + "," + a.lng : "") + "&destination=" + b.lat + "," + b.lng + "&travelmode=" + mode;
-const short = n => n.split(",")[0];
+const short = n => n.split(/[,:]/)[0].trim();
 const fmtDate = iso => new Date(iso + "T12:00:00Z").toLocaleDateString("en-GB", {weekday:"short", day:"numeric", month:"short", timeZone:"UTC"});
 const WMO = c => c === 0 ? ["☀️","Clear"] : c <= 2 ? ["🌤️","Mostly sunny"] : c === 3 ? ["☁️","Cloudy"] : c <= 48 ? ["🌫️","Fog"] : c <= 57 ? ["🌦️","Drizzle"] : c <= 67 ? ["🌧️","Rain"] : c <= 77 ? ["🌨️","Snow"] : c <= 82 ? ["🌧️","Showers"] : c <= 86 ? ["🌨️","Snow showers"] : ["⛈️","Thunderstorms"];
 
