@@ -294,7 +294,7 @@ function drawChips(){
   DAYS.forEach((d, i) => {
     const c = document.createElement("button"), w = wxFor(d);
     c.className = "chip" + (i === current ? " on" : "") + (i === t ? " today" : "");
-    c.innerHTML = "<b>Day " + esc(d.Day) + "</b>" + esc(fmtDate(d.Date).replace(/^\w+ /, "")) + (w ? '<span class="w">' + w.icon + " " + w.hi + "°</span>" : "");
+    c.innerHTML = "<b>Day " + esc(d.Day) + "</b>" + esc(fmtDate(d.Date)) + (w ? '<span class="w">' + w.icon + " " + w.hi + "°</span>" : "");
     c.onclick = () => show(i);
     chips.appendChild(c);
   });
