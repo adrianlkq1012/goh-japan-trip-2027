@@ -98,11 +98,56 @@ body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system
 .empty{color:var(--muted);font-size:14px;background:var(--card);border:1px dashed var(--line);border-radius:var(--radius);padding:16px;text-align:center}
 .foot{color:var(--muted);font-size:11px;text-align:center;margin-top:24px;line-height:1.6}
 .foot a{color:inherit}
+.tobook .ckbtn{display:inline-flex;align-items:center;margin-top:8px;background:#dc2626;color:#fff;font-weight:700;border-radius:999px;padding:6px 14px;min-height:36px;text-decoration:none}
+/* Checklist page */
+#ckview{padding:0 14px}
+.ck-top{padding:calc(10px + env(safe-area-inset-top)) 0 4px}
+.ck-back{display:inline-flex;align-items:center;gap:4px;text-decoration:none;color:var(--blue);font-weight:600;font-size:15px;min-height:44px}
+#ckview h1{margin:0;font-size:24px;font-weight:600;letter-spacing:-.01em}
+.ck-sub{color:var(--muted);font-size:13px;margin:2px 0 12px}
+.ck-prog{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px}
+.ck-bar{height:8px;border-radius:999px;background:var(--line);overflow:hidden;margin:8px 0 10px}
+.ck-bar i{display:block;height:100%;background:#16a34a;border-radius:999px}
+.ck-nums{display:flex;gap:6px;flex-wrap:wrap}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.p-book{background:#fee2e2;color:#b91c1c}.p-buy{background:#fef3c7;color:#92400e}.p-do{background:var(--blue-bg);color:var(--blue)}.p-decide{background:#ede9fe;color:#6d28d9}.p-ok{background:#dcfce7;color:#15803d}
+@media (prefers-color-scheme:dark){.p-book{background:#3b1212;color:#fca5a5}.p-buy{background:#33260a;color:#fcd34d}.p-decide{background:#2a1f45;color:#c4b5fd}.p-ok{background:#0f2e1a;color:#86efac}}
+.ck-f{display:flex;gap:8px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:none}
+.ck-f::-webkit-scrollbar{display:none}
+.ck-f button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:6px 14px;font:inherit;font-size:13px;cursor:pointer;min-height:36px}
+.ck-f button.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+.ck-day{margin:18px 0 6px;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.ck-day h2{margin:0;font-size:17px;font-weight:600}
+.ck-day span{color:var(--muted);font-size:12px;white-space:nowrap}
+.ck-it{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin:0 0 8px;overflow:hidden}
+.ck-hd{display:flex;gap:10px;align-items:flex-start;padding:12px;cursor:pointer;width:100%;background:none;border:0;font:inherit;color:inherit;text-align:left}
+.ck-box{flex:0 0 24px;height:24px;border-radius:7px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;margin-top:1px}
+.ck-it.done .ck-box{background:#16a34a;border-color:#16a34a;color:#fff}
+.ck-t{flex:1;min-width:0}
+.ck-t b{display:block;font-weight:600;line-height:1.3}
+.ck-it.done .ck-t b{color:var(--muted)}
+.ck-t small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.ck-t .pill{margin-top:6px;font-size:11px;padding:1px 8px}
+.ck-it .chev{margin-top:2px}
+.ck-it.open .chev{transform:rotate(180deg)}
+.ck-body{display:none;border-top:1px solid var(--line);padding:12px}
+.ck-it.open .ck-body{display:block}
+.ck-how{font-size:13px;margin:0 0 10px;white-space:pre-line}
+.ck-det{background:#dcfce7;border-radius:12px;padding:10px 12px;font-size:13px;margin:0 0 10px}
+@media (prefers-color-scheme:dark){.ck-det{background:#0f2e1a}}
+.ck-det h4{margin:0 0 6px;color:#15803d;font-size:13px}
+@media (prefers-color-scheme:dark){.ck-det h4{color:#86efac}}
+.ck-det div{display:grid;grid-template-columns:110px 1fr;gap:8px;padding:3px 0;border-top:1px solid var(--line)}
+.ck-det div:first-of-type{border-top:0}
+.ck-det b{color:var(--muted);font-weight:600}
 .skel{height:84px;border-radius:var(--radius);background:var(--card);border:1px solid var(--line);margin-bottom:10px;opacity:.6}
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="wrap" id="ckwrap" hidden>
+  <div id="ckview"></div>
+</div>
+<div class="wrap" id="mainwrap">
   <div class="hero">
     <img src="photos/hero.jpg" alt="Mount Fuji">
     <div class="shade"></div>
@@ -184,13 +229,13 @@ let DAYS = [], current = 0, forecast = {};
 async function load(){
   let fromCache = false;
   try {
-    const [d, s] = await Promise.all(["Days","Stops"].map(t => fetch(csvUrl(t)).then(r => { if (!r.ok) throw r.status; return r.text(); })));
-    const data = {days: parseCSV(d), stops: parseCSV(s), at: Date.now()};
+    const [d, s, c] = await Promise.all(["Days","Stops","Checklist"].map(t => fetch(csvUrl(t)).then(r => { if (!r.ok) throw r.status; return r.text(); }).catch(e => { if (t === "Checklist") return ""; throw e; })));
+    const data = {days: parseCSV(d), stops: parseCSV(s), check: c ? parseCSV(c) : [], at: Date.now()};
     if (!data.days.length) throw "empty";
     const prev = JSON.parse(localStorage.getItem("gjt27") || "null");
     localStorage.setItem("gjt27", JSON.stringify(data));
     // Coming back to the tab (e.g. from Google Maps): only redraw if the plan actually changed
-    if (DAYS.length && prev && JSON.stringify([prev.days, prev.stops]) === JSON.stringify([data.days, data.stops])){ upNext(); return false; }
+    if (DAYS.length && prev && JSON.stringify([prev.days, prev.stops, prev.check]) === JSON.stringify([data.days, data.stops, data.check])){ upNext(); return false; }
     build(data, false);
   } catch (e) {
     const c = localStorage.getItem("gjt27");
@@ -202,6 +247,8 @@ async function load(){
 function build(data, cached){
   DAYS = data.days.map(d => ({...d, stops: data.stops.filter(s => s.Day === d.Day && s.Lat && s.Lng)
     .map(s => ({...s, lat: +s.Lat, lng: +s.Lng, opts: opts(s)}))}));
+  CHECK = (data.check || []).filter(c => c.Item);
+  drawChecklist();
   document.getElementById("upd").textContent = (cached ? "Offline copy from " : "Live from the family trip sheet · loaded ") + new Date(data.at).toLocaleString("en-GB", {day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"});
   drawChips();
   const t = todayIndex();
@@ -219,9 +266,11 @@ function todayIndex(){
 function toBook(){
   const el = document.getElementById("tobook");
   const list = DAYS.flatMap((d, i) => d.stops.map((s, k) => ({d, i, s, k}))).filter(x => bookState(x.s) === "book");
-  el.hidden = !list.length;
-  el.innerHTML = "📅 <b>Still to book:</b> " + list.map((x, j) => '<a href="#" data-j="' + j + '">' + esc(((/^Book:\s*(.*)$/m.exec(x.s.Food) || [])[1] || short(x.s.Place)).split(/[,.(]/)[0].trim()) + "</a> (Day " + esc(x.d.Day) + ")").join(", ");
-  el.querySelectorAll("a").forEach(a => a.onclick = e => { e.preventDefault(); const x = list[+a.dataset.j]; show(x.i); openStop(x.k); });
+  const ckDone = CHECK.filter(c => isDone(c)).length;
+  el.hidden = !list.length && !CHECK.length;
+  el.innerHTML = (list.length ? "📅 <b>Still to book:</b> " + list.map((x, j) => '<a href="#" data-j="' + j + '">' + esc(((/^Book:\s*(.*)$/m.exec(x.s.Food) || [])[1] || short(x.s.Place)).split(/[,.(]/)[0].trim()) + "</a> (Day " + esc(x.d.Day) + ")").join(", ") : "✅ <b>All bookings done.</b>") +
+    (CHECK.length ? '<br><a class="ckbtn" href="#checklist">Open checklist · ' + ckDone + " of " + CHECK.length + " done ›</a>" : "");
+  el.querySelectorAll("a[data-j]").forEach(a => a.onclick = e => { e.preventDefault(); const x = list[+a.dataset.j]; show(x.i); openStop(x.k); });
 }
 function upNext(){
   toBook();
@@ -361,6 +410,65 @@ function openStop(k){
   el.scrollIntoView({behavior:"smooth", block:"center"});
 }
 
+// ---- Checklist page (#checklist) ------------------------------------------------
+// Read-only. Source: the "Checklist" tab. Status "Done" or "Booked" ticks an item;
+// the Booking cell holds "Label: value" lines shown as the green booking details box.
+const CKTYPES = {"Book":"p-book","Buy":"p-buy","To do":"p-do","Decide":"p-decide"};
+const isDone = c => /^(done|booked)$/i.test(c.Status || "");
+let ckFilter = "All";
+function drawChecklist(){
+  const v = document.getElementById("ckview");
+  const done = CHECK.filter(isDone).length, tot = CHECK.length;
+  const left = k => CHECK.filter(c => !isDone(c) && c.Type === k).length;
+  const sections = [["pre", "Before you fly", "by Mon 1 Feb"]].concat(DAYS.filter(d => d.Day !== "0").map(d => [d.Day, "Day " + d.Day + " · " + d.Title, fmtDate(d.Date)]));
+  const show = c => ckFilter === "All" || (ckFilter === "Done" ? isDone(c) : !isDone(c) && c.Type === ckFilter);
+  let h = '<div class="ck-top"><a class="ck-back" href="#">‹ Back to the plan</a></div><h1>Trip checklist</h1><p class="ck-sub">Everything to book, buy and sort out, day by day. Tap an item for details.</p>' +
+    '<div class="ck-prog"><b>' + done + " of " + tot + ' done</b><div class="ck-bar"><i style="width:' + (tot ? done / tot * 100 : 0) + '%"></i></div><div class="ck-nums">' +
+    Object.entries(CKTYPES).map(([k, cl]) => left(k) ? '<span class="pill ' + cl + '">' + left(k) + " " + (k === "To do" ? "to do" : "to " + k.toLowerCase()) + "</span>" : "").join("") + '<span class="pill p-ok">' + done + " done</span></div></div>" +
+    '<div class="ck-f">' + ["All", "Book", "Buy", "To do", "Decide", "Done"].map(f => '<button data-ckf="' + f + '"' + (f === ckFilter ? ' class="on"' : "") + ">" + f + "</button>").join("") + "</div>";
+  let any = false;
+  sections.forEach(([day, title, date]) => {
+    const all = CHECK.map((c, i) => ({c, i})).filter(x => x.c.Day === day);
+    const its = all.filter(x => show(x.c));
+    if (!its.length) return;
+    any = true;
+    const open = all.filter(x => !isDone(x.c)).length;
+    h += '<div class="ck-day"><h2>' + esc(title) + "</h2><span>" + esc(date) + " · " + (open ? open + " open" : "all done ✓") + "</span></div>";
+    its.forEach(({c, i}) => {
+      const dn = isDone(c), cl = CKTYPES[c.Type] || "p-do";
+      const bk = (c.Booking || "").split("\n").map(l => l.trim()).filter(Boolean);
+      // "See on the plan": the matching stop on the same day, else the first match on any day (for "Before you fly" items)
+      const hit = (d) => c.Stop ? d.stops.findIndex(s => s.Place.toLowerCase().includes(c.Stop.toLowerCase())) : -1;
+      let di = DAYS.findIndex(d => d.Day === day), si = di >= 0 ? hit(DAYS[di]) : -1;
+      if (si < 0){ di = DAYS.findIndex(d => hit(d) >= 0); si = di >= 0 ? hit(DAYS[di]) : -1; }
+      h += '<div class="ck-it' + (dn ? " done" : "") + '" id="ck' + i + '"><button class="ck-hd" data-cko="' + i + '"><span class="ck-box">' + (dn ? "✓" : "") + '</span><span class="ck-t"><b>' + esc(ampm(c.Item)) + "</b>" + (c.Detail ? "<small>" + esc(ampm(c.Detail)) + "</small>" : "") +
+        '<span class="pill ' + (dn ? "p-ok" : cl) + '">' + (dn ? (c.Type === "Book" ? "✓ Booked" : "✓ Done") : esc(c.Type)) + '</span></span><span class="chev">⌄</span></button><div class="ck-body">' +
+        (bk.length ? '<div class="ck-det"><h4>✓ Booking details</h4>' + bk.map(l => { const k = l.indexOf(":"); return k > 0 && k < 22 ? "<div><b>" + esc(l.slice(0, k)) + "</b><span>" + esc(ampm(l.slice(k + 1).trim())) + "</span></div>" : "<div><b></b><span>" + esc(ampm(l)) + "</span></div>"; }).join("") + "</div>" : "") +
+        (c.How ? '<p class="ck-how">' + esc(ampm(c.How)) + "</p>" : "") + '<div class="btns">' +
+        (c.Link ? '<a class="btn' + (dn ? "" : " go") + '" target="_blank" rel="noopener" href="' + esc(c.Link) + '">' + (c.Type === "Book" ? "🔗 Book / open in Google Maps" : "🔗 Open link") + "</a>" : "") +
+        (c.Phone ? '<a class="btn" href="tel:' + esc(c.Phone.replace(/[^\d+]/g, "")) + '">📞 Call</a>' : "") +
+        (si >= 0 ? '<a class="btn" href="#" data-ckgo="' + di + "," + si + '">📍 See on the plan</a>' : "") + "</div></div></div>";
+    });
+  });
+  if (!any) h += '<div class="empty" style="margin-top:14px">Nothing here.</div>';
+  v.innerHTML = h;
+}
+document.addEventListener("click", e => {
+  const q = e.target.closest("[data-ckf],[data-cko],[data-ckgo]"); if (!q) return;
+  if (q.dataset.ckf){ ckFilter = q.dataset.ckf; drawChecklist(); return; }
+  if (q.dataset.cko){ document.getElementById("ck" + q.dataset.cko).classList.toggle("open"); return; }
+  e.preventDefault(); const [di, si] = q.dataset.ckgo.split(",").map(Number);
+  location.hash = ""; route(); show(di); openStop(si);
+});
+function route(){
+  const ck = location.hash === "#checklist";
+  document.getElementById("ckwrap").hidden = !ck;
+  document.getElementById("mainwrap").hidden = ck;
+  if (ck) window.scrollTo(0, 0); else setTimeout(() => map.invalidateSize(), 0);
+}
+window.addEventListener("hashchange", route);
+let CHECK = [];
+route();
 load();
 setInterval(upNext, 60e3);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
