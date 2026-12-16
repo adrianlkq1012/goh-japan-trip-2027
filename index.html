@@ -98,7 +98,9 @@ body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system
 .empty{color:var(--muted);font-size:14px;background:var(--card);border:1px dashed var(--line);border-radius:var(--radius);padding:16px;text-align:center}
 .foot{color:var(--muted);font-size:11px;text-align:center;margin-top:24px;line-height:1.6}
 .foot a{color:inherit}
-.tobook .ckbtn{display:inline-flex;align-items:center;margin-top:8px;background:#dc2626;color:#fff;font-weight:700;border-radius:999px;padding:6px 14px;min-height:36px;text-decoration:none}
+.tobook:not([hidden]){display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tobook .cksum{font-size:12px;font-weight:600}
+.tobook .ckbtn{display:inline-flex;align-items:center;background:#dc2626;color:#fff;font-weight:700;border-radius:999px;padding:6px 14px;min-height:36px;text-decoration:none}
 /* Checklist page */
 #ckview{padding:0 14px}
 .ck-top{padding:calc(10px + env(safe-area-inset-top)) 0 4px}
@@ -267,10 +269,9 @@ function toBook(){
   const el = document.getElementById("tobook");
   const list = DAYS.flatMap((d, i) => d.stops.map((s, k) => ({d, i, s, k}))).filter(x => bookState(x.s) === "book");
   const ckDone = CHECK.filter(c => isDone(c)).length;
-  el.hidden = !list.length && !CHECK.length;
-  el.innerHTML = (list.length ? "📅 <b>Still to book:</b> " + list.map((x, j) => '<a href="#" data-j="' + j + '">' + esc(((/^Book:\s*(.*)$/m.exec(x.s.Food) || [])[1] || short(x.s.Place)).split(/[,.(]/)[0].trim()) + "</a> (Day " + esc(x.d.Day) + ")").join(", ") : "✅ <b>All bookings done.</b>") +
-    (CHECK.length ? '<br><a class="ckbtn" href="#checklist">Open checklist · ' + ckDone + " of " + CHECK.length + " done ›</a>" : "");
-  el.querySelectorAll("a[data-j]").forEach(a => a.onclick = e => { e.preventDefault(); const x = list[+a.dataset.j]; show(x.i); openStop(x.k); });
+  // Just the button: the full list lives on the checklist page
+  el.hidden = !CHECK.length;
+  el.innerHTML = '<a class="ckbtn" href="#checklist">📋 Open checklist ›</a><span class="cksum">' + (list.length ? list.length + " still to book · " : "") + ckDone + " of " + CHECK.length + " done</span>";
 }
 function upNext(){
   toBook();
