@@ -149,12 +149,22 @@ body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system
 .ck-det div{display:grid;grid-template-columns:110px 1fr;gap:8px;padding:3px 0;border-top:1px solid var(--line)}
 .ck-det div:first-of-type{border-top:0}
 .ck-det b{color:var(--muted);font-weight:600}
+/* Alternatives page */
+#altview{padding:0 14px}
+#altview h1{margin:0;font-size:24px;font-weight:600;letter-spacing:-.01em}
+.alt-was{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.alt-it .more{display:none}
+.alt-it.open .more{display:block}
+.tobook .altbtn{display:inline-flex;align-items:center;background:var(--card);color:var(--text);border:1px solid var(--line);font-weight:600;border-radius:999px;padding:6px 14px;min-height:36px;text-decoration:none}
 .skel{height:84px;border-radius:var(--radius);background:var(--card);border:1px solid var(--line);margin-bottom:10px;opacity:.6}
 </style>
 </head>
 <body>
 <div class="wrap" id="ckwrap" hidden>
   <div id="ckview"></div>
+</div>
+<div class="wrap" id="altwrap" hidden>
+  <div id="altview"></div>
 </div>
 <div class="wrap" id="mainwrap">
   <div class="hero">
@@ -238,13 +248,13 @@ let DAYS = [], current = 0, forecast = {};
 async function load(){
   let fromCache = false;
   try {
-    const [d, s, c] = await Promise.all(["Days","Stops","Checklist"].map(t => fetch(csvUrl(t)).then(r => { if (!r.ok) throw r.status; return r.text(); }).catch(e => { if (t === "Checklist") return ""; throw e; })));
-    const data = {days: parseCSV(d), stops: parseCSV(s), check: c ? parseCSV(c) : [], at: Date.now()};
+    const [d, s, c, a] = await Promise.all(["Days","Stops","Checklist","Alternatives"].map(t => fetch(csvUrl(t)).then(r => { if (!r.ok) throw r.status; return r.text(); }).catch(e => { if (t === "Checklist" || t === "Alternatives") return ""; throw e; })));
+    const data = {days: parseCSV(d), stops: parseCSV(s), check: c ? parseCSV(c) : [], alts: a ? parseCSV(a) : [], at: Date.now()};
     if (!data.days.length) throw "empty";
     const prev = JSON.parse(localStorage.getItem("gjt27") || "null");
     localStorage.setItem("gjt27", JSON.stringify(data));
     // Coming back to the tab (e.g. from Google Maps): only redraw if the plan actually changed
-    if (DAYS.length && prev && JSON.stringify([prev.days, prev.stops, prev.check]) === JSON.stringify([data.days, data.stops, data.check])){ upNext(); return false; }
+    if (DAYS.length && prev && JSON.stringify([prev.days, prev.stops, prev.check, prev.alts]) === JSON.stringify([data.days, data.stops, data.check, data.alts])){ upNext(); return false; }
     build(data, false);
   } catch (e) {
     const c = localStorage.getItem("gjt27");
@@ -257,7 +267,9 @@ function build(data, cached){
   DAYS = data.days.map(d => ({...d, stops: data.stops.filter(s => s.Day === d.Day && s.Lat && s.Lng)
     .map(s => ({...s, lat: +s.Lat, lng: +s.Lng, opts: opts(s)}))}));
   CHECK = (data.check || []).filter(c => c.Item);
+  ALTS = (data.alts || []).filter(a => a.Place && a.Lat && a.Lng).map(a => ({...a, lat: +a.Lat, lng: +a.Lng}));
   drawChecklist();
+  drawAlts();
   document.getElementById("upd").textContent = (cached ? "Offline copy from " : "Live from the family trip sheet · loaded ") + new Date(data.at).toLocaleString("en-GB", {day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"});
   drawChips();
   const t = todayIndex();
@@ -278,7 +290,7 @@ function toBook(){
   const ckDone = CHECK.filter(c => isDone(c)).length;
   // Just the button: the full list lives on the checklist page
   el.hidden = !CHECK.length;
-  el.innerHTML = '<a class="ckbtn" href="#checklist">📋 Open checklist ›</a><span class="cksum">' + (list.length ? list.length + " still to book · " : "") + ckDone + " of " + CHECK.length + " done</span>";
+  el.innerHTML = '<a class="ckbtn" href="#checklist">📋 Open checklist ›</a><a class="altbtn" href="#alternatives">🗂 Alternatives' + (ALTS.length ? " (" + ALTS.length + ")" : "") + ' ›</a><span class="cksum">' + (list.length ? list.length + " still to book · " : "") + ckDone + " of " + CHECK.length + " done</span>";
 }
 function upNext(){
   toBook();
@@ -478,14 +490,43 @@ document.addEventListener("click", e => {
   e.preventDefault(); const [di, si] = q.dataset.ckgo.split(",").map(Number);
   location.hash = ""; route(); show(di); openStop(si);
 });
+// ---- Alternatives page (#alternatives) -------------------------------------------
+// Read-only. Source: the "Alternatives" tab: places we looked at but didn't pick, kept as a Plan B.
+// Columns: Day | For | Place | Note | Lat | Lng | Tag | Photo | Photo credit | Food
+function drawAlts(){
+  const v = document.getElementById("altview");
+  const sections = DAYS.filter(d => d.Day !== "0").map(d => [d.Day, "Day " + d.Day + " · " + d.Title, fmtDate(d.Date)]).concat([["", "Any day", ""]]);
+  let h = '<div class="ck-top"><a class="ck-back" href="#">‹ Back to the plan</a></div><h1>Alternatives</h1><p class="ck-sub">Places we looked at but didn’t pick. Kept here as a Plan B, in case something is closed or full. Tap one for details and directions.</p>';
+  sections.forEach(([day, title, date]) => {
+    const its = ALTS.map((a, i) => ({a, i})).filter(x => day ? x.a.Day === day : !DAYS.some(d => d.Day === x.a.Day && d.Day !== "0"));
+    if (!its.length) return;
+    h += '<div class="ck-day"><h2>' + esc(title) + "</h2><span>" + esc(date) + (date ? " · " : "") + its.length + " spare</span></div>";
+    its.forEach(({a, i}) => {
+      const imgs = photos(a.Photo), credits = (a["Photo credit"] || "").split("|").map(x => x.trim()).filter(Boolean);
+      h += '<div class="stop alt-it" id="alt' + i + '"><button class="row" data-alto="' + i + '">' + (imgs[0] ? '<img class="thumb" loading="lazy" src="' + esc(imgs[0]) + '" alt="">' : '<div class="ph">📍</div>') +
+        '<div style="flex:1;min-width:0"><div class="name">' + esc(a.Place) + "</div>" + (a.For ? '<span class="alt-was">Instead of: ' + esc(a.For) + "</span>" : "") + (a.Tag ? '<span class="tag">' + esc(a.Tag) + "</span>" : "") + '</div><div class="chev">⌄</div></button>' +
+        '<div class="more">' + gallery(imgs, [], a.Place) + '<div class="body">' + (a.Note ? "<p>" + esc(ampm(a.Note)) + "</p>" : "") + foodBox(a.Food) + '<div class="btns">' +
+        '<a class="btn go" target="_blank" rel="noopener" href="' + dir(a, "transit") + '">🧭 From where I am</a>' +
+        '<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + a.lat + "," + a.lng + '">📍 Open in Google Maps</a>' +
+        "</div>" + (imgs.length && credits.length ? '<div class="credit">' + credits.map(credit).join("<br>") + "</div>" : "") + "</div></div></div>";
+    });
+  });
+  if (!ALTS.length) h += '<div class="empty" style="margin-top:14px">Nothing here yet. When we pick one option, the others move here.</div>';
+  v.innerHTML = h;
+}
+document.addEventListener("click", e => {
+  const q = e.target.closest("[data-alto]"); if (!q) return;
+  const el = document.getElementById("alt" + q.dataset.alto); el.classList.toggle("open");
+});
 function route(){
-  const ck = location.hash === "#checklist";
+  const ck = location.hash === "#checklist", alt = location.hash === "#alternatives";
   document.getElementById("ckwrap").hidden = !ck;
-  document.getElementById("mainwrap").hidden = ck;
-  if (ck) window.scrollTo(0, 0); else setTimeout(() => map.invalidateSize(), 0);
+  document.getElementById("altwrap").hidden = !alt;
+  document.getElementById("mainwrap").hidden = ck || alt;
+  if (ck || alt) window.scrollTo(0, 0); else setTimeout(() => map.invalidateSize(), 0);
 }
 window.addEventListener("hashchange", route);
-let CHECK = [];
+let CHECK = [], ALTS = [];
 route();
 load();
 setInterval(upNext, 60e3);
