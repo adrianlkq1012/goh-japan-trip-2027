@@ -62,6 +62,16 @@ body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system
 .more img{width:100%;height:200px;object-fit:cover;display:block;background:var(--line)}
 .more .body{padding:12px}
 .more p{margin:0 0 10px;font-size:14px;white-space:pre-line}
+.cost{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;background:#fef3c7;color:#92400e;margin:3px 0 0 4px;font-weight:600;font-variant-numeric:tabular-nums}
+.cost.free{background:#dcfce7;color:#15803d}
+.nowb{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;background:var(--accent);color:#fff;margin:3px 0 0 4px;font-weight:700}
+.nowb.nx{background:var(--blue);color:var(--on-blue)}
+.stop.now{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-bg)}
+.money{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:0 0 10px;font-size:13px;line-height:1.45}
+.money .big{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
+.money .sub{color:var(--muted);font-size:12px}
+.money .cash{margin-top:6px;background:#fef3c7;color:#92400e;border-radius:10px;padding:6px 8px}
+@media (prefers-color-scheme:dark){.cost{background:#33260a;color:#fcd34d}.cost.free{background:#0f2e1a;color:#86efac}.money .cash{background:#33260a;color:#fcd34d}}
 .stay{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;background:var(--line);color:var(--text);margin:3px 0 0 4px;font-weight:600}
 .timing{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
 .timing span{flex:1 1 0;min-width:84px;background:var(--blue-bg);border-radius:12px;padding:8px 10px;font-size:12px;color:var(--muted)}
@@ -178,6 +188,7 @@ body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system
   <div class="pad">
     <div class="dayhead"><h2 id="dt">&nbsp;</h2><p id="ds">&nbsp;</p></div>
     <div id="wx"></div>
+    <div id="money"></div>
     <div id="map"></div>
     <div class="list" id="list"><div class="skel"></div><div class="skel"></div></div>
     <div class="foot"><span id="upd"></span><br>Weather by <a href="https://open-meteo.com/">Open-Meteo</a> · Map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · Photos from Wikimedia Commons and Google Maps (credited on each stop)</div>
@@ -190,6 +201,10 @@ const SHEET = "1tFVoOYXnMDHfdTJf_jX84IN6nFCpTD9oTy3zd9AFtBw"; // "Goh Japan Trip
 const csvUrl = tab => "https://docs.google.com/spreadsheets/d/" + SHEET + "/gviz/tq?tqx=out:csv&headers=1&sheet=" + encodeURIComponent(tab) + "&t=" + Date.now();
 // Typical weather 1-10 Feb, averaged over 2016-2025 (Open-Meteo archive): [high °C, low °C, % days with rain/snow, % days with snow]
 const TYPICAL = {"Sepang":[31,23,67,0],"Fujiyoshida":[5,-5,32,21],"Kawaguchiko":[4,-6,31,21],"Kamakura":[9,2,26,10],"Tokyo":[9,0,19,8]};
+const NOWQ = new URLSearchParams(location.search).get("now");
+const NOW = () => NOWQ ? new Date(NOWQ + (NOWQ.length <= 16 ? ":00" : "") + "+09:00") : new Date();
+// Rough exchange rate for the cost estimates (the private planner has the live one)
+const RATE = 38.5;
 const TZ = d => d.Day === "0" ? "+08:00" : "+09:00"; // Day 0 is in Malaysia, the rest in Japan
 
 // ---- Helpers ----------------------------------------------------------------
@@ -281,7 +296,7 @@ function build(data, cached){
 // ---- Today / up next --------------------------------------------------------
 const at = (d, time) => new Date(d.Date + "T" + (time || "00:00").padStart(5, "0") + ":00" + TZ(d));
 function todayIndex(){
-  const now = new Date();
+  const now = NOW();
   return DAYS.findIndex(d => { const s = at(d); return now >= s && now < new Date(s.getTime() + 864e5); });
 }
 function toBook(){
@@ -294,7 +309,8 @@ function toBook(){
 }
 function upNext(){
   toBook();
-  const el = document.getElementById("next"), now = new Date();
+  markNow();
+  const el = document.getElementById("next"), now = NOW();
   const all = DAYS.flatMap((d, i) => d.stops.map((s, k) => ({d, i, s, k, when: at(d, s.Time)})));
   const first = DAYS[0] && at(DAYS[0]);
   if (first && now < first){
@@ -307,6 +323,59 @@ function upNext(){
   el.innerHTML = "🕒 <span>Up next · <b>" + esc(t12(nx.s.Time) + " " + short(nx.s.Place)) + "</b> · <a href=\"#\" id=\"gonext\">open</a></span>";
   document.getElementById("gonext").onclick = e => { e.preventDefault(); show(nx.i); openStop(nx.k); };
 }
+
+// ---- Cost estimates ---------------------------------------------------------
+// Stops column "Cost (¥ pp)": "1500-2500", "400" or "0" (free). Blank = nothing to pay or not counted.
+const costOf = s => { const m = /^\s*(\d+)\s*(?:[-–]\s*(\d+))?\s*$/.exec(s["Cost (¥ pp)"] || ""); return m ? [+m[1], +(m[2] || m[1])] : null; };
+const isOptional = s => /optional/i.test(s.Place);
+const isCash = s => /cash only|mostly cash|bring (plenty of )?(cash|yen)/i.test(s.Food || "") && !/cash as (a )?backup/i.test(s.Food || "");
+const r100 = n => Math.round(n / 100) * 100;
+const yen = n => "¥" + n.toLocaleString("en-US");
+const yr = ([a, b]) => a === b ? yen(a) : yen(a) + "–" + b.toLocaleString("en-US");
+const rm = ([a, b]) => { const x = Math.round(a / RATE / 10) * 10, y = Math.round(b / RATE / 10) * 10; return "RM " + (x === y ? x.toLocaleString("en-US") : x.toLocaleString("en-US") + "–" + y.toLocaleString("en-US")); };
+const sum = list => list.reduce((t, c) => [t[0] + c[0], t[1] + c[1]], [0, 0]);
+function dayCost(d){
+  const paid = d.stops.filter(s => costOf(s) && !isOptional(s));
+  return {tot: sum(paid.map(costOf)), opt: sum(d.stops.filter(s => costOf(s) && isOptional(s)).map(costOf)),
+    cash: paid.filter(isCash), cashTot: sum(paid.filter(isCash).map(costOf))};
+}
+function costTag(s){
+  const c = costOf(s); if (!c) return "";
+  return c[1] === 0 ? '<span class="cost free">Free</span>' : '<span class="cost">💴 ' + yr(c) + (isCash(s) ? " · cash" : "") + "</span>";
+}
+function drawMoney(d){
+  const box = document.getElementById("money"), c = dayCost(d);
+  if (!c.tot[1] && !c.opt[1]){ box.innerHTML = ""; return; }
+  const trip = sum(DAYS.map(x => dayCost(x).tot));
+  const six = [r100(c.tot[0] * 6), r100(c.tot[1] * 6)];
+  box.innerHTML = '<div class="money"><div class="big">💴 About ' + yr(c.tot.map(r100)) + " per person today</div>" +
+    '<div class="sub">' + yr(six) + " for all 6 · about " + rm(six) + (c.opt[1] ? " · optional supper " + yr(c.opt) + " pp extra" : "") + "</div>" +
+    (c.cash.length ? '<div class="cash">💵 <b>Carry cash:</b> about ' + yr(c.cashTot.map(r100)) + " per person for " + c.cash.map(s => esc(s.Place.replace(/^[^:]{0,25}:\s*/, "").split(/[(,]/)[0].trim())).join(", ") + "</div>" : "") +
+    '<div class="sub" style="margin-top:6px">Food, snacks and entry tickets, from menu prices. Hotels, trains, the car and shopping are not included. Whole trip about ' + yr(trip.map(r100)) + " per person.</div></div>";
+}
+
+// ---- Today mode: highlight where we are now and what's next ----------------
+function markNow(){
+  document.querySelectorAll(".nowb").forEach(e => e.remove());
+  document.querySelectorAll(".stop.now").forEach(e => e.classList.remove("now"));
+  const d = DAYS[current]; if (!d || current !== todayIndex()) return;
+  const now = NOW(), mins = s => at(d, s.Time);
+  let cur = -1, nxt = -1;
+  d.stops.forEach((s, k) => { const a = mins(s), l = new Date(a.getTime() + (stayMin(s) || 0) * 6e4);
+    if (now >= a && now < l) cur = k;
+    if (nxt < 0 && a > now) nxt = k; });
+  const badge = (k, html, cls) => { const el = document.getElementById("s" + k); if (!el) return; const t = el.querySelector(".name"); t.insertAdjacentHTML("afterend", '<span class="nowb' + cls + '">' + html + "</span>"); };
+  if (cur >= 0){ badge(cur, "● We're here", ""); document.getElementById("s" + cur).classList.add("now"); }
+  if (nxt >= 0){
+    const prev = d.stops[nxt - 1], lv = prev && leaveAt(prev);
+    let txt = "Next";
+    if (lv != null){ const left = Math.round((at(d, hhmm24(lv)) - now) / 6e4);
+      txt += left > 0 ? " · leave in " + dur(left) : " · time to go"; }
+    badge(nxt, txt, " nx");
+    if (cur < 0 && document.getElementById("s" + nxt)) document.getElementById("s" + nxt).classList.add("now");
+  }
+}
+const hhmm24 = m => String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
 
 // ---- Weather ----------------------------------------------------------------
 async function loadWeather(){
@@ -376,6 +445,7 @@ function show(i, initial){
   document.getElementById("dt").textContent = "Day " + d.Day + " · " + d.Title;
   document.getElementById("ds").textContent = fmtDate(d.Date) + (d.Subtitle ? " · " + ampm(d.Subtitle) : "");
   drawWeather(d);
+  drawMoney(d);
   layer.clearLayers();
   const list = document.getElementById("list"); list.innerHTML = "";
   const mode = s => (s && s.Travel) || d.Travel || "transit";
@@ -409,7 +479,7 @@ function show(i, initial){
     const alt = m === "driving" ? "transit" : "driving";
     el.innerHTML =
       '<button class="row" aria-expanded="false">' + (img ? '<img class="thumb" loading="lazy" src="' + esc(img) + '" alt="">' : '<div class="ph">📍</div>') +
-      '<div style="flex:1;min-width:0"><div class="time"><span class="n">' + (k+1) + "</span>" + esc(leaveAt(s) != null && stayMin(s) > 0 ? span(toMin(s.Time), leaveAt(s)) : t12(s.Time)) + '</div><div class="name">' + esc(s.Place) + "</div>" + (s.Tag ? '<span class="tag">' + esc(s.Tag) + "</span>" : "") + (stayMin(s) > 0 ? '<span class="stay">⏱ ' + dur(stayMin(s)) + "</span>" : "") + (bookState(s) === "book" ? '<span class="bk">📅 Book ahead</span>' : bookState(s) === "booked" ? '<span class="bk ok">✅ Booked</span>' : "") + '</div><div class="chev">⌄</div></button>' +
+      '<div style="flex:1;min-width:0"><div class="time"><span class="n">' + (k+1) + "</span>" + esc(leaveAt(s) != null && stayMin(s) > 0 ? span(toMin(s.Time), leaveAt(s)) : t12(s.Time)) + '</div><div class="name">' + esc(s.Place) + "</div>" + (s.Tag ? '<span class="tag">' + esc(s.Tag) + "</span>" : "") + (stayMin(s) > 0 ? '<span class="stay">⏱ ' + dur(stayMin(s)) + "</span>" : "") + costTag(s) + (bookState(s) === "book" ? '<span class="bk">📅 Book ahead</span>' : bookState(s) === "booked" ? '<span class="bk ok">✅ Booked</span>' : "") + '</div><div class="chev">⌄</div></button>' +
       '<div class="more">' + gallery(imgs, os.map(o => o.label), s.Place) + '<div class="body">' + (stayMin(s) != null && toMin(s.Time) != null ? '<div class="timing">' + (stayMin(s) > 0 ? "<span>Arrive<b>" + esc(t12(s.Time)) + "</b></span><span>Spend about<b>" + dur(stayMin(s)) + "</b></span><span>Leave by<b>" + hhmm(leaveAt(s)) + "</b></span>" : "<span>Leave at<b>" + esc(t12(s.Time)) + "</b></span>") + "</div>" : "") + (s.Note ? "<p>" + esc(ampm(s.Note)) + "</p>" : "") + foodBox(s.Food) + '<div class="btns">' +
       (prev ? (os.length ? os.map(o => '<a class="btn go" target="_blank" rel="noopener" href="' + dir(o, m, from) + '">' + icon + " " + verb + " to " + esc(o.label) + " from " + esc(short(prev.Place)) + "</a>").join("")
         : '<a class="btn go" target="_blank" rel="noopener" href="' + dir(s, m, from) + '">' + icon + " " + verb + " from " + esc(short(prev.Place)) + "</a>") : "") +
@@ -423,6 +493,7 @@ function show(i, initial){
     row.onclick = () => { el.classList.toggle("open"); row.setAttribute("aria-expanded", el.classList.contains("open")); };
     list.appendChild(el);
   });
+  markNow();
 }
 function openStop(k){
   const el = document.getElementById("s" + k); if (!el) return;
