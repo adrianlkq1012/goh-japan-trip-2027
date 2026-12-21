@@ -167,6 +167,77 @@ body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system
 .alt-it.open .more{display:block}
 .tobook .altbtn{display:inline-flex;align-items:center;background:var(--card);color:var(--text);border:1px solid var(--line);font-weight:600;border-radius:999px;padding:6px 14px;min-height:36px;text-decoration:none}
 .skel{height:84px;border-radius:var(--radius);background:var(--card);border:1px solid var(--line);margin-bottom:10px;opacity:.6}
+
+/* ---- Map-first layout (draft) ---- */
+html,body{height:100%}
+#mainwrap{position:fixed;inset:0;overflow:hidden}
+#map{position:absolute;inset:0;height:auto;border:0;border-radius:0;z-index:0}
+.leaflet-control-attribution{font-size:9px!important;line-height:1.3}
+.topbar{position:absolute;z-index:500;top:calc(22px + env(safe-area-inset-top));left:10px;right:64px;display:flex;pointer-events:none}
+.brand{pointer-events:auto;display:flex;align-items:center;gap:8px;background:var(--card);border-radius:999px;padding:7px 12px 7px 10px;box-shadow:0 2px 10px rgba(0,0,0,.18);font-size:13px;min-height:40px}
+.brand b{font-weight:700}
+.brand span{font-size:11px;color:var(--muted);border-left:1px solid var(--line);padding-left:8px}
+.fabs{position:absolute;z-index:500;right:10px;top:calc(22px + env(safe-area-inset-top));display:flex;flex-direction:column;gap:8px;transition:opacity .2s}
+.fab{width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:var(--text);box-shadow:0 2px 10px rgba(0,0,0,.2);font-size:19px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.fab.on{color:#1a73e8}
+.fab small{font-size:10px;font-weight:700}
+.toast{position:absolute;z-index:600;left:50%;top:calc(62px + env(safe-area-inset-top));transform:translateX(-50%);background:rgba(20,20,20,.85);color:#fff;font-size:13px;padding:8px 14px;border-radius:999px;max-width:88vw;text-align:center;pointer-events:none;opacity:0;transition:opacity .25s}
+.toast.on{opacity:1}
+#sheet{position:absolute;z-index:700;left:0;right:0;bottom:0;height:50%;background:var(--bg);border-radius:20px 20px 0 0;box-shadow:0 -4px 22px rgba(0,0,0,.2);display:flex;flex-direction:column;transition:height .32s cubic-bezier(.2,.8,.2,1);will-change:height}
+#sheet.drag{transition:none}
+.grab{flex:0 0 auto;padding:8px 0 2px;cursor:grab;touch-action:none}
+.grab i{display:block;width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto;filter:brightness(.85)}
+#sheet .chips{flex:0 0 auto;padding:6px 12px 8px;touch-action:pan-x}
+.chip.on{background:var(--dc);border-color:var(--dc);color:#fff}
+.chip.on b{color:#fff}
+.sc{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:0 0 calc(30px + env(safe-area-inset-bottom))}
+.sc .next{margin-top:2px}
+.cover{margin:12px 0 10px;border-radius:var(--radius);overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.cover .pic{position:relative;height:200px;background:#2a3b55}
+.cover .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover .pic .shade{position:absolute;left:0;right:0;bottom:0;height:60%;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.6))}
+.cover .pic .t{position:absolute;left:12px;right:12px;bottom:10px;color:#fff}
+.cover .cr{display:block;margin-top:8px;font-size:10px;color:var(--muted)}
+.cover .dn{display:inline-block;background:var(--dc);color:#fff;font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px;margin-bottom:4px}
+.cover h2{margin:0;font-size:20px;font-weight:650;line-height:1.2;text-wrap:balance;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.cover .info{padding:10px 12px 12px}
+.cover .info p{margin:0;font-size:13px;color:var(--muted);line-height:1.45}
+.stats{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.stats span{background:var(--line);color:var(--text);border-radius:999px;font-size:11px;font-weight:600;padding:2px 9px;white-space:nowrap}
+.n{background:var(--dc)}
+.pin{background:var(--dc,#c2410c)}
+.list .stop{position:relative}
+.leg{border-left-color:var(--dc);border-left-style:dotted;border-left-width:3px;margin-left:30px}
+.leg.drive,.leg.train{border-left-style:solid;border-left-width:2px}
+.leg small{font-weight:500;color:var(--muted)}
+.ph{font-size:30px}
+.mpin{background:var(--dc);color:#fff;border:2.5px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;box-shadow:0 1px 5px rgba(0,0,0,.4);transition:transform .2s}
+.mpin.sel{transform:scale(1.45);background:#111;z-index:1000}
+.mpin.dim{opacity:.85}
+.opin{background:#fff;color:var(--dc);border:2.5px solid var(--dc);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.trainicon{font-size:15px;background:#fff;border-radius:50%;width:24px!important;height:24px!important;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.leaflet-tooltip.lbl{background:var(--card);color:var(--text);border:0;border-radius:8px;font-weight:700;font-size:12px;padding:3px 8px;box-shadow:0 1px 6px rgba(0,0,0,.3)}
+.medot{width:18px!important;height:18px!important;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 6px rgba(26,115,232,.22),0 1px 4px rgba(0,0,0,.4)}
+#card .ctop{display:flex;align-items:center;gap:8px;margin:4px 0 8px}
+#card .ctop .back{flex:1;display:inline-flex;align-items:center;gap:4px;border:0;background:none;color:var(--blue);font:inherit;font-weight:600;font-size:15px;padding:6px 0;min-height:40px;cursor:pointer;text-align:left}
+#card .ctop .nav{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:18px;cursor:pointer}
+#card .ctop .of{font-size:12px;color:var(--muted);white-space:nowrap}
+#card .ct{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+#card h2{margin:2px 0 4px;font-size:20px;font-weight:650;line-height:1.25;text-wrap:balance}
+#card .pills{margin:0 0 10px}
+#card .pills .tag{margin-right:2px}
+#card .pics{border-radius:var(--radius);overflow:hidden;margin:0 0 12px}
+#card .pics img{width:100%;height:220px;object-fit:cover;display:block;background:var(--line)}
+#card p.note{margin:0 0 10px;font-size:14px;white-space:pre-line}
+#card .getthere{margin:0 0 10px}
+#card .getthere .leg{margin:0;border-left:0;padding:8px 12px;background:var(--blue-bg);border-radius:12px;margin-bottom:6px}
+.foot{margin-bottom:10px}
+@media (min-width:900px){
+  #sheet{top:0;bottom:0;left:0;right:auto;width:430px;height:auto!important;border-radius:0;box-shadow:4px 0 22px rgba(0,0,0,.15)}
+  .grab{display:none}
+  #sheet .chips{padding-top:14px}
+  .topbar{left:442px}
+}
 </style>
 </head>
 <body>
@@ -176,23 +247,26 @@ body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system
 <div class="wrap" id="altwrap" hidden>
   <div id="altview"></div>
 </div>
-<div class="wrap" id="mainwrap">
-  <div class="hero">
-    <img src="photos/hero.jpg" alt="Mount Fuji">
-    <div class="shade"></div>
-    <span class="badge">View only</span>
-    <div class="t"><h1>Goh Japan Trip 2027</h1><p>2 to 10 Feb · 6 of us · Fuji lakes, Enoshima, Kamakura and Tokyo</p></div>
-  </div>
-  <div class="pad"><div class="next" id="next">Loading the plan…</div><div class="tobook" id="tobook" hidden></div></div>
-  <div class="chips" id="chips"></div>
-  <div class="pad">
-    <div class="dayhead"><h2 id="dt">&nbsp;</h2><p id="ds">&nbsp;</p></div>
-    <div id="wx"></div>
-    <div id="money"></div>
-    <div id="map"></div>
-    <div class="list" id="list"><div class="skel"></div><div class="skel"></div></div>
-    <div class="foot"><span id="upd"></span><br>Weather by <a href="https://open-meteo.com/">Open-Meteo</a> · Map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · Photos from Wikimedia Commons and Google Maps (credited on each stop)</div>
-  </div>
+<div id="mainwrap">
+  <div id="map"></div>
+  <div class="topbar"><div class="brand">🗻 <b>Goh Japan Trip 2027</b><span>View only</span></div></div>
+  <div class="fabs"><button class="fab" id="me" aria-label="Show where I am" title="Show where I am">➤</button><button class="fab" id="fit" aria-label="Show the whole day" title="Show the whole day">⤢</button></div>
+  <div class="toast" id="toast"></div>
+  <section id="sheet">
+    <div class="grab" id="grab" aria-label="Drag to resize"><i></i></div>
+    <div class="chips" id="chips"></div>
+    <div class="sc" id="sc">
+      <div class="pad" id="dayview">
+        <div class="next" id="next">Loading the plan…</div><div class="tobook" id="tobook" hidden></div>
+        <div class="cover" id="cover"></div>
+        <div id="wx"></div>
+        <div id="money"></div>
+        <div class="list" id="list"><div class="skel"></div><div class="skel"></div></div>
+        <div class="foot"><span id="upd"></span><br>Weather by <a href="https://open-meteo.com/">Open-Meteo</a> · Map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, tiles © <a href="https://www.esri.com/">Esri</a> · Routes by <a href="https://routing.openstreetmap.de/about.html">FOSSGIS OSRM</a> · Photos from Wikimedia Commons and Google Maps (credited on each stop)</div>
+      </div>
+      <div class="pad" id="card" hidden></div>
+    </div>
+  </section>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
@@ -290,6 +364,7 @@ function build(data, cached){
   const t = todayIndex();
   show(t >= 0 ? t : (current < DAYS.length ? current : 0), true);
   upNext();
+  if (t >= 0){ const k = nowIndex(); if (k >= 0) setTimeout(() => flyTo([DAYS[t].stops[k].lat, DAYS[t].stops[k].lng], 16), 400); }
   loadWeather();
 }
 
@@ -355,7 +430,9 @@ function drawMoney(d){
 }
 
 // ---- Today mode: highlight where we are now and what's next ----------------
-function markNow(){
+function nowIndex(){ const d = DAYS[current]; if (!d || current !== todayIndex()) return -1; const now = NOW(); let c = -1, n = -1;
+  d.stops.forEach((s, k) => { const a = at(d, s.Time), l = new Date(a.getTime() + (stayMin(s) || 0) * 6e4); if (now >= a && now < l) c = k; if (n < 0 && a > now) n = k; }); return c >= 0 ? c : n; }
+function markNow(){ setTimeout(markNowCard, 0);
   document.querySelectorAll(".nowb").forEach(e => e.remove());
   document.querySelectorAll(".stop.now").forEach(e => e.classList.remove("now"));
   const d = DAYS[current]; if (!d || current !== todayIndex()) return;
@@ -422,84 +499,254 @@ function drawWeather(d){
 }
 
 // ---- Map + list -------------------------------------------------------------
-const map = L.map("map", {zoomControl:false, scrollWheelZoom:false, attributionControl:true});
-L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom:19, attribution:"© OpenStreetMap"}).addTo(map);
+// Day colours: chips, pins, route lines and the list all use the day's colour
+const DCOL = ["#64748b","#ea580c","#0891b2","#2563eb","#db2777","#7c3aed","#059669","#d97706","#dc2626","#475569"];
+const dcol = d => DCOL[(+d.Day) % DCOL.length];
+// Little picture for each kind of stop
+const TAGI = [[/breakfast/i,"🥐"],[/lunch|dinner|supper|food/i,"🍽️"],[/snack|tea|cafe|café|dessert|sweet/i,"🍡"],[/hotel/i,"🏨"],[/shop|souvenir|outlet/i,"🛍️"],[/photo|view|sunset|deck/i,"📸"],[/shrine|temple/i,"⛩️"],[/park/i,"🅿️"],[/flight|airport/i,"✈️"],[/stroll|walk|street/i,"🚶"],[/bag|pick|drop|car/i,"🚗"],[/garden|lake|nature/i,"🌳"]];
+const tagIcon = s => (TAGI.find(([r]) => r.test(s.Tag || "")) || [, "📍"])[1];
+// Precomputed road/footpath lines (tools/make-routes.mjs → routes.json)
+let ROUTES = {};
+const routesReady = fetch("routes.json").then(r => r.ok ? r.json() : {}).then(j => ROUTES = j).catch(() => {});
+function decode(str){ // Google encoded polyline, precision 5
+  let i = 0, lat = 0, lng = 0; const out = [];
+  while (i < str.length){
+    for (const k of [0, 1]){ let b, sh = 0, r = 0; do { b = str.charCodeAt(i++) - 63; r |= (b & 31) << sh; sh += 5; } while (b >= 32);
+      const v = r & 1 ? ~(r >> 1) : r >> 1; if (k) lng += v; else lat += v; }
+    out.push([lat / 1e5, lng / 1e5]);
+  }
+  return out;
+}
+function arc(a, b){ // gentle curve for train legs (we don't have the real rail line)
+  const [x1, y1] = a, [x2, y2] = b, mx = (x1 + x2) / 2, my = (y1 + y2) / 2, cx = mx - (y2 - y1) * .18, cy = my + (x2 - x1) * .18, pts = [];
+  for (let t = 0; t <= 1.0001; t += 1 / 24) pts.push([(1-t)*(1-t)*x1 + 2*(1-t)*t*cx + t*t*x2, (1-t)*(1-t)*y1 + 2*(1-t)*t*cy + t*t*y2]);
+  return pts;
+}
+const legKey = (a, b, m) => a.lat + "," + a.lng + ";" + b.lat + "," + b.lng + ";" + m;
+
+const map = L.map("map", {zoomControl:false, attributionControl:true});
+L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {maxZoom:19, attribution:"Tiles © Esri, HERE, Garmin, © OpenStreetMap"}).addTo(map);
+map.attributionControl.setPosition("topleft");
 const layer = L.layerGroup().addTo(map);
 const chips = document.getElementById("chips");
+const sheet = document.getElementById("sheet"), sc = document.getElementById("sc");
+const wide = () => innerWidth >= 900;
+let pins = [], sel = -1, listScroll = 0;
+
+// ---- Bottom sheet: peek / half / full ----------------------------------------
+const SNAP = {peek: () => 168, half: () => Math.round(innerHeight * .5), full: () => innerHeight - 70 - (parseInt(getComputedStyle(document.documentElement).getPropertyValue("--sat")) || 0)};
+let snap = "half";
+function setSnap(n){ snap = n; if (wide()){ sheet.style.height = ""; return; } sheet.style.height = SNAP[n]() + "px"; document.querySelector(".fabs").style.opacity = n === "full" ? 0 : 1; }
+const sheetH = () => wide() ? 0 : sheet.getBoundingClientRect().height;
+(function dragSheet(){
+  let y0 = null, h0 = 0, moved = false, t0 = 0;
+  const start = y => { if (wide()) return; y0 = y; h0 = sheet.getBoundingClientRect().height; moved = false; t0 = Date.now(); sheet.classList.add("drag"); };
+  const move = y => { if (y0 == null) return; const dy = y0 - y; if (Math.abs(dy) > 4) moved = true; sheet.style.height = Math.max(120, Math.min(SNAP.full(), h0 + dy)) + "px"; };
+  const end = y => { if (y0 == null) return; sheet.classList.remove("drag");
+    const h = sheet.getBoundingClientRect().height, v = (y0 - y) / Math.max(1, Date.now() - t0); y0 = null;
+    if (!moved){ setSnap(snap === "half" ? "full" : "half"); return; }
+    if (Math.abs(v) > .5) setSnap(v > 0 ? (h0 < SNAP.half() - 10 ? "half" : "full") : (h0 > SNAP.half() + 10 ? "half" : "peek"));
+    else setSnap(["peek", "half", "full"].reduce((b, n) => Math.abs(SNAP[n]() - h) < Math.abs(SNAP[b]() - h) ? n : b, "half")); };
+  const g = document.getElementById("grab");
+  g.addEventListener("touchstart", e => start(e.touches[0].clientY), {passive:true});
+  g.addEventListener("touchmove", e => move(e.touches[0].clientY), {passive:true});
+  g.addEventListener("touchend", e => end(e.changedTouches[0].clientY));
+  g.addEventListener("mousedown", e => { start(e.clientY); const mm = ev => move(ev.clientY), mu = ev => { end(ev.clientY); removeEventListener("mousemove", mm); removeEventListener("mouseup", mu); }; addEventListener("mousemove", mm); addEventListener("mouseup", mu); });
+  // Pulling the list down from its top shrinks the sheet; scrolling the list up from half opens it fully
+  let sy = null, sh0 = 0;
+  sc.addEventListener("touchstart", e => { sy = e.touches[0].clientY; sh0 = sc.scrollTop; }, {passive:true});
+  sc.addEventListener("touchmove", e => { if (sy == null || wide()) return; const dy = e.touches[0].clientY - sy;
+    if (snap !== "full" && dy < -24){ setSnap("full"); sy = null; }
+    else if (sh0 <= 0 && sc.scrollTop <= 0 && dy > 50){ setSnap(snap === "full" ? "half" : "peek"); sy = null; } }, {passive:true});
+  addEventListener("resize", () => setSnap(snap));
+})();
+// Map framing that leaves room for the sheet (bottom on phones, left on laptops)
+const pad = () => wide() ? {paddingTopLeft:[450, 70], paddingBottomRight:[40, 40]} : {paddingTopLeft:[30, 70], paddingBottomRight:[30, sheetH() + 24]};
+function fitDay(animate){
+  const d = DAYS[current]; if (!d) return;
+  const pts = d.stops.flatMap(s => [[s.lat, s.lng]].concat(s.opts.map(o => [o.lat, o.lng])));
+  if (!pts.length){ map.setView(d["Weather lat"] ? [+d["Weather lat"], +d["Weather lng"]] : [35.68, 139.76], 11); return; }
+  if (pts.length === 1){ flyTo(pts[0], 15, animate); return; }
+  map.flyToBounds(pts, {...pad(), maxZoom:16, animate: !!animate, duration:.8});
+}
+function flyTo(ll, z, animate){ // put the point in the middle of the visible part of the map
+  const size = map.getSize(), zoom = z ?? map.getZoom(), p = map.project(ll, zoom);
+  const visH = size.y - (wide() ? 0 : sheetH()), off = wide() ? L.point(-215, 0) : L.point(0, size.y / 2 - (70 + (visH - 70) / 2));
+  const c = map.unproject(p.add(off), zoom);
+  animate === false ? map.setView(c, zoom) : map.flyTo(c, zoom, {duration:.7});
+}
+
 function drawChips(){
   const t = todayIndex();
   chips.innerHTML = "";
   DAYS.forEach((d, i) => {
     const c = document.createElement("button"), w = wxFor(d);
     c.className = "chip" + (i === current ? " on" : "") + (i === t ? " today" : "");
+    c.style.setProperty("--dc", dcol(d));
     c.innerHTML = "<b>Day " + esc(d.Day) + "</b>" + esc(fmtDate(d.Date)) + (w ? '<span class="w">' + w.icon + " " + w.hi + "°</span>" : "");
     c.onclick = () => show(i);
     chips.appendChild(c);
+  });
+  const on = chips.children[current]; if (on) chips.scrollLeft = on.offsetLeft - 12;
+}
+const nice = n => n.replace(/^[^:]{0,25}:\s*/, "").split(/[(,]/)[0].trim();
+const mode = (d, s) => (s && s.Travel) || d.Travel || "transit";
+const legFrom = p => p && p.opts.length ? p.opts[0] : p; // leaving an options stop: they're next door, use the first
+// One leg = how we get from stop k-1 to stop k (and to each option, if the stop has options)
+function legs(d, k){
+  const s = d.stops[k], prev = d.stops[k-1]; if (!prev) return [];
+  const m = mode(d, s), from = legFrom(prev), os = s.opts;
+  const lv = leaveAt(prev), ar = toMin(s.Time), go = lv != null && ar != null && ar >= lv ? ar - lv : null;
+  const r = ROUTES[legKey(from, s, m)];
+  return (os.length ? os : [null]).map(o => ({o, m, from, prev, s, lv, go, km: r ? r.km : null}));
+}
+function legLink(L1){
+  const {o, m, from, prev, s, lv, go, km} = L1;
+  const icon = m === "driving" ? "🚗" : m === "walking" ? "🚶" : "🚇", verb = m === "driving" ? "Drive" : m === "walking" ? "Walk" : "Train";
+  const a = document.createElement("a"); a.className = "leg " + (m === "driving" ? "drive" : m === "walking" ? "walk" : "train"); a.target = "_blank"; a.rel = "noopener";
+  a.href = dir(o || s, m, from);
+  const when = lv != null ? "Leave " + hhmm(lv) + (go ? " · about " + dur(go) + " " + (m === "driving" ? "drive" : m === "walking" ? "walk" : "by train") : "") + " → " : "";
+  const dist = km ? " <small>· " + (km < 1 ? Math.round(km * 1000 / 50) * 50 + " m" : km + " km") + "</small>" : "";
+  a.innerHTML = when ? icon + " <span>" + when + (o ? esc(o.label) : esc(nice(s.Place))) + dist + "</span> <b>›</b>"
+    : o ? icon + " " + verb + " to " + esc(o.label) + " from " + esc(nice(prev.Place)) + dist + " <b>›</b>"
+    : (m === "driving" ? "🚗 Driving route" : m === "walking" ? "🚶 Walking route" : "🚇 Train route") + " · " + esc(nice(prev.Place)) + " → " + esc(nice(s.Place)) + dist + " <b>›</b>";
+  return a;
+}
+function drawRoutes(d){
+  const col = dcol(d);
+  d.stops.forEach((s, k) => {
+    const prev = d.stops[k-1]; if (!prev) return;
+    const m = mode(d, s), from = legFrom(prev), r = ROUTES[legKey(from, s, m)];
+    const a = [from.lat, from.lng], b = [s.lat, s.lng];
+    if (a[0] === b[0] && a[1] === b[1]) return;
+    if (r){
+      const pts = decode(r.g);
+      L.polyline(pts, {color:"#fff", weight:9, opacity:.9, lineCap:"round", lineJoin:"round", interactive:false}).addTo(layer);
+      L.polyline(pts, m === "walking" ? {color:col, weight:6, opacity:1, dashArray:"0.1 10", lineCap:"round", interactive:false} : {color:col, weight:5, opacity:.95, lineJoin:"round", interactive:false}).addTo(layer);
+    } else {
+      const pts = m === "walking" ? [a, b] : arc(a, b);
+      L.polyline(pts, {color:"#fff", weight:7, opacity:.8, interactive:false}).addTo(layer);
+      L.polyline(pts, {color:col, weight:3.5, opacity:.9, dashArray: m === "walking" ? "0.1 9" : "8 7", lineCap:"round", interactive:false}).addTo(layer);
+      if (m !== "walking" && m !== "driving") L.marker(pts[12], {icon: L.divIcon({className:"trainicon", html:"🚇", iconSize:[24,24]}), interactive:false, keyboard:false}).addTo(layer);
+    }
   });
 }
 function show(i, initial){
   current = i;
   const d = DAYS[i];
+  document.documentElement.style.setProperty("--dc", dcol(d));
+  sheet.style.setProperty("--dc", dcol(d));
   [...chips.children].forEach((c, j) => c.classList.toggle("on", i === j));
   if (chips.children[i]) chips.children[i].scrollIntoView({block:"nearest", inline:"nearest", behavior: initial ? "auto" : "smooth"});
-  document.getElementById("dt").textContent = "Day " + d.Day + " · " + d.Title;
-  document.getElementById("ds").textContent = fmtDate(d.Date) + (d.Subtitle ? " · " + ampm(d.Subtitle) : "");
+  closeCard(true);
+  drawCover(d);
   drawWeather(d);
   drawMoney(d);
-  layer.clearLayers();
+  layer.clearLayers(); pins = []; sel = -1;
   const list = document.getElementById("list"); list.innerHTML = "";
-  const mode = s => (s && s.Travel) || d.Travel || "transit";
-  if (!d.stops.length){
-    if (d["Weather lat"]) map.setView([+d["Weather lat"], +d["Weather lng"]], 11); else map.setView([35.68, 139.76], 10);
-    list.innerHTML = '<div class="empty">The plan for this day is coming soon.</div>';
-    return;
-  }
-  const pts = d.stops.map(s => [s.lat, s.lng]);
-  if (pts.length > 1) L.polyline(pts, {color:"#c2410c", weight:3, opacity:.7, dashArray:"6 6"}).addTo(layer);
-  d.stops.forEach((s, k) => L.marker([s.lat, s.lng], {icon: L.divIcon({className:"pin", html:String(k+1), iconSize:[26,26]}), title: s.Place}).addTo(layer).on("click", () => openStop(k)));
-  if (pts.length > 1) map.fitBounds(pts, {padding:[28,28]}); else map.setView(pts[0], 14);
+  if (!d.stops.length){ fitDay(!initial); list.innerHTML = '<div class="empty">The plan for this day is coming soon.</div>'; return; }
+  drawRoutes(d);
   d.stops.forEach((s, k) => {
-    const prev = d.stops[k-1], m = mode(s);
-    const os = opts(s), icon = m === "driving" ? "🚗" : m === "walking" ? "🚶" : "🚇", verb = m === "driving" ? "Drive" : m === "walking" ? "Walk" : "Train";
-    const from = prev && prev.opts.length ? prev.opts[0] : prev; // leaving an options stop: they're next door, use the first
-    if (prev){
-      (os.length ? os : [null]).forEach(o => {
-        const l = document.createElement("a"); l.className = "leg"; l.target = "_blank"; l.rel = "noopener";
-        l.href = dir(o || s, m, from);
-        const lv = leaveAt(prev), ar = toMin(s.Time), go = lv != null && ar != null && ar >= lv ? ar - lv : null;
-        const when = lv != null ? "Leave " + hhmm(lv) + (go ? " · about " + dur(go) + " " + (m === "driving" ? "drive" : m === "walking" ? "walk" : "by train") : "") + " → " : "";
-        l.innerHTML = when ? icon + " " + when + (o ? esc(o.label) : esc(short(s.Place))) + " <b>›</b>"
-          : o ? icon + " " + verb + " to " + esc(o.label) + " from " + esc(short(prev.Place)) + " <b>›</b>"
-          : (m === "driving" ? "🚗 Driving route" : m === "walking" ? "🚶 Walking route" : "🚇 Train route") + " · " + esc(short(prev.Place)) + " → " + esc(short(s.Place)) + " <b>›</b>";
-        list.appendChild(l);
-      });
-    }
-    const imgs = photos(s.Photo), img = imgs[0] || "", credits = (s["Photo credit"] || "").split("|").map(x => x.trim()).filter(Boolean);
+    s.opts.forEach(o => L.marker([o.lat, o.lng], {icon: L.divIcon({className:"opin", html:esc((/^Option\s+([A-Z])/.exec(o.label) || [, "•"])[1]), iconSize:[22,22]}), title:o.label}).addTo(layer).on("click", () => openStop(k)));
+    pins[k] = L.marker([s.lat, s.lng], {icon: L.divIcon({className:"mpin", html:String(k+1), iconSize:[26,26]}), title: s.Place, riseOnHover:true}).addTo(layer).on("click", () => openStop(k));
+  });
+  fitDay(!initial);
+  sc.scrollTop = 0;
+  d.stops.forEach((s, k) => {
+    legs(d, k).forEach(l => list.appendChild(legLink(l)));
+    const imgs = photos(s.Photo), img = imgs[0] || "";
     const el = document.createElement("div"); el.className = "stop"; el.id = "s" + k;
-    const alt = m === "driving" ? "transit" : "driving";
-    el.innerHTML =
-      '<button class="row" aria-expanded="false">' + (img ? '<img class="thumb" loading="lazy" src="' + esc(img) + '" alt="">' : '<div class="ph">📍</div>') +
-      '<div style="flex:1;min-width:0"><div class="time"><span class="n">' + (k+1) + "</span>" + esc(leaveAt(s) != null && stayMin(s) > 0 ? span(toMin(s.Time), leaveAt(s)) : t12(s.Time)) + '</div><div class="name">' + esc(s.Place) + "</div>" + (s.Tag ? '<span class="tag">' + esc(s.Tag) + "</span>" : "") + (stayMin(s) > 0 ? '<span class="stay">⏱ ' + dur(stayMin(s)) + "</span>" : "") + costTag(s) + (bookState(s) === "book" ? '<span class="bk">📅 Book ahead</span>' : bookState(s) === "booked" ? '<span class="bk ok">✅ Booked</span>' : "") + '</div><div class="chev">⌄</div></button>' +
-      '<div class="more">' + gallery(imgs, os.map(o => o.label), s.Place) + '<div class="body">' + (stayMin(s) != null && toMin(s.Time) != null ? '<div class="timing">' + (stayMin(s) > 0 ? "<span>Arrive<b>" + esc(t12(s.Time)) + "</b></span><span>Spend about<b>" + dur(stayMin(s)) + "</b></span><span>Leave by<b>" + hhmm(leaveAt(s)) + "</b></span>" : "<span>Leave at<b>" + esc(t12(s.Time)) + "</b></span>") + "</div>" : "") + (s.Note ? "<p>" + esc(ampm(s.Note)) + "</p>" : "") + foodBox(s.Food) + '<div class="btns">' +
-      (prev ? (os.length ? os.map(o => '<a class="btn go" target="_blank" rel="noopener" href="' + dir(o, m, from) + '">' + icon + " " + verb + " to " + esc(o.label) + " from " + esc(short(prev.Place)) + "</a>").join("")
-        : '<a class="btn go" target="_blank" rel="noopener" href="' + dir(s, m, from) + '">' + icon + " " + verb + " from " + esc(short(prev.Place)) + "</a>") : "") +
-      (os.length ? os.map(o => '<a class="btn" target="_blank" rel="noopener" href="' + dir(o, m) + '">🧭 ' + esc(o.label.split("·")[0].trim()) + " from where I am</a>").join("")
-        : '<a class="btn' + (prev ? "" : " go") + '" target="_blank" rel="noopener" href="' + dir(s, m) + '">🧭 From where I am</a>') +
-      '<a class="btn" target="_blank" rel="noopener" href="' + dir(s, alt, prev) + '">' + (alt === "transit" ? "🚇 Train instead" : "🚕 Taxi instead") + "</a>" +
-      "</div>" + (img && credits.length ? '<div class="credit">' + credits.map(credit).join("<br>") + "</div>" : "") + "</div></div>";
-    const row = el.querySelector(".row");
-    const strip = el.querySelector(".strip");
-    if (strip) strip.addEventListener("scroll", () => { const j = Math.round(strip.scrollLeft / strip.clientWidth); el.querySelectorAll(".dots i").forEach((d, n) => d.classList.toggle("on", n === j)); const h = el.querySelector(".hint"); if (h && j > 0) h.remove(); }, {passive:true});
-    row.onclick = () => { el.classList.toggle("open"); row.setAttribute("aria-expanded", el.classList.contains("open")); };
+    el.innerHTML = '<button class="row">' + (img ? '<img class="thumb" loading="lazy" src="' + esc(img) + '" alt="">' : '<div class="ph">' + tagIcon(s) + "</div>") +
+      '<div style="flex:1;min-width:0"><div class="time"><span class="n">' + (k+1) + "</span>" + esc(leaveAt(s) != null && stayMin(s) > 0 ? span(toMin(s.Time), leaveAt(s)) : t12(s.Time)) + '</div><div class="name">' + esc(s.Place) + "</div>" + pillsFor(s) + '</div><div class="chev">›</div></button>';
+    el.querySelector(".row").onclick = () => openStop(k);
     list.appendChild(el);
   });
   markNow();
 }
-function openStop(k){
-  const el = document.getElementById("s" + k); if (!el) return;
-  el.classList.add("open"); el.querySelector(".row").setAttribute("aria-expanded", "true");
-  el.scrollIntoView({behavior:"smooth", block:"center"});
+const pillsFor = s => (s.Tag ? '<span class="tag">' + tagIcon(s) + " " + esc(s.Tag) + "</span>" : "") + (stayMin(s) > 0 ? '<span class="stay">⏱ ' + dur(stayMin(s)) + "</span>" : "") + costTag(s) + (bookState(s) === "book" ? '<span class="bk">📅 Book ahead</span>' : bookState(s) === "booked" ? '<span class="bk ok">✅ Booked</span>' : "");
+function drawCover(d){
+  const c = document.getElementById("cover");
+  // Days tab "Cover" column = the day's highlight photo, optionally "file|top" (or any CSS position) to choose the framing.
+  // Credit: "Cover credit" column, else the credit of the stop that uses the same photo.
+  const pic = d.stops.find(s => s.Photo && !/hotel|inn|airport|car park|park:|nichu|refuel|klia|residences|leave/i.test(s.Place + " " + s.Tag));
+  const [cf, cpos] = (d.Cover || "").split("|").map(x => x.trim());
+  const img = cf ? photo(cf) : pic ? photos(pic.Photo)[0] : "photos/hero.jpg";
+  let cred = d["Cover credit"] || "";
+  if (!cred) DAYS.some(x => x.stops.some(s => { const i = photos(s.Photo).indexOf(img); if (i < 0) return false; cred = (s["Photo credit"] || "").split("|")[i] || ""; return true; }));
+  let walk = 0, wkm = 0, dkm = 0, train = 0;
+  d.stops.forEach((s, k) => legs(d, k).slice(0, 1).forEach(l => { if (l.m === "walking"){ walk += l.go || 0; wkm += l.km || 0; } else if (l.m === "driving") dkm += l.km || 0; else train++; }));
+  const cost = dayCost(d).tot, st = [];
+  if (d.stops.length) st.push("📍 " + d.stops.length + " stops");
+  if (walk) st.push("🚶 about " + dur(walk) + " walking" + (wkm >= .5 ? " · " + wkm.toFixed(1) + " km" : ""));
+  if (dkm) st.push("🚗 " + Math.round(dkm) + " km driving");
+  if (train) st.push("🚇 " + train + " train ride" + (train > 1 ? "s" : ""));
+  if (cost[1]) st.push("💴 " + yr(cost.map(r100)) + " pp");
+  c.innerHTML = '<div class="pic"><img src="' + esc(img) + '" alt="" style="object-position:' + esc(cpos || "center") + '"><div class="shade"></div>' + '<div class="t"><span class="dn">Day ' + esc(d.Day) + " · " + esc(fmtDate(d.Date)) + "</span><h2>" + esc(d.Title) + '</h2></div></div><div class="info">' + (d.Subtitle ? "<p>" + esc(ampm(d.Subtitle)) + "</p>" : "") + '<div class="stats">' + st.map(x => "<span>" + x + "</span>").join("") + "</div>" + (cred ? '<span class="cr">Cover photo: ' + esc(cred.trim()) + "</span>" : "") + "</div>";
 }
+// ---- Place card: tap a stop or a pin ------------------------------------------
+function openStop(k){
+  const d = DAYS[current], s = d && d.stops[k]; if (!s) return;
+  if (document.getElementById("card").hidden) listScroll = sc.scrollTop;
+  sel = k;
+  pins.forEach((p, j) => { const e = p.getElement(); if (e) e.classList.toggle("sel", j === k); p.setZIndexOffset(j === k ? 1000 : 0); p.unbindTooltip(); });
+  pins[k].bindTooltip(s.Place.replace(/^[^:]{0,25}:\s*/, "").split(/[(,]/)[0].trim(), {permanent:true, direction:"top", offset:[0, -16], className:"lbl"}).openTooltip();
+  const imgs = photos(s.Photo), credits = (s["Photo credit"] || "").split("|").map(x => x.trim()).filter(Boolean), os = s.opts, m = mode(d, s), prev = d.stops[k-1], from = legFrom(prev);
+  const card = document.getElementById("card");
+  card.innerHTML = '<div class="ctop"><button class="back" id="cback">‹ Day ' + esc(d.Day) + ' list</button><span class="of">' + (k+1) + " of " + d.stops.length + '</span><button class="nav" id="cprev" aria-label="Previous stop"' + (k ? "" : " disabled") + '>‹</button><button class="nav" id="cnext" aria-label="Next stop"' + (k < d.stops.length - 1 ? "" : " disabled") + ">›</button></div>" +
+    '<div class="ct"><span class="n">' + (k+1) + "</span>" + esc(leaveAt(s) != null && stayMin(s) > 0 ? span(toMin(s.Time), leaveAt(s)) : t12(s.Time)) + '</div><h2 class="name">' + esc(s.Place) + '</h2><div class="pills">' + pillsFor(s) + "</div>" +
+    (imgs.length ? '<div class="pics">' + gallery(imgs, os.map(o => o.label), s.Place) + "</div>" : "") +
+    (stayMin(s) != null && toMin(s.Time) != null ? '<div class="timing">' + (stayMin(s) > 0 ? "<span>Arrive<b>" + esc(t12(s.Time)) + "</b></span><span>Spend about<b>" + dur(stayMin(s)) + "</b></span><span>Leave by<b>" + hhmm(leaveAt(s)) + "</b></span>" : "<span>Leave at<b>" + esc(t12(s.Time)) + "</b></span>") + "</div>" : "") +
+    '<div class="getthere"></div>' + (s.Note ? '<p class="note">' + esc(ampm(s.Note)) + "</p>" : "") + foodBox(s.Food) + '<div class="btns">' +
+    (prev ? (os.length ? os.map(o => '<a class="btn go" target="_blank" rel="noopener" href="' + dir(o, m, from) + '">🧭 Directions to ' + esc(o.label) + " from " + esc(nice(prev.Place)) + "</a>").join("")
+      : '<a class="btn go" target="_blank" rel="noopener" href="' + dir(s, m, from) + '">🧭 Directions from ' + esc(nice(prev.Place)) + "</a>") : "") +
+    (os.length ? os.map(o => '<a class="btn" target="_blank" rel="noopener" href="' + dir(o, m) + '">📍 ' + esc(o.label.split("·")[0].trim()) + " from where I am</a>").join("")
+      : '<a class="btn' + (prev ? "" : " go") + '" target="_blank" rel="noopener" href="' + dir(s, m) + '">📍 From where I am</a>') +
+    (m === "driving" ? '<a class="btn" target="_blank" rel="noopener" href="' + dir(s, "transit", prev) + '">🚇 Train instead</a>' : "") +
+    "</div>" + (imgs.length && credits.length ? '<div class="credit">' + credits.map(credit).join("<br>") + "</div>" : "");
+  legs(d, k).forEach(l => card.querySelector(".getthere").appendChild(legLink(l)));
+  const strip = card.querySelector(".strip");
+  if (strip) strip.addEventListener("scroll", () => { const j = Math.round(strip.scrollLeft / strip.clientWidth); card.querySelectorAll(".dots i").forEach((x, n) => x.classList.toggle("on", n === j)); const h = card.querySelector(".hint"); if (h && j > 0) h.remove(); }, {passive:true});
+  card.querySelector("#cback").onclick = () => closeCard();
+  card.querySelector("#cprev").onclick = () => openStop(k - 1);
+  card.querySelector("#cnext").onclick = () => openStop(k + 1);
+  document.getElementById("dayview").hidden = true; card.hidden = false; sc.scrollTop = 0;
+  if (snap === "peek") setSnap("half");
+  setTimeout(() => flyTo([s.lat, s.lng], Math.max(map.getZoom(), m === "driving" && !os.length ? 15 : 16)), snap === "peek" ? 330 : 0);
+  markNowCard();
+}
+function closeCard(quiet){
+  const card = document.getElementById("card");
+  if (card.hidden) return;
+  card.hidden = true; document.getElementById("dayview").hidden = false;
+  pins.forEach(p => { const e = p.getElement(); if (e) e.classList.remove("sel"); p.setZIndexOffset(0); p.unbindTooltip(); });
+  sel = -1;
+  if (!quiet){ sc.scrollTop = listScroll; fitDay(true); }
+}
+// Today mode on the card too
+function markNowCard(){
+  const card = document.getElementById("card"); if (card.hidden || sel < 0) return;
+  card.querySelectorAll(".nowb").forEach(e => e.remove());
+  const row = document.getElementById("s" + sel), b = row && row.querySelector(".nowb");
+  if (b) card.querySelector(".pills").insertAdjacentHTML("afterbegin", b.outerHTML);
+}
+// ---- Where am I (blue dot) ------------------------------------------------------
+let meDot = null, meAcc = null, meWatch = null, meFirst = true;
+function toast(t){ const e = document.getElementById("toast"); e.textContent = t; e.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove("on"), 3500); }
+document.getElementById("me").onclick = () => {
+  if (meDot){ flyTo(meDot.getLatLng(), Math.max(map.getZoom(), 16)); return; }
+  if (!navigator.geolocation){ toast("This phone can't share its location"); return; }
+  toast("Finding you…");
+  meFirst = true;
+  meWatch = navigator.geolocation.watchPosition(p => {
+    const ll = [p.coords.latitude, p.coords.longitude];
+    if (!meDot){ meAcc = L.circle(ll, {radius:p.coords.accuracy, color:"#1a73e8", weight:1, fillOpacity:.1, interactive:false}).addTo(map);
+      meDot = L.marker(ll, {icon: L.divIcon({className:"medot", iconSize:[18,18]}), zIndexOffset:2000, interactive:false}).addTo(map); }
+    else { meDot.setLatLng(ll); meAcc.setLatLng(ll).setRadius(p.coords.accuracy); }
+    document.getElementById("me").classList.add("on");
+    if (meFirst){ meFirst = false; flyTo(ll, 16); document.getElementById("toast").classList.remove("on"); }
+  }, e => toast(e.code === 1 ? "Location is off. Allow it in your browser settings to see the blue dot." : "Couldn't find your location"), {enableHighAccuracy:true, maximumAge:15000});
+};
+document.getElementById("fit").onclick = () => { closeCard(); fitDay(true); };
 
 // ---- Checklist page (#checklist) ------------------------------------------------
 // Read-only. Source: the "Checklist" tab. Status "Done" or "Booked" ticks an item;
@@ -594,12 +841,13 @@ function route(){
   document.getElementById("ckwrap").hidden = !ck;
   document.getElementById("altwrap").hidden = !alt;
   document.getElementById("mainwrap").hidden = ck || alt;
-  if (ck || alt) window.scrollTo(0, 0); else setTimeout(() => map.invalidateSize(), 0);
+  if (ck || alt) window.scrollTo(0, 0); else setTimeout(() => { map.invalidateSize(); setSnap(snap); }, 0);
 }
 window.addEventListener("hashchange", route);
 let CHECK = [], ALTS = [];
+setSnap("half");
 route();
-load();
+routesReady.then(load);
 setInterval(upNext, 60e3);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
 </script>
