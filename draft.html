@@ -193,9 +193,10 @@ html,body{height:100%}
 .sc{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:0 0 calc(30px + env(safe-area-inset-bottom))}
 .sc .next{margin-top:2px}
 .cover{position:relative;margin:12px 0 10px;border-radius:var(--radius);overflow:hidden;background:#2a3b55;min-height:150px}
+.cover{min-height:190px}
 .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cover .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 20%,rgba(0,0,0,.72))}
-.cover .t{position:relative;padding:58px 14px 12px;color:#fff}
+.cover .t{position:relative;padding:90px 14px 12px;color:#fff}
 .cover .dn{display:inline-block;background:var(--dc);color:#fff;font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px;margin-bottom:4px}
 .cover h2{margin:0;font-size:20px;font-weight:650;line-height:1.2;text-wrap:balance}
 .cover p{margin:3px 0 0;font-size:12px;opacity:.92;line-height:1.4}
@@ -663,8 +664,9 @@ function show(i, initial){
 const pillsFor = s => (s.Tag ? '<span class="tag">' + tagIcon(s) + " " + esc(s.Tag) + "</span>" : "") + (stayMin(s) > 0 ? '<span class="stay">⏱ ' + dur(stayMin(s)) + "</span>" : "") + costTag(s) + (bookState(s) === "book" ? '<span class="bk">📅 Book ahead</span>' : bookState(s) === "booked" ? '<span class="bk ok">✅ Booked</span>' : "");
 function drawCover(d){
   const c = document.getElementById("cover");
+  // Days tab "Cover" column = the day's highlight photo; otherwise the first sightseeing photo
   const pic = d.stops.find(s => s.Photo && !/hotel|inn|airport|car park|park:|nichu|refuel|klia|residences|leave/i.test(s.Place + " " + s.Tag));
-  const img = pic ? photos(pic.Photo)[0] : "photos/hero.jpg";
+  const img = d.Cover ? photo(d.Cover) : pic ? photos(pic.Photo)[0] : "photos/hero.jpg";
   let walk = 0, wkm = 0, dkm = 0, train = 0;
   d.stops.forEach((s, k) => legs(d, k).slice(0, 1).forEach(l => { if (l.m === "walking"){ walk += l.go || 0; wkm += l.km || 0; } else if (l.m === "driving") dkm += l.km || 0; else train++; }));
   const cost = dayCost(d).tot, st = [];
