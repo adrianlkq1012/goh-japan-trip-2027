@@ -192,16 +192,18 @@ html,body{height:100%}
 .chip.on b{color:#fff}
 .sc{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:0 0 calc(30px + env(safe-area-inset-bottom))}
 .sc .next{margin-top:2px}
-.cover{position:relative;margin:12px 0 10px;border-radius:var(--radius);overflow:hidden;background:#2a3b55;min-height:150px}
-.cover{min-height:190px}
-.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.cover .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 20%,rgba(0,0,0,.72))}
-.cover .t{position:relative;padding:90px 14px 12px;color:#fff}
+.cover{margin:12px 0 10px;border-radius:var(--radius);overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.cover .pic{position:relative;height:200px;background:#2a3b55}
+.cover .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover .pic .shade{position:absolute;left:0;right:0;bottom:0;height:60%;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.6))}
+.cover .pic .t{position:absolute;left:12px;right:12px;bottom:10px;color:#fff}
+.cover .cr{display:block;margin-top:8px;font-size:10px;color:var(--muted)}
 .cover .dn{display:inline-block;background:var(--dc);color:#fff;font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px;margin-bottom:4px}
-.cover h2{margin:0;font-size:20px;font-weight:650;line-height:1.2;text-wrap:balance}
-.cover p{margin:3px 0 0;font-size:12px;opacity:.92;line-height:1.4}
+.cover h2{margin:0;font-size:20px;font-weight:650;line-height:1.2;text-wrap:balance;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.cover .info{padding:10px 12px 12px}
+.cover .info p{margin:0;font-size:13px;color:var(--muted);line-height:1.45}
 .stats{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.stats span{background:rgba(255,255,255,.18);backdrop-filter:blur(4px);border-radius:999px;font-size:11px;font-weight:600;padding:2px 9px;white-space:nowrap}
+.stats span{background:var(--line);color:var(--text);border-radius:999px;font-size:11px;font-weight:600;padding:2px 9px;white-space:nowrap}
 .n{background:var(--dc)}
 .pin{background:var(--dc,#c2410c)}
 .list .stop{position:relative}
@@ -664,9 +666,13 @@ function show(i, initial){
 const pillsFor = s => (s.Tag ? '<span class="tag">' + tagIcon(s) + " " + esc(s.Tag) + "</span>" : "") + (stayMin(s) > 0 ? '<span class="stay">⏱ ' + dur(stayMin(s)) + "</span>" : "") + costTag(s) + (bookState(s) === "book" ? '<span class="bk">📅 Book ahead</span>' : bookState(s) === "booked" ? '<span class="bk ok">✅ Booked</span>' : "");
 function drawCover(d){
   const c = document.getElementById("cover");
-  // Days tab "Cover" column = the day's highlight photo; otherwise the first sightseeing photo
+  // Days tab "Cover" column = the day's highlight photo, optionally "file|top" (or any CSS position) to choose the framing.
+  // Credit: "Cover credit" column, else the credit of the stop that uses the same photo.
   const pic = d.stops.find(s => s.Photo && !/hotel|inn|airport|car park|park:|nichu|refuel|klia|residences|leave/i.test(s.Place + " " + s.Tag));
-  const img = d.Cover ? photo(d.Cover) : pic ? photos(pic.Photo)[0] : "photos/hero.jpg";
+  const [cf, cpos] = (d.Cover || "").split("|").map(x => x.trim());
+  const img = cf ? photo(cf) : pic ? photos(pic.Photo)[0] : "photos/hero.jpg";
+  let cred = d["Cover credit"] || "";
+  if (!cred) DAYS.some(x => x.stops.some(s => { const i = photos(s.Photo).indexOf(img); if (i < 0) return false; cred = (s["Photo credit"] || "").split("|")[i] || ""; return true; }));
   let walk = 0, wkm = 0, dkm = 0, train = 0;
   d.stops.forEach((s, k) => legs(d, k).slice(0, 1).forEach(l => { if (l.m === "walking"){ walk += l.go || 0; wkm += l.km || 0; } else if (l.m === "driving") dkm += l.km || 0; else train++; }));
   const cost = dayCost(d).tot, st = [];
@@ -675,7 +681,7 @@ function drawCover(d){
   if (dkm) st.push("🚗 " + Math.round(dkm) + " km driving");
   if (train) st.push("🚇 " + train + " train ride" + (train > 1 ? "s" : ""));
   if (cost[1]) st.push("💴 " + yr(cost.map(r100)) + " pp");
-  c.innerHTML = '<img src="' + esc(img) + '" alt=""><div class="shade"></div><div class="t"><span class="dn">Day ' + esc(d.Day) + " · " + esc(fmtDate(d.Date)) + "</span><h2>" + esc(d.Title) + "</h2>" + (d.Subtitle ? "<p>" + esc(ampm(d.Subtitle)) + "</p>" : "") + '<div class="stats">' + st.map(x => "<span>" + x + "</span>").join("") + "</div></div>";
+  c.innerHTML = '<div class="pic"><img src="' + esc(img) + '" alt="" style="object-position:' + esc(cpos || "center") + '"><div class="shade"></div>' + '<div class="t"><span class="dn">Day ' + esc(d.Day) + " · " + esc(fmtDate(d.Date)) + "</span><h2>" + esc(d.Title) + '</h2></div></div><div class="info">' + (d.Subtitle ? "<p>" + esc(ampm(d.Subtitle)) + "</p>" : "") + '<div class="stats">' + st.map(x => "<span>" + x + "</span>").join("") + "</div>" + (cred ? '<span class="cr">Cover photo: ' + esc(cred.trim()) + "</span>" : "") + "</div>";
 }
 // ---- Place card: tap a stop or a pin ------------------------------------------
 function openStop(k){
