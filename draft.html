@@ -584,6 +584,7 @@ function drawChips(){
     c.onclick = () => show(i);
     chips.appendChild(c);
   });
+  const on = chips.children[current]; if (on) chips.scrollLeft = on.offsetLeft - 12;
 }
 const nice = n => n.replace(/^[^:]{0,25}:\s*/, "").split(/[(,]/)[0].trim();
 const mode = (d, s) => (s && s.Travel) || d.Travel || "transit";
