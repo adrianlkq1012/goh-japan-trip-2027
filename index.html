@@ -238,6 +238,30 @@ html,body{height:100%}
   #sheet .chips{padding-top:14px}
   .topbar{left:442px}
 }
+/* Record expense (#expense): same beige and brown look as the planner */
+.topbar{flex-direction:column;align-items:flex-start;gap:8px}
+.recbtn{pointer-events:auto;text-decoration:none;background:#4e3d34;color:#efe6da;font-weight:700;font-size:13px;letter-spacing:.04em;padding:12px 16px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.recbtn[hidden]{display:none}
+.recbtn i{font-style:normal;background:#efe6da;color:#4e3d34;border-radius:999px;padding:1px 7px;margin-left:6px}
+.hasrec .toast{top:calc(118px + env(safe-area-inset-top))}
+#expwrap{position:fixed;inset:0;z-index:2000;overflow:auto;background:#e3d9cd;color:#1f2e2e;color-scheme:light}
+#expwrap[hidden],#expwrap [hidden]{display:none!important}
+.ex{max-width:520px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom))}
+.ex-back{display:inline-block;color:#4e3d34;text-decoration:none;font-weight:600;padding:10px 0}
+.ex h1{margin:4px 0 16px;background:#b8a692;padding:18px 14px 12px;font:400 28px/1 "Luckiest Guy",Impact,sans-serif;letter-spacing:.5px}
+.ex label{display:block;font:400 16px/1 "Luckiest Guy",Impact,sans-serif;letter-spacing:.4px;margin:16px 0 6px}
+.ex input,.ex select{display:block;width:100%;min-width:0;height:50px;border:0;border-radius:0;background:#97a093;color:#14201f;font:17px/1.2 -apple-system,system-ui,sans-serif;padding:0 12px;-webkit-appearance:none;appearance:none;text-align:left}
+.ex input::placeholder{color:#3f4a46}
+.ex select{background-image:linear-gradient(45deg,transparent 50%,#2c3633 50%),linear-gradient(135deg,#2c3633 50%,transparent 50%);background-position:calc(100% - 20px) 22px,calc(100% - 14px) 22px;background-size:6px 6px;background-repeat:no-repeat;padding-right:36px}
+.ex input:focus,.ex select:focus{outline:3px solid #4e3d34}
+.ex-post{display:block;width:100%;height:60px;margin-top:26px;border:0;border-radius:14px;background:#4e3d34;color:#efe6da;font:400 19px "Alfa Slab One",Rockwell,serif;letter-spacing:.5px;cursor:pointer}
+.ex-post:disabled{opacity:.55}
+.ex-msg{margin-top:14px;padding:12px;border-radius:10px;font-weight:600;background:#cdd2c5}
+.ex-msg.err{background:#efc9bf}.ex-msg.wait{background:#f0dca0}
+.ex h2{font:400 16px "Luckiest Guy",Impact,sans-serif;margin:28px 0 4px}
+.ex-it{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #c9bba9;font-size:15px}
+.ex-it small{display:block;color:#5e5045}.ex-it b{white-space:nowrap}
+.ex-it button{border:0;background:none;color:#8a2f1b;font:600 14px system-ui;padding:12px 0 12px 8px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -247,9 +271,28 @@ html,body{height:100%}
 <div class="wrap" id="altwrap" hidden>
   <div id="altview"></div>
 </div>
+<div id="expwrap" hidden><div class="ex">
+  <a class="ex-back" href="#">‹ Back to the plan</a>
+  <h1>RECORD EXPENSE</h1>
+  <form id="exlogin" autocomplete="off">
+    <label for="expass">FAMILY PASSCODE</label>
+    <input id="expass" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" required>
+    <button class="ex-post" type="submit">CONTINUE</button>
+  </form>
+  <form id="exform" autocomplete="off" hidden>
+    <label for="exdate">DATE</label><input id="exdate" type="date" required>
+    <label for="excat">CATEGORY</label><select id="excat" required></select>
+    <label for="exitem">DESCRIPTION</label><input id="exitem" maxlength="200" placeholder="e.g. Lunch at yellow" required>
+    <label for="examt">AMOUNT (¥)</label><input id="examt" inputmode="numeric" placeholder="0" required>
+    <label for="exby">PAID BY</label><select id="exby" required></select>
+    <button class="ex-post" type="submit">POST EXPENSE</button>
+  </form>
+  <div class="ex-msg" id="exmsg" role="status" hidden></div>
+  <div id="exlist"></div>
+</div></div>
 <div id="mainwrap">
   <div id="map"></div>
-  <div class="topbar"><div class="brand">🗻 <b>Goh Japan Trip 2027</b><span>View only</span></div></div>
+  <div class="topbar"><div class="brand">🗻 <b>Goh Japan Trip 2027</b><span>View only</span></div><a class="recbtn" id="recbtn" href="#expense" hidden>＋ RECORD EXPENSE<i id="recn" hidden></i></a></div>
   <div class="fabs"><button class="fab" id="me" aria-label="Show where I am" title="Show where I am">➤</button><button class="fab" id="fit" aria-label="Show the whole day" title="Show the whole day">⤢</button></div>
   <div class="toast" id="toast"></div>
   <section id="sheet">
@@ -836,8 +879,96 @@ document.addEventListener("click", e => {
   const q = e.target.closest("[data-alto]"); if (!q) return;
   const el = document.getElementById("alt" + q.dataset.alto); el.classList.toggle("open");
 });
+// ---- Record expense (#expense) ----------------------------------------------
+// Sends one expense to the planner's own script (Website.gs), which adds it to the
+// Expenses tab. The passcode is checked there, never here. Every expense is saved on
+// the phone first and removed only once the planner confirms it, so no signal = no loss.
+const EXPENSE_URL = "https://script.google.com/macros/s/AKfycbxyjiGhoLr4YlszlufOvGAlTibccVyFpkYyqY1TmwSwiHE2oXcTPsDLxQQzbbZ5y-9wVw/exec"; // empty = feature hidden
+const $x = id => document.getElementById(id);
+const exGet = (k, d) => { try { return JSON.parse(localStorage.getItem("gjx-" + k)) ?? d; } catch (e) { return d; } };
+const exSet = (k, v) => localStorage.setItem("gjx-" + k, JSON.stringify(v));
+const exToday = () => NOW().toLocaleDateString("en-CA", {timeZone: "Asia/Tokyo"});
+let exBusy = false, exFonts = false;
+async function exCall(body){
+  const c = new AbortController(), t = setTimeout(() => c.abort(), 30000);
+  try { // sent as plain text on purpose: Google's script links don't answer a JSON preflight
+    const r = await fetch(EXPENSE_URL, {method: "POST", body: JSON.stringify({passcode: exGet("pass", ""), ...body}), signal: c.signal});
+    if (!r.ok) throw r.status;
+    return await r.json();
+  } finally { clearTimeout(t); }
+}
+function exMsg(t, kind){ const m = $x("exmsg"); m.hidden = !t; m.textContent = t || ""; m.className = "ex-msg " + (kind || ""); }
+function exDraw(){
+  const q = exGet("queue", []), sent = exGet("sent", []), lists = exGet("lists", null), inn = !!(lists && exGet("pass", ""));
+  $x("exlogin").hidden = inn; $x("exform").hidden = !inn;
+  if (inn) [["excat", lists.categories, "cat", "Food"], ["exby", lists.people, "by", ""]].forEach(([id, items, k, d]) => {
+    const el = $x(id), keep = el.value || exGet(k, d);
+    el.innerHTML = '<option value="">Choose…</option>' + items.map(v => "<option>" + esc(v) + "</option>").join("");
+    el.value = items.includes(keep) ? keep : "";
+  });
+  if (!$x("exdate").value) $x("exdate").value = exToday();
+  const row = (x, i, wait) => '<div class="ex-it"><span>' + esc(x.item) + "<small>" + esc(fmtDate(x.date)) + " · " + esc(x.category) + " · " + esc(x.paidBy) + (x.error ? " · " + esc(x.error) : "") + "</small></span><span><b>" + yen(x.amount) + "</b>" + (wait ? ' <button type="button" data-exdel="' + esc(x.id) + '">Remove</button>' : "") + "</span></div>";
+  $x("exlist").innerHTML = (q.length ? "<h2>WAITING TO SEND</h2>" + q.map((x, i) => row(x, i, true)).join("") : "") + (sent.length ? "<h2>SENT FROM THIS PHONE</h2>" + sent.map((x, i) => row(x, i)).join("") : "");
+  $x("recn").hidden = !q.length; $x("recn").textContent = q.length;
+}
+async function exFlush(){ // send everything waiting, oldest first
+  if (exBusy || !EXPENSE_URL || !exGet("pass", "")) return;
+  exBusy = true;
+  try {
+    for (const x of exGet("queue", []).filter(x => !x.error)){
+      let r;
+      try { r = await exCall({action: "add", id: x.id, date: x.date, category: x.category, item: x.item, amount: x.amount, paidBy: x.paidBy}); }
+      catch (e) { exMsg("Saved on this phone. It will send by itself when there is signal.", "wait"); break; }
+      if (r.ok){
+        exSet("queue", exGet("queue", []).filter(y => y.id !== x.id));
+        exSet("sent", [x, ...exGet("sent", [])].slice(0, 5));
+        exMsg("✓ Posted " + yen(x.amount) + " · " + x.item);
+      } else if (r.code === "bad"){
+        exSet("queue", exGet("queue", []).map(y => y.id === x.id ? {...y, error: r.message} : y));
+        exMsg("Not posted: " + r.message + ". Remove it below and key it in again.", "err");
+      } else {
+        if (r.code === "passcode") exSet("pass", "");
+        exMsg(r.message + " Your expense is still saved on this phone.", "err"); break;
+      }
+      exDraw();
+    }
+  } finally { exBusy = false; exDraw(); }
+}
+function exOpen(on){
+  $x("expwrap").hidden = !on;
+  if (!on) return;
+  if (!exFonts){ exFonts = true; const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Luckiest+Guy&display=swap"; document.head.appendChild(l); }
+  exMsg(""); $x("exdate").value = exToday(); exDraw(); exFlush();
+}
+$x("exlogin").addEventListener("submit", async e => {
+  e.preventDefault();
+  const b = e.target.querySelector("button"); b.disabled = true; exMsg("Checking…", "wait");
+  exSet("pass", $x("expass").value.trim());
+  try {
+    const r = await exCall({action: "lists"});
+    if (r.ok){ exSet("lists", {categories: r.categories, people: r.people}); $x("expass").value = ""; exMsg(""); exDraw(); exFlush(); }
+    else { exSet("pass", ""); exMsg(r.message, "err"); }
+  } catch (err) { exSet("pass", ""); exMsg("Can’t reach the planner. Check your signal and try again.", "err"); }
+  b.disabled = false;
+});
+$x("exform").addEventListener("submit", async e => {
+  e.preventDefault();
+  const amount = Number($x("examt").value.replace(/[¥,\s]/g, "")), item = $x("exitem").value.trim();
+  if (!item || !(amount > 0)){ exMsg(item ? "Please type the amount as a number." : "Please fill in the description.", "err"); return; }
+  const x = {id: Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 12).padEnd(8, "0"), date: $x("exdate").value, category: $x("excat").value, item, amount, paidBy: $x("exby").value};
+  exSet("queue", [...exGet("queue", []), x]); exSet("cat", x.category); exSet("by", x.paidBy);
+  $x("exitem").value = ""; $x("examt").value = "";
+  exMsg("Posting…", "wait"); exDraw();
+  await exFlush(); if (exGet("queue", []).some(y => y.id === x.id && !y.error) && navigator.onLine && exGet("pass", "")) setTimeout(exFlush, 3000);
+});
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-exdel]"); if (!b || !confirm("Remove this expense? It has not been posted.")) return;
+  exSet("queue", exGet("queue", []).filter(x => x.id !== b.dataset.exdel)); exMsg(""); exDraw();
+});
+if (EXPENSE_URL){ $x("recbtn").hidden = false; document.body.classList.add("hasrec"); addEventListener("online", exFlush); exDraw(); exFlush(); }
 function route(){
   const ck = location.hash === "#checklist", alt = location.hash === "#alternatives";
+  exOpen(location.hash === "#expense" && !!EXPENSE_URL);
   document.getElementById("ckwrap").hidden = !ck;
   document.getElementById("altwrap").hidden = !alt;
   document.getElementById("mainwrap").hidden = ck || alt;
@@ -849,7 +980,7 @@ setSnap("half");
 route();
 routesReady.then(load);
 setInterval(upNext, 60e3);
-document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden){ load(); exFlush(); } });
 </script>
 </body>
 </html>
