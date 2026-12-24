@@ -892,7 +892,8 @@ const EXPENSE_URL = "https://script.google.com/macros/s/AKfycbxyjiGhoLr4YlszlufO
 const $x = id => document.getElementById(id);
 const exGet = (k, d) => { try { return JSON.parse(localStorage.getItem("gjx-" + k)) ?? d; } catch (e) { return d; } };
 const exSet = (k, v) => localStorage.setItem("gjx-" + k, JSON.stringify(v));
-const exToday = () => NOW().toLocaleDateString("en-CA", {timeZone: "Asia/Tokyo"});
+const DAY_STARTS = 5; // the form's date moves on at 5 AM Japan time, so a dinner past midnight stays on the same day
+const exToday = () => new Date(NOW().getTime() - DAY_STARTS * 36e5).toLocaleDateString("en-CA", {timeZone: "Asia/Tokyo"});
 const exDMY = iso => iso ? iso.slice(8, 10) + "/" + iso.slice(5, 7) + "/" + iso.slice(2, 4) : "";
 let exPicked = false; // true once someone picks another date; until then the date follows today
 function exDate(v){ if (v) $x("exdate").value = v; $x("exdshow").textContent = exDMY($x("exdate").value) || "Choose a date"; }
@@ -962,7 +963,7 @@ $x("exlogin").addEventListener("submit", async e => {
 ["input", "change"].forEach(t => $x("exdate").addEventListener(t, () => { exPicked = $x("exdate").value !== exToday(); exDate(); }));
 $x("exform").addEventListener("submit", async e => {
   e.preventDefault();
-  if (!exPicked) exDate(exToday()); // form left open past midnight
+  if (!exPicked) exDate(exToday()); // form left open overnight
   const amount = Number($x("examt").value.replace(/[¥,\s]/g, "")), item = $x("exitem").value.trim();
   if (!item || !(amount > 0)){ exMsg(item ? "Please type the amount as a number." : "Please fill in the description.", "err"); return; }
   const x = {id: Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 12).padEnd(8, "0"), date: $x("exdate").value, category: $x("excat").value, item, amount, paidBy: $x("exby").value};
