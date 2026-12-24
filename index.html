@@ -254,6 +254,11 @@ html,body{height:100%}
 .ex input::placeholder{color:#3f4a46}
 .ex select{background-image:linear-gradient(45deg,transparent 50%,#2c3633 50%),linear-gradient(135deg,#2c3633 50%,transparent 50%);background-position:calc(100% - 20px) 22px,calc(100% - 14px) 22px;background-size:6px 6px;background-repeat:no-repeat;padding-right:36px}
 .ex input:focus,.ex select:focus{outline:3px solid #4e3d34}
+.ex-date{position:relative}
+.ex-date input{color:transparent}
+.ex-date input::-webkit-datetime-edit,.ex-date input::-webkit-date-and-time-value{opacity:0}
+.ex-date input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.ex-date span{position:absolute;inset:0;display:flex;align-items:center;padding:0 12px;font-size:17px;color:#14201f;pointer-events:none}
 .ex-post{display:block;width:100%;height:60px;margin-top:26px;border:0;border-radius:14px;background:#4e3d34;color:#efe6da;font:400 19px "Alfa Slab One",Rockwell,serif;letter-spacing:.5px;cursor:pointer}
 .ex-post:disabled{opacity:.55}
 .ex-msg{margin-top:14px;padding:12px;border-radius:10px;font-weight:600;background:#cdd2c5}
@@ -280,7 +285,7 @@ html,body{height:100%}
     <button class="ex-post" type="submit">CONTINUE</button>
   </form>
   <form id="exform" autocomplete="off" hidden>
-    <label for="exdate">DATE</label><input id="exdate" type="date" required>
+    <label for="exdate">DATE</label><div class="ex-date"><input id="exdate" type="date" required><span id="exdshow" aria-hidden="true"></span></div>
     <label for="excat">CATEGORY</label><select id="excat" required></select>
     <label for="exitem">DESCRIPTION</label><input id="exitem" maxlength="200" placeholder="e.g. Lunch at yellow" required>
     <label for="examt">AMOUNT (¥)</label><input id="examt" inputmode="numeric" placeholder="0" required>
@@ -888,6 +893,9 @@ const $x = id => document.getElementById(id);
 const exGet = (k, d) => { try { return JSON.parse(localStorage.getItem("gjx-" + k)) ?? d; } catch (e) { return d; } };
 const exSet = (k, v) => localStorage.setItem("gjx-" + k, JSON.stringify(v));
 const exToday = () => NOW().toLocaleDateString("en-CA", {timeZone: "Asia/Tokyo"});
+const exDMY = iso => iso ? iso.slice(8, 10) + "/" + iso.slice(5, 7) + "/" + iso.slice(2, 4) : "";
+let exPicked = false; // true once someone picks another date; until then the date follows today
+function exDate(v){ if (v) $x("exdate").value = v; $x("exdshow").textContent = exDMY($x("exdate").value) || "Choose a date"; }
 let exBusy = false, exFonts = false;
 async function exCall(body){
   const c = new AbortController(), t = setTimeout(() => c.abort(), 30000);
@@ -906,8 +914,8 @@ function exDraw(){
     el.innerHTML = '<option value="">Choose…</option>' + items.map(v => "<option>" + esc(v) + "</option>").join("");
     el.value = items.includes(keep) ? keep : "";
   });
-  if (!$x("exdate").value) $x("exdate").value = exToday();
-  const row = (x, i, wait) => '<div class="ex-it"><span>' + esc(x.item) + "<small>" + esc(fmtDate(x.date)) + " · " + esc(x.category) + " · " + esc(x.paidBy) + (x.error ? " · " + esc(x.error) : "") + "</small></span><span><b>" + yen(x.amount) + "</b>" + (wait ? ' <button type="button" data-exdel="' + esc(x.id) + '">Remove</button>' : "") + "</span></div>";
+  if (!exPicked) exDate(exToday());
+  const row = (x, i, wait) => '<div class="ex-it"><span>' + esc(x.item) + "<small>" + esc(exDMY(x.date)) + " · " + esc(x.category) + " · " + esc(x.paidBy) + (x.error ? " · " + esc(x.error) : "") + "</small></span><span><b>" + yen(x.amount) + "</b>" + (wait ? ' <button type="button" data-exdel="' + esc(x.id) + '">Remove</button>' : "") + "</span></div>";
   $x("exlist").innerHTML = (q.length ? "<h2>WAITING TO SEND</h2>" + q.map((x, i) => row(x, i, true)).join("") : "") + (sent.length ? "<h2>SENT FROM THIS PHONE</h2>" + sent.map((x, i) => row(x, i)).join("") : "");
   $x("recn").hidden = !q.length; $x("recn").textContent = q.length;
 }
@@ -938,7 +946,7 @@ function exOpen(on){
   $x("expwrap").hidden = !on;
   if (!on) return;
   if (!exFonts){ exFonts = true; const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Luckiest+Guy&display=swap"; document.head.appendChild(l); }
-  exMsg(""); $x("exdate").value = exToday(); exDraw(); exFlush();
+  exMsg(""); exPicked = false; exDraw(); exFlush();
 }
 $x("exlogin").addEventListener("submit", async e => {
   e.preventDefault();
@@ -951,8 +959,10 @@ $x("exlogin").addEventListener("submit", async e => {
   } catch (err) { exSet("pass", ""); exMsg("Can’t reach the planner. Check your signal and try again.", "err"); }
   b.disabled = false;
 });
+["input", "change"].forEach(t => $x("exdate").addEventListener(t, () => { exPicked = $x("exdate").value !== exToday(); exDate(); }));
 $x("exform").addEventListener("submit", async e => {
   e.preventDefault();
+  if (!exPicked) exDate(exToday()); // form left open past midnight
   const amount = Number($x("examt").value.replace(/[¥,\s]/g, "")), item = $x("exitem").value.trim();
   if (!item || !(amount > 0)){ exMsg(item ? "Please type the amount as a number." : "Please fill in the description.", "err"); return; }
   const x = {id: Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 12).padEnd(8, "0"), date: $x("exdate").value, category: $x("excat").value, item, amount, paidBy: $x("exby").value};
@@ -980,7 +990,7 @@ setSnap("half");
 route();
 routesReady.then(load);
 setInterval(upNext, 60e3);
-document.addEventListener("visibilitychange", () => { if (!document.hidden){ load(); exFlush(); } });
+document.addEventListener("visibilitychange", () => { if (!document.hidden){ load(); if (!exPicked) exDate(exToday()); exFlush(); } });
 </script>
 </body>
 </html>
