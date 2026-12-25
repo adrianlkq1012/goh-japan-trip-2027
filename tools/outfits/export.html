@@ -1,0 +1,6 @@
+<body><script src="engine.js"></script><script src="garments.js"></script><script src="small.js"></script><script src="capsule.js"></script><pre id="r"></pre><script>
+const [a,n]=location.hash.slice(1).split(',').map(Number),ids=Object.keys(CAPSULE).filter((_,i)=>i%n===a),out={};
+for(const id of ids){const [k,o]=CAPSULE[id],q=G[k](o),c=Relief.finish(Relief.render(q),q.u?q.sc||({folded:.36,sneaker:.36,derby:.36,loafer:.36,boot:.40,beanie:.32,scarf:.36,gloves:.32,sunnies:.36,socks:.34,crossbody:.34,tote:.36,duffel:.42})[k]||.36:.52,20);
+ // width in cm so everything keeps its real size
+ out[id]=[c.toDataURL('image/webp',.86),c.width,c.height,+((c.width/(q.u?({folded:.36,sneaker:.36,derby:.36,loafer:.36,boot:.40,beanie:.32,scarf:.36,gloves:.32,sunnies:.36,socks:.34,crossbody:.34,tote:.36,duffel:.42})[k]||.36:.52))/(q.u||9)).toFixed(1)]}
+document.getElementById('r').textContent='@@'+JSON.stringify(out)+'@@';</script></body>

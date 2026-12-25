@@ -1,0 +1,91 @@
+(function(){
+const {mir,both,sh,X,R,dots,line}=GH,T=G;
+const at=(cx,fn,flip)=>x=>{x.save();x.translate(cx,0);if(flip)x.scale(-1,1);fn(x);x.restore()};
+const fp=d=>x=>x.fill(new Path2D(d)),lp=(d,w,c)=>x=>{x.lineWidth=w;x.lineCap=c||'butt';for(const q of [].concat(d))x.stroke(new Path2D(q))};
+const pair=(cx,list)=>[-1,1].flatMap(s=>list.map(p=>({...p,d:at(450+s*cx,p.d,s<0),ang:(p.ang||0)*s,stitch:p.sd?[]:null,folds:null})));
+const SOLE='M4 120 C96 120 140 226 142 346 C144 466 120 556 118 660 C116 800 84 902 2 906 C-78 902 -108 806 -108 684 C-108 566 -128 470 -126 350 C-124 226 -84 120 4 120 Z';
+const UP=(k)=>x=>{x.save();x.translate(4,512);x.scale(k,1-(1-k)*.36);x.translate(-4,-512);x.fill(new Path2D(SOLE));x.restore()};
+const thread=(d,w,c,k)=>({d:lp(d,w,'round'),fab:'rubber',col:c,edge:2,puff:k??1.6,lift:1,wr:0,spec:0});
+// u = 28 px per cm, seen from above, toes up
+T.sneaker=o=>{const c=o.col,c2=o.col2||sh(c,1.12),s=o.sole||'#efece4',l=o.lace||'#f2f0ea';return{seed:o.seed||61,u:28,panels:pair(158,[
+  {d:fp(SOLE),fab:'rubber',col:s,edge:26,puff:20,lift:14,wr:.2},
+  {d:UP(.90),fab:o.mesh||'suede',col:c2,edge:46,puff:34,lift:3,wr:.5},
+  {d:fp('M4 146 C82 146 122 236 126 350 C120 372 100 384 84 372 C80 290 60 236 6 232 C-46 236 -66 290 -70 372 C-86 384 -104 372 -110 350 C-106 236 -70 146 4 146 Z'),fab:'suede',col:c,edge:22,puff:14,lift:4,wr:.4},
+  {d:fp('M112 470 C104 560 102 640 102 690 C100 800 74 876 2 880 C-70 876 -92 800 -92 690 C-94 640 -98 560 -108 470 C-80 520 -70 600 -66 660 L76 660 C80 600 90 520 112 470 Z'),fab:'suede',col:c,edge:20,puff:13,lift:4,wr:.4},
+  {d:fp('M-44 372 C-30 356 38 356 52 372 L58 640 L-50 640 Z'),fab:o.mesh||'suede',col:c2,edge:16,puff:10,lift:3,wr:.4},
+  {d:fp('M-82 372 C-70 352 -48 356 -40 372 L-36 640 L-78 650 C-90 560 -96 460 -82 372 Z'),fab:'suede',col:c,edge:14,puff:12,lift:5,wr:.3},
+  {d:fp('M92 372 C80 352 58 356 48 372 L44 640 L88 650 C100 560 106 460 92 372 Z'),fab:'suede',col:c,edge:14,puff:12,lift:5,wr:.3},
+  ...[0,1,2,3,4,5].map(i=>({d:lp(`M-62 ${392+i*44} Q4 ${406+i*44} 72 ${392+i*44+(i%2?6:-6)}`,15,'round'),fab:'rib',col:l,edge:7,puff:7,lift:5,wr:0,tex:.4})),
+  {d:fp('M-66 660 C-64 606 -40 590 4 590 C50 590 74 606 78 660 C82 770 60 842 6 846 C-50 842 -70 770 -66 660 Z'),fab:'jersey',col:sh(c,.42),edge:26,puff:-22,lift:0,wr:.3},
+  {d:lp('M-60 664 C-66 770 -46 836 6 840 C58 836 78 770 72 664',26,'round'),fab:'suede',col:sh(c,.96),edge:12,puff:13,lift:4,wr:.2},
+  {d:fp('M-24 836 L36 836 L30 884 L-18 884 Z'),fab:'suede',col:sh(c2,.94),edge:9,puff:7,lift:3,wr:.2}])}};
+T.derby=o=>{const c=o.col,l=o.lace||sh(c,.8),s=o.sole||sh(c,.55);return{seed:o.seed||62,u:28,panels:pair(154,[
+  {d:fp(SOLE),fab:'leather',col:s,edge:14,puff:9,lift:14,wr:.2},
+  thread('M4 131 C90 131 131 230 133 346 C135 466 111 556 109 660 C107 795 80 893 2 897 C-74 893 -99 800 -99 684 C-99 566 -119 470 -117 350 C-115 230 -80 131 4 131 Z',3.2,sh(o.welt||'#8a745a',1),1.2),
+  {d:UP(.86),fab:'leather',col:c,edge:62,puff:46,lift:3,wr:.5,spec:.42},
+  {d:fp('M-92 520 C-84 430 -66 390 -34 384 L-22 640 L-60 660 L-74 860 C-92 800 -94 640 -92 520 Z'),fab:'leather',col:c,edge:22,puff:14,lift:7,wr:.4,spec:.42},
+  {d:fp('M102 520 C94 430 76 390 44 384 L32 640 L70 660 L82 860 C102 800 104 640 102 520 Z'),fab:'leather',col:c,edge:22,puff:14,lift:7,wr:.4,spec:.42},
+  thread('M-82 520 C-76 440 -62 402 -42 396 L-32 636',2.4,sh(c,1.5),.6),thread('M92 520 C86 440 72 402 52 396 L42 636',2.4,sh(c,1.5),.6),
+  ...[0,1,2,3].map(i=>({d:lp(`M-46 ${422+i*56} Q4 ${434+i*56} 56 ${422+i*56}`,12,'round'),fab:'rib',col:l,edge:6,puff:7,lift:5,wr:0,tex:.5})),
+  {d:fp('M-60 660 C-58 610 -38 596 4 596 C48 596 68 610 72 660 C76 772 56 842 6 846 C-46 842 -64 772 -60 660 Z'),fab:'leather',col:o.inn||'#6d5946',edge:28,puff:-24,lift:0,wr:.3,spec:.05},
+  {d:lp('M-56 664 C-62 772 -42 836 6 840 C54 836 74 772 68 664',15,'round'),fab:'leather',col:sh(c,1.02),edge:7,puff:9,lift:4,wr:.1,spec:.42}])}};
+T.loafer=o=>{const c=o.col,s=o.sole||sh(c,.5);return{seed:o.seed||63,u:28,panels:pair(152,[
+  {d:fp(SOLE),fab:'leather',col:s,edge:14,puff:9,lift:14,wr:.2},
+  {d:UP(.87),fab:o.fab||'leather',col:c,edge:58,puff:42,lift:3,wr:.5,spec:o.spec??.42},
+  {d:fp('M4 226 C60 226 84 296 84 380 C84 450 76 480 70 520 L-60 520 C-68 480 -76 450 -76 380 C-76 296 -52 226 4 226 Z'),fab:o.fab||'leather',col:sh(c,1.03),edge:20,puff:9,lift:2,wr:.4,spec:o.spec??.42},
+  {d:lp('M-62 520 C-72 480 -78 440 -78 380 C-78 292 -52 222 4 222 C60 222 86 292 86 380 C86 440 80 480 72 520',9,'butt'),fab:'leather',col:sh(c,.92),edge:4,puff:7,lift:3,wr:.6,spec:.2},
+  {d:fp('M-100 452 C-60 436 70 436 110 452 L106 524 C70 510 -60 510 -96 524 Z'),fab:o.fab||'leather',col:c,edge:11,puff:9,lift:6,wr:.2,spec:o.spec??.42},
+  {d:lp('M-26 480 Q4 492 36 480',9,'round'),fab:'leather',col:sh(c,.35),edge:3,puff:-2,lift:0,wr:0,spec:0},
+  {d:fp('M-66 600 C-60 556 -36 544 4 544 C46 544 72 556 78 600 C88 760 62 846 6 850 C-52 846 -76 760 -66 600 Z'),fab:'leather',col:o.inn||'#7a6450',edge:30,puff:-26,lift:0,wr:.3,spec:.05},
+  {d:lp('M-62 600 C-56 562 -34 550 4 550 C44 550 68 562 74 600 C84 756 58 840 6 844 C-48 840 -72 756 -62 600 Z',14,'round'),fab:o.fab||'leather',col:sh(c,1.02),edge:7,puff:9,lift:4,wr:.1,spec:o.spec??.42}])}};
+// Boots from the side, u = 25
+T.boot=o=>{const c=o.col,s=o.sole||'#23211f';const one=(dx,dy,k)=>{const M=f=>x=>{x.save();x.translate(dx,dy);f(x);x.restore()};let lug='M112 798 L112 762 L668 762 L668 850 L560 850 L556 828 ';for(let i=0;i<8;i++){const a=530-i*46;lug+=`L${a} 828 L${a-4} 846 L${a-28} 846 L${a-32} 828 `}lug+='L140 826 C124 822 112 812 112 798 Z';return[
+  {d:M(fp('M350 210 L614 210 C616 340 656 470 654 640 L654 772 L122 772 C104 700 130 652 200 622 C300 580 366 560 366 460 C368 370 350 300 350 210 Z')),fab:o.fab||'leather',col:sh(c,k),edge:60,puff:36,lift:16,wr:1,spec:o.spec??.3,folds:[['M350 560 C400 580 450 560 500 590',22,7,9],['M340 600 C400 620 440 610 490 640',18,-6,8]].map(f=>[f[0],f[1],f[2],f[3]])},
+  {d:M(fp('M420 226 L540 226 C536 330 526 420 482 470 C440 420 424 330 420 226 Z')),fab:'rib',col:sh(o.gore||'#2a2826',k),edge:10,puff:-5,lift:0,wr:.3},
+  {d:M(lp('M420 222 C424 330 440 424 482 474 C526 424 536 330 540 222',4)),fab:'rubber',col:sh(c,k*.62),edge:2,puff:1,lift:0,wr:0},
+  {d:M(lp('M556 470 C566 560 560 660 566 762',4)),fab:'rubber',col:sh(c,k*.62),edge:2,puff:-1,lift:0,wr:0},
+  {d:M(fp('M588 176 C620 170 640 190 636 214 L632 268 L594 268 Z')),fab:'rib',col:sh(o.gore||'#2a2826',k),edge:7,puff:6,lift:5,wr:.2},
+  {d:M(fp(lug)),fab:'rubber',col:sh(s,k*1.15),edge:14,puff:12,lift:6,wr:.1},
+  {d:M(lp('M122 772 L660 772',9)),fab:'leather',col:sh(o.welt||'#5d4a38',k),edge:4,puff:6,lift:3,wr:0}]};
+  return{seed:o.seed||64,u:25,panels:[...one(96,-70,.86),...one(-46,40,1)]}};
+T.beanie=o=>{const c=o.col;return{seed:o.seed||65,u:27,panels:[
+  {d:'M196 700 C178 470 236 262 450 252 C664 262 722 470 704 700 Z',fab:'rib',col:c,edge:60,puff:34,lift:12,wr:1.2,fs:.62,tex:1.5,folds:both([['M430 258 C400 330 380 420 376 560',20,7,8],['M410 266 C340 330 300 430 290 580',20,6,9]])},
+  {d:'M178 664 C176 640 190 634 214 632 Q450 652 686 632 C710 634 724 640 722 664 L726 806 C726 830 708 838 686 840 Q450 862 214 840 C192 838 174 830 174 806 Z',fab:'rib',col:sh(c,1.02),edge:34,puff:26,lift:12,wr:.8,fs:.62,tex:1.5}]}};
+// Scarf folded once, u = 12
+T.scarf=o=>{const c=o.col,f=o.fab||'fuzzy',fr=(a,b,y,l,s)=>{const q=[];for(let x=a+7;x<b;x+=12)q.push(`M${x} ${y-6} C${x+2} ${y+l*.4} ${x-4+s*(x%5)} ${y+l*.7} ${x+((x*7)%9)-4} ${y+l+((x*3)%11)}`);return q};
+  const stp=o.edgeCol?[{y0:0}]:null;
+  return{seed:o.seed||66,u:12,panels:[
+  {d:lp(fr(360,650,908,62,1),6,'round'),fab:f,col:sh(c,.86),edge:3,puff:4,lift:4,wr:0},{d:'M356 170 C356 130 380 116 420 116 L600 116 C640 116 656 134 656 170 L650 912 L360 912 Z',fab:f,col:sh(c,.9),edge:24,puff:14,lift:10,wr:1.4,folds:[['M560 200 C580 460 550 700 570 900',30,8,13]]},
+  ...(o.edgeCol?[{d:'M360 800 L651 800 L650 862 L360 862 Z',fab:f,col:sh(o.edgeCol,.9),edge:4,puff:2,lift:0,wr:.3}]:[]),
+  {d:lp(fr(246,540,850,62,1),6,'round'),fab:f,col:c,edge:3,puff:4,lift:5,wr:0},{d:'M240 176 C238 132 262 112 304 112 L500 112 C534 112 548 132 546 172 L542 856 L246 856 Z',fab:f,col:c,edge:28,puff:17,lift:11,wr:1.5,folds:[['M330 170 C346 420 316 640 336 850',34,9,14],['M446 190 C430 420 462 620 444 850',30,8,14]]},
+  ...(o.edgeCol?[{d:'M245 742 L543 742 L542 806 L246 806 Z',fab:f,col:o.edgeCol,edge:4,puff:3,lift:0,wr:.3}]:[])]}};
+T.gloves=o=>{const c=o.col,f=o.fab||'leather',hand=x=>{x.lineCap='round';const L=(a,b,p,q,w)=>{x.lineWidth=w;x.beginPath();x.moveTo(a,b);x.lineTo(p,q);x.stroke()};L(-104,520,-122,236,70);L(-26,500,-32,184,72);L(52,508,58,214,70);L(124,540,142,322,60);L(-104,720,-214,470,74);x.beginPath();x.moveTo(-138,520);x.lineTo(152,530);x.bezierCurveTo(160,700,140,760,128,830);x.lineTo(136,980);x.lineTo(-128,980);x.lineTo(-118,830);x.bezierCurveTo(-140,760,-146,640,-138,520);x.fill()};
+  const one=(tx,ty,r,fl,k)=>{const M=fn=>x=>{x.save();x.translate(tx,ty);x.rotate(r);if(fl)x.scale(-1,1);fn(x);x.restore()};return[{d:M(hand),fab:f,col:sh(c,k),edge:34,puff:24,lift:12,wr:1.2,spec:o.spec??.2},
+    ...[-66,12,88].map(v=>({d:M(lp(`M${v} 560 L${v*.8} 700`,5,'round')),fab:'rubber',col:sh(c,k*.62),edge:2,puff:-1,lift:0,wr:0,spec:0})),
+    {d:M(fp('M-130 884 Q0 902 138 884 L142 986 Q0 1004 -134 986 Z')),fab:'rib',col:sh(o.cuff||c,k*.95),edge:16,puff:12,lift:4,wr:.4}]};
+  return{seed:o.seed||67,u:30,panels:[...one(600,20,.16,true,.92),...one(330,40,-.10,false,1)]}};
+T.sunnies=o=>{const c=o.col||'#2a211b',le='M-150 -86 C-60 -112 70 -110 140 -84 C156 -20 128 96 20 108 C-90 116 -150 40 -150 -86 Z';const M=(s,f)=>x=>{x.save();x.translate(450+s*205,560);if(s>0)x.scale(-1,1);f(x);x.restore()};
+  return{seed:68,u:46,panels:[{d:lp(['M112 500 C130 420 300 372 560 392','M788 500 C770 410 600 350 330 366'],20,'round'),fab:'rubber',col:sh(c,.9),edge:9,puff:9,lift:14,wr:0,spec:.4},
+  ...[-1,1].flatMap(s=>[{d:M(s,fp(le)),fab:'metal',col:o.lens||'#4a4038',edge:60,puff:16,lift:16,wr:0,spec:.35,fade:(x,y)=>-(y-560)*-.16},{d:M(s,lp(le,26,'round')),fab:'rubber',col:c,edge:13,puff:13,lift:6,wr:0,spec:.6}]),
+  {d:lp('M392 520 Q450 476 508 520',24,'round'),fab:'rubber',col:c,edge:12,puff:13,lift:6,wr:0,spec:.6}]}};
+T.socks=o=>{const c=o.col;const one=(dx,dy,k)=>{const M=f=>x=>{x.save();x.translate(dx,dy);f(x);x.restore()};return[
+  {d:M(fp('M470 190 L650 190 C656 360 640 470 650 560 C664 690 610 750 520 760 C420 780 330 800 240 800 C160 796 150 700 216 672 C330 640 450 600 462 480 C474 400 466 300 470 190 Z')),fab:'rib',col:sh(c,k),edge:34,puff:22,lift:11,wr:1.1,fs:.8},
+  {d:M(fp('M466 180 Q560 196 654 180 L654 262 Q560 280 466 262 Z')),fab:'rib',col:sh(o.top||c,k),edge:16,puff:12,lift:4,wr:.3,fs:.8},
+  {d:M(fp('M216 672 C290 652 300 640 330 640 C300 700 310 760 326 796 C290 800 262 800 240 800 C160 796 150 700 216 672 Z')),fab:'fine',col:sh(o.top||c,k*.97),edge:20,puff:14,lift:2,wr:.3}]};
+  return{seed:69,u:26,panels:[...one(110,40,.93),...one(-40,-20,1)]}};
+// Bags. u = 20 (crossbody, tote), 15 (duffel)
+T.crossbody=o=>{const c=o.col,f=o.fab||'nylon';return{seed:70,u:20,panels:[{d:lp('M196 560 C120 300 240 150 450 150 C660 150 780 300 704 560',24,'round'),fab:'twill',col:sh(c,.92),edge:9,puff:8,lift:10,wr:.3},
+  {d:'M176 560 C172 510 200 486 250 484 L650 484 C700 486 728 510 724 560 L736 800 C738 862 706 890 650 892 L250 892 C194 890 162 862 164 800 Z',fab:f,col:c,edge:60,puff:34,lift:16,wr:2,spec:o.spec??.14,folds:[['M210 640 C330 670 520 650 690 690',26,6,12]]},
+  {d:'M196 660 C196 640 210 630 232 630 L668 630 C690 630 704 640 704 660 L710 800 C710 842 690 860 654 862 L246 862 C210 860 190 842 190 800 Z',fab:f,col:sh(c,1.03),edge:34,puff:18,lift:7,wr:1.6,spec:o.spec??.14},
+  {d:lp('M232 560 L668 560',12),fab:'metal',col:'#8c8b88',edge:5,puff:4,lift:3,wr:0,spec:.3},{d:lp('M246 560 L246 612',13,'round'),fab:'leather',col:sh(c,.7),edge:6,puff:7,lift:5,wr:0}]}};
+T.tote=o=>{const c=o.col,h=o.handle||c;return{seed:71,u:20,panels:[{d:lp('M320 400 C318 190 380 110 450 110 C520 110 582 190 580 400',26),fab:'twill',col:sh(h,.88),edge:9,puff:8,lift:9,wr:.3},
+  {d:'M126 360 Q450 384 774 360 L790 930 C790 960 776 972 750 974 Q450 990 150 974 C124 972 110 960 110 930 Z',fab:o.fab||'twill',col:c,edge:30,puff:20,lift:16,wr:2.4,folds:[['M200 420 C240 600 190 760 230 960',36,9,16],['M690 430 C650 620 706 800 664 960',36,9,16]],stitch:[['M130 396 Q450 420 772 396',[7,4],2]]},
+  {d:lp('M318 520 L320 380 C330 200 390 140 450 140 C510 140 570 200 580 380 L582 520',28),fab:'twill',col:h,edge:10,puff:9,lift:8,wr:.3}]}};
+T.duffel=o=>{const c=o.col;return{seed:72,u:15,panels:[{d:lp('M300 470 C300 280 380 220 450 220 C520 220 600 280 600 470',24),fab:'twill',col:sh(c,.85),edge:9,puff:8,lift:9,wr:.3},
+  {d:'M150 470 C190 420 260 408 450 408 C640 408 710 420 750 470 C800 540 806 700 780 800 C764 850 730 866 690 868 L210 868 C170 866 136 850 120 800 C94 700 100 540 150 470 Z',fab:'nylon',col:c,edge:90,puff:52,lift:18,wr:2.6,spec:.16,folds:[['M220 500 C260 620 220 740 250 850',30,9,14],['M680 500 C640 620 690 740 650 850',30,9,14]]},
+  {d:lp('M176 470 C260 442 640 442 724 470',12),fab:'metal',col:'#8c8b88',edge:5,puff:4,lift:3,wr:0,spec:.3},
+  {d:lp(['M318 866 L318 470 C318 320 390 262 450 262 C510 262 582 320 582 470 L582 866'],28),fab:'twill',col:sh(c,.9),edge:10,puff:9,lift:8,wr:.3},
+  {d:'M400 246 L500 246 C510 246 514 254 514 264 L514 286 C514 296 508 302 498 302 L402 302 C392 302 386 296 386 286 L386 264 C386 254 390 246 400 246 Z',fab:'leather',col:sh(c,.8),edge:12,puff:10,lift:6,wr:.2}]}};
+T.cap=o=>{const c=o.col;return{seed:73,u:26,panels:[{d:'M230 610 C210 380 300 250 450 246 C600 250 690 380 670 610 Q450 560 230 610 Z',fab:'twill',col:c,edge:70,puff:40,lift:12,wr:1,seams:['M450 246 L450 580','M450 246 C360 300 320 420 322 590','M450 246 C540 300 580 420 578 590']},
+  {d:'M226 604 C300 560 600 560 674 604 C720 680 690 760 640 780 C540 740 360 740 260 780 C210 760 180 680 226 604 Z',fab:'twill',col:sh(c,.97),edge:24,puff:18,lift:10,wr:.4,stitch:[['M250 640 C330 604 570 604 650 640',[6,4],1.8],['M246 680 C330 644 570 644 654 680',[6,4],1.8],['M246 720 C330 684 570 684 654 720',[6,4],1.8]]},{d:dots([[450,250]],12),fab:'twill',col:sh(c,.95),edge:8,puff:8,lift:3,wr:0}]}};
+})();
