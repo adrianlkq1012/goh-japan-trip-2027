@@ -73,6 +73,34 @@ body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system
 .money .cash{margin-top:6px;background:#fef3c7;color:#92400e;border-radius:10px;padding:6px 8px}
 @media (prefers-color-scheme:dark){.cost{background:#33260a;color:#fcd34d}.cost.free{background:#0f2e1a;color:#86efac}.money .cash{background:#33260a;color:#fcd34d}}
 .stay{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;background:var(--line);color:var(--text);margin:3px 0 0 4px;font-weight:600}
+/* Flight card (first and last day) */
+.pass{background:var(--card);border:1px solid var(--line);border-radius:18px;margin:0 0 12px;position:relative;overflow:hidden}
+.pass-hd{display:flex;justify-content:space-between;align-items:center;background:var(--dc,var(--blue));color:#fff;padding:9px 16px;font-size:14px;font-weight:600}
+.pass-hd span{font-weight:500;opacity:.92}
+.pass-rt{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;padding:14px 16px 12px}
+.pass-rt>div:last-child{text-align:right}
+.pass-rt .cd{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.06em}
+.pass-rt .tm{display:block;font-size:25px;font-weight:700;letter-spacing:-.02em;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pass-rt small{display:block;font-size:12.5px;color:var(--muted);line-height:1.35}
+.pass-mid{text-align:center;font-size:12px;color:var(--muted);white-space:nowrap}
+.pass-mid i{display:block;font-style:normal;font-size:19px;line-height:1.1;color:var(--dc,var(--blue))}
+.pass-cut{position:relative;border-top:2px dashed var(--line);margin:0 16px}
+.pass-cut:before,.pass-cut:after{content:"";position:absolute;top:-10px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:1px solid var(--line)}
+.pass-cut:before{left:-26px}.pass-cut:after{right:-26px}
+.pass-ck{display:flex;gap:14px;align-items:center;padding:14px 16px 10px}
+.pass-no{flex:none;min-width:58px;height:58px;padding:0 10px;border-radius:14px;background:var(--blue-bg);color:var(--blue);font-size:32px;font-weight:700;display:grid;place-items:center}
+.pass-ck b{display:block;font-size:16px}
+.pass-ck span{font-size:13.5px;color:var(--muted);line-height:1.4}
+.pass-tm{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:0 16px 12px}
+.pass-tm span{background:var(--blue-bg);border-radius:12px;padding:8px 9px;font-size:12px;line-height:1.3;color:var(--muted)}
+.pass-tm b{display:block;font-size:15.5px;color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pass-now{margin:0 16px 12px;padding:9px 12px;border-radius:12px;background:var(--accent-bg);color:var(--accent);font-size:14px;font-weight:600}
+.pass-in{padding:0 16px 4px;font-size:14px;line-height:1.45}
+.pass-in div{display:grid;grid-template-columns:88px 1fr;gap:10px;padding:7px 0;border-top:1px solid var(--line)}
+.pass-in b{font-weight:600}
+.pass-ft{padding:8px 16px 14px;font-size:12.5px;color:var(--muted);line-height:1.45}
+.pass-ft .btn{margin:0 0 8px;display:flex}
+.pass.arr .pass-in{padding-top:2px;padding-bottom:10px}
 .timing{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
 .timing span{flex:1 1 0;min-width:84px;background:var(--blue-bg);border-radius:12px;padding:8px 10px;font-size:12px;color:var(--muted)}
 .timing b{display:block;font-size:16px;color:var(--text);font-variant-numeric:tabular-nums}
@@ -307,6 +335,7 @@ html,body{height:100%}
     <div class="sc" id="sc">
       <div class="pad" id="dayview">
         <div class="next" id="next">Loading the plan…</div><div class="tobook" id="tobook" hidden></div>
+        <div id="flight"></div>
         <div class="cover" id="cover"></div>
         <div id="wx"></div>
         <div id="money"></div>
@@ -390,13 +419,13 @@ let DAYS = [], current = 0, forecast = {};
 async function load(){
   let fromCache = false;
   try {
-    const [d, s, c, a] = await Promise.all(["Days","Stops","Checklist","Alternatives"].map(t => fetch(csvUrl(t)).then(r => { if (!r.ok) throw r.status; return r.text(); }).catch(e => { if (t === "Checklist" || t === "Alternatives") return ""; throw e; })));
-    const data = {days: parseCSV(d), stops: parseCSV(s), check: c ? parseCSV(c) : [], alts: a ? parseCSV(a) : [], at: Date.now()};
+    const [d, s, c, a, f] = await Promise.all(["Days","Stops","Checklist","Alternatives","Flights"].map(t => fetch(csvUrl(t)).then(r => { if (!r.ok) throw r.status; return r.text(); }).catch(e => { if (t !== "Days" && t !== "Stops") return ""; throw e; })));
+    const data = {days: parseCSV(d), stops: parseCSV(s), check: c ? parseCSV(c) : [], alts: a ? parseCSV(a) : [], flights: f ? parseCSV(f) : [], at: Date.now()};
     if (!data.days.length) throw "empty";
     const prev = JSON.parse(localStorage.getItem("gjt27") || "null");
     localStorage.setItem("gjt27", JSON.stringify(data));
     // Coming back to the tab (e.g. from Google Maps): only redraw if the plan actually changed
-    if (DAYS.length && prev && JSON.stringify([prev.days, prev.stops, prev.check, prev.alts]) === JSON.stringify([data.days, data.stops, data.check, data.alts])){ upNext(); return false; }
+    if (DAYS.length && prev && JSON.stringify([prev.days, prev.stops, prev.check, prev.alts, prev.flights]) === JSON.stringify([data.days, data.stops, data.check, data.alts, data.flights])){ upNext(); return false; }
     build(data, false);
   } catch (e) {
     const c = localStorage.getItem("gjt27");
@@ -410,6 +439,7 @@ function build(data, cached){
     .map(s => ({...s, lat: +s.Lat, lng: +s.Lng, opts: opts(s)}))}));
   CHECK = (data.check || []).filter(c => c.Item);
   ALTS = (data.alts || []).filter(a => a.Place && a.Lat && a.Lng).map(a => ({...a, lat: +a.Lat, lng: +a.Lng}));
+  FLIGHTS = (data.flights || []).filter(f => f.Flight && f.Departs && f.Arrives);
   drawChecklist();
   drawAlts();
   document.getElementById("upd").textContent = (cached ? "Offline copy from " : "Live from the family trip sheet · loaded ") + new Date(data.at).toLocaleString("en-GB", {day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"});
@@ -481,6 +511,31 @@ function drawMoney(d){
     (c.cash.length ? '<div class="cash">💵 <b>Carry cash:</b> about ' + yr(c.cashTot.map(r100)) + " per person for " + c.cash.map(s => esc(s.Place.replace(/^[^:]{0,25}:\s*/, "").split(/[(,]/)[0].trim())).join(", ") + "</div>" : "") +
     '<div class="sub" style="margin-top:6px">Food, snacks and entry tickets, from menu prices. Hotels, trains, the car and shopping are not included. Whole trip about ' + yr(trip.map(r100)) + " per person.</div></div>";
 }
+
+// ---- Flight card: "Flights" tab. Check-in opens 3 h before, closes 1 h before, gate 30 min before (ZIPAIR's rules) ----
+const flightsOn = d => FLIGHTS.filter(f => f.Day === d.Day).map(f => [f, false]).concat(FLIGHTS.filter(f => f["Arrive day"] === d.Day).map(f => [f, true]));
+function flightHtml(f, arr){
+  // Times are shown in the local time of each airport: "2027-02-02T01:10+08:00"
+  const off = iso => { const m = /([+-])(\d\d):(\d\d)$/.exec(iso); return (m[1] === "-" ? -1 : 1) * (+m[2] * 60 + +m[3]); };
+  const T = (iso, min = 0) => { const x = new Date(new Date(iso).getTime() + (off(iso) + min) * 6e4); return {t: hhmm(x.getUTCHours() * 60 + x.getUTCMinutes()), day: fmtDate(x.toISOString().slice(0, 10))}; };
+  const dep = new Date(f.Departs), land = new Date(f.Arrives), D = T(f.Departs), A = T(f.Arrives), op = T(f.Departs, -180), cl = T(f.Departs, -60), gt = T(f.Departs, -30);
+  const rows = txt => (txt || "").split("\n").filter(Boolean).map(l => { const k = l.search(/:\s/); return k > 0 ? "<div><b>" + esc(l.slice(0, k)) + "</b><span>" + esc(ampm(l.slice(k + 1).trim())) + "</span></div>" : "<div><b></b><span>" + esc(l) + "</span></div>"; }).join("");
+  const left = Math.round((dep - NOW()) / 6e4); let live = "";
+  if (!arr && left > 180 && left <= 720) live = "Check-in opens in " + dur(left - 180);
+  else if (!arr && left > 60 && left <= 180) live = "Check-in is open now. It closes in " + dur(left - 60);
+  else if (!arr && left > 0 && left <= 60) live = left > 30 ? "Check-in is closed. Be at the gate in " + dur(left - 30) : "Boarding now";
+  const small = (x) => x.day !== D.day ? "<small>" + esc(x.day) + "</small>" : "";
+  return '<div class="pass' + (arr ? " arr" : "") + '"><div class="pass-hd">✈️ ' + esc(f.Airline + " " + f.Flight) + "<span>" + esc(arr ? A.day : D.day) + "</span></div>" +
+    '<div class="pass-rt"><div><span class="cd">' + esc(f.From) + '</span><span class="tm">' + D.t + "</span><small>" + esc(f["From place"]) + '</small></div><div class="pass-mid"><i>✈</i>' + dur(Math.round((land - dep) / 6e4)) + '</div><div><span class="cd">' + esc(f.To) + '</span><span class="tm">' + A.t + "</span><small>" + esc(f["To place"]) + "</small></div></div>" +
+    '<div class="pass-cut"></div>' +
+    (arr ? '<div class="pass-in">' + rows(f.Arrival) + "</div>" :
+      '<div class="pass-ck"><div class="pass-no">' + esc(f.Counter) + "</div><div><b>Check-in counter " + esc(f.Counter) + "</b><span>" + esc(f["Counter place"]) + ". It can change, so check the screens</span></div></div>" +
+      '<div class="pass-tm"><span>Opens<b>' + op.t + "</b>" + small(op) + "</span><span>Closes<b>" + cl.t + "</b>" + small(cl) + "</span><span>At gate by<b>" + gt.t + "</b>" + small(gt) + "</span></div>" +
+      (live ? '<div class="pass-now">' + live + "</div>" : "") +
+      '<div class="pass-in">' + rows(f.Details) + "</div>" +
+      '<div class="pass-ft">' + (f.Link ? '<a class="btn go" target="_blank" rel="noopener" href="' + esc(f.Link) + '">Live flight status and counter</a>' : "") + "Booking codes and seats are in the private planner, Bookings tab. All times are local.</div>") + "</div>";
+}
+function drawFlight(d){ document.getElementById("flight").innerHTML = flightsOn(d).map(([f, arr]) => flightHtml(f, arr)).join(""); }
 
 // ---- Today mode: highlight where we are now and what's next ----------------
 function nowIndex(){ const d = DAYS[current]; if (!d || current !== todayIndex()) return -1; const now = NOW(); let c = -1, n = -1;
@@ -695,6 +750,7 @@ function show(i, initial){
   if (chips.children[i]) chips.children[i].scrollIntoView({block:"nearest", inline:"nearest", behavior: initial ? "auto" : "smooth"});
   closeCard(true);
   drawCover(d);
+  drawFlight(d);
   drawWeather(d);
   drawMoney(d);
   layer.clearLayers(); pins = []; sel = -1;
@@ -753,6 +809,7 @@ function openStop(k){
     '<div class="ct"><span class="n">' + (k+1) + "</span>" + esc(leaveAt(s) != null && stayMin(s) > 0 ? span(toMin(s.Time), leaveAt(s)) : t12(s.Time)) + '</div><h2 class="name">' + esc(s.Place) + '</h2><div class="pills">' + pillsFor(s) + "</div>" +
     (imgs.length ? '<div class="pics">' + gallery(imgs, os.map(o => o.label), s.Place) + "</div>" : "") +
     (stayMin(s) != null && toMin(s.Time) != null ? '<div class="timing">' + (stayMin(s) > 0 ? "<span>Arrive<b>" + esc(t12(s.Time)) + "</b></span><span>Spend about<b>" + dur(stayMin(s)) + "</b></span><span>Leave by<b>" + hhmm(leaveAt(s)) + "</b>" + own.map(l => "<small>" + esc(l.o.label.split("·")[0].trim()) + ": " + hhmm(l.lv) + "</small>").join("") + "</span>" : "<span>Leave at<b>" + esc(t12(s.Time)) + "</b></span>") + "</div>" : "") +
+    flightsOn(d).filter(([f]) => f.Stop && s.Place.includes(f.Stop)).map(([f, arr]) => flightHtml(f, arr)).join("") +
     '<div class="getthere"></div>' + (s.Note ? '<p class="note">' + esc(ampm(s.Note)) + "</p>" : "") + foodBox(s.Food) + '<div class="btns">' +
     (prev ? (os.length ? ways.map(l => '<a class="btn go" target="_blank" rel="noopener" href="' + dir(l.o, l.m, l.from) + '">🧭 Directions to ' + esc(l.o.label) + " from " + esc(l.from.name || nice(prev.Place)) + "</a>").join("")
       : '<a class="btn go" target="_blank" rel="noopener" href="' + dir(s, m, from) + '">🧭 Directions from ' + esc(nice(prev.Place)) + "</a>") : "") +
@@ -995,7 +1052,7 @@ function route(){
   if (ck || alt) window.scrollTo(0, 0); else setTimeout(() => { map.invalidateSize(); setSnap(snap); }, 0);
 }
 window.addEventListener("hashchange", route);
-let CHECK = [], ALTS = [];
+let CHECK = [], ALTS = [], FLIGHTS = [];
 setSnap("half");
 route();
 routesReady.then(load);
