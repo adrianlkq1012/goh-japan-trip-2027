@@ -76,6 +76,7 @@ body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system
 .timing{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
 .timing span{flex:1 1 0;min-width:84px;background:var(--blue-bg);border-radius:12px;padding:8px 10px;font-size:12px;color:var(--muted)}
 .timing b{display:block;font-size:16px;color:var(--text);font-variant-numeric:tabular-nums}
+.timing small{display:block;font-size:11.5px;margin-top:2px;font-variant-numeric:tabular-nums}
 .bk{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;background:#dc2626;color:#fff;margin:3px 0 0 4px;font-weight:700}
 .bk.ok{background:#16a34a}
 .food div.book{background:#dc2626;color:#fff;border-radius:8px;padding:6px 8px;margin:2px 0 4px;border-top:0}
@@ -354,7 +355,11 @@ function parseCSV(text){
 }
 const photos = p => (p || "").split(",").map(x => x.trim()).filter(Boolean).map(photo);
 // Options column: one line per choice, "Label|lat|lng" (e.g. "Option A · Sawayaka|35.31|138.92")
-const opts = s => (s.Options || "").split("\n").map(l => l.split("|").map(x => x.trim())).filter(o => o.length >= 3 && o[1] && o[2]).map(o => ({label:o[0], lat:+o[1], lng:+o[2]}));
+// One option per line: label|lat|lng, then (only if it isn't reached like the others) mode|"20 walk to the car + drive"|start lat,start lng,start name
+const opts = s => (s.Options || "").split("\n").map(l => l.split("|").map(x => x.trim())).filter(o => o.length >= 3 && o[1] && o[2]).map(o => {
+  const t = /^(\d+)\s*(.*)$/.exec(o[4] || ""), f = (o[5] || "").split(",").map(x => x.trim());
+  return {label:o[0], lat:+o[1], lng:+o[2], mode:o[3] || "", min:t ? +t[1] : null, how:t ? t[2] : "", from:f.length > 1 ? {lat:+f[0], lng:+f[1], name:f[2] || ""} : null};
+});
 const credit = c => c ? "Photo: " + esc(c) + (/\bCC\b|CC0|public domain/i.test(c) ? " · Wikimedia Commons" : "") : "";
 function gallery(imgs, caps, alt){
   if (imgs.length < 2) return imgs.length ? '<img loading="lazy" src="' + esc(imgs[0]) + '" alt="' + esc(alt) + '">' : "";
@@ -643,20 +648,22 @@ const legFrom = p => p && p.opts.length ? p.opts[0] : p; // leaving an options s
 // One leg = how we get from stop k-1 to stop k (and to each option, if the stop has options)
 function legs(d, k){
   const s = d.stops[k], prev = d.stops[k-1]; if (!prev) return [];
-  const m = mode(d, s), from = legFrom(prev), os = s.opts;
-  const lv = leaveAt(prev), ar = toMin(s.Time), go = lv != null && ar != null && ar >= lv ? ar - lv : null;
-  const r = ROUTES[legKey(from, s, m)];
-  return (os.length ? os : [null]).map(o => ({o, m, from, prev, s, lv, go, km: r ? r.km : null}));
+  const os = s.opts, ar = toMin(s.Time), lv0 = leaveAt(prev), go0 = lv0 != null && ar != null && ar >= lv0 ? ar - lv0 : null;
+  return (os.length ? os : [null]).map(o => {
+    const m = (o && o.mode) || mode(d, s), from = (o && o.from) || legFrom(prev), own = o && o.min && ar != null;
+    const r = ROUTES[legKey(from, o || s, m)];
+    return {o, m, from, prev, s, lv: own ? ar - o.min : lv0, go: own ? o.min : go0, how: own ? o.how : "", km: r ? r.km : null};
+  });
 }
 function legLink(L1){
-  const {o, m, from, prev, s, lv, go, km} = L1;
+  const {o, m, from, prev, s, lv, go, how, km} = L1, start = from.name || nice(prev.Place);
   const icon = m === "driving" ? "🚗" : m === "walking" ? "🚶" : "🚇", verb = m === "driving" ? "Drive" : m === "walking" ? "Walk" : "Train";
   const a = document.createElement("a"); a.className = "leg " + (m === "driving" ? "drive" : m === "walking" ? "walk" : "train"); a.target = "_blank"; a.rel = "noopener";
   a.href = dir(o || s, m, from);
-  const when = lv != null ? "Leave " + hhmm(lv) + (go ? " · about " + dur(go) + " " + (m === "driving" ? "drive" : m === "walking" ? "walk" : "by train") : "") + " → " : "";
+  const when = lv != null ? "Leave " + hhmm(lv) + (go ? " · about " + dur(go) + " " + (how || (m === "driving" ? "drive" : m === "walking" ? "walk" : "by train")) : "") + " → " : "";
   const dist = km ? " <small>· " + (km < 1 ? Math.round(km * 1000 / 50) * 50 + " m" : km + " km") + "</small>" : "";
   a.innerHTML = when ? icon + " <span>" + when + (o ? esc(o.label) : esc(nice(s.Place))) + dist + "</span> <b>›</b>"
-    : o ? icon + " " + verb + " to " + esc(o.label) + " from " + esc(nice(prev.Place)) + dist + " <b>›</b>"
+    : o ? icon + " " + verb + " to " + esc(o.label) + " from " + esc(start) + dist + " <b>›</b>"
     : (m === "driving" ? "🚗 Driving route" : m === "walking" ? "🚶 Walking route" : "🚇 Train route") + " · " + esc(nice(prev.Place)) + " → " + esc(nice(s.Place)) + dist + " <b>›</b>";
   return a;
 }
@@ -664,8 +671,8 @@ function drawRoutes(d){
   const col = dcol(d);
   d.stops.forEach((s, k) => {
     const prev = d.stops[k-1]; if (!prev) return;
-    const m = mode(d, s), from = legFrom(prev), r = ROUTES[legKey(from, s, m)];
-    const a = [from.lat, from.lng], b = [s.lat, s.lng];
+    const {m, from, o} = legs(d, k)[0], to = o || s, r = ROUTES[legKey(from, to, m)];
+    const a = [from.lat, from.lng], b = [to.lat, to.lng];
     if (a[0] === b[0] && a[1] === b[1]) return;
     if (r){
       const pts = decode(r.g);
@@ -738,20 +745,22 @@ function openStop(k){
   sel = k;
   pins.forEach((p, j) => { const e = p.getElement(); if (e) e.classList.toggle("sel", j === k); p.setZIndexOffset(j === k ? 1000 : 0); p.unbindTooltip(); });
   pins[k].bindTooltip(s.Place.replace(/^[^:]{0,25}:\s*/, "").split(/[(,]/)[0].trim(), {permanent:true, direction:"top", offset:[0, -16], className:"lbl"}).openTooltip();
-  const imgs = photos(s.Photo), credits = (s["Photo credit"] || "").split("|").map(x => x.trim()).filter(Boolean), os = s.opts, m = mode(d, s), prev = d.stops[k-1], from = legFrom(prev);
+  const imgs = photos(s.Photo), credits = (s["Photo credit"] || "").split("|").map(x => x.trim()).filter(Boolean), os = s.opts, m = mode(d, s), prev = d.stops[k-1], from = legFrom(prev), ways = legs(d, k);
+  // Options that need to set off earlier or later than the rest (they have their own leg to the next stop)
+  const own = d.stops[k+1] ? legs(d, k+1).filter(l => l.o && l.o.min && l.lv !== leaveAt(s)) : [];
   const card = document.getElementById("card");
   card.innerHTML = '<div class="ctop"><button class="back" id="cback">‹ Day ' + esc(d.Day) + ' list</button><span class="of">' + (k+1) + " of " + d.stops.length + '</span><button class="nav" id="cprev" aria-label="Previous stop"' + (k ? "" : " disabled") + '>‹</button><button class="nav" id="cnext" aria-label="Next stop"' + (k < d.stops.length - 1 ? "" : " disabled") + ">›</button></div>" +
     '<div class="ct"><span class="n">' + (k+1) + "</span>" + esc(leaveAt(s) != null && stayMin(s) > 0 ? span(toMin(s.Time), leaveAt(s)) : t12(s.Time)) + '</div><h2 class="name">' + esc(s.Place) + '</h2><div class="pills">' + pillsFor(s) + "</div>" +
     (imgs.length ? '<div class="pics">' + gallery(imgs, os.map(o => o.label), s.Place) + "</div>" : "") +
-    (stayMin(s) != null && toMin(s.Time) != null ? '<div class="timing">' + (stayMin(s) > 0 ? "<span>Arrive<b>" + esc(t12(s.Time)) + "</b></span><span>Spend about<b>" + dur(stayMin(s)) + "</b></span><span>Leave by<b>" + hhmm(leaveAt(s)) + "</b></span>" : "<span>Leave at<b>" + esc(t12(s.Time)) + "</b></span>") + "</div>" : "") +
+    (stayMin(s) != null && toMin(s.Time) != null ? '<div class="timing">' + (stayMin(s) > 0 ? "<span>Arrive<b>" + esc(t12(s.Time)) + "</b></span><span>Spend about<b>" + dur(stayMin(s)) + "</b></span><span>Leave by<b>" + hhmm(leaveAt(s)) + "</b>" + own.map(l => "<small>" + esc(l.o.label.split("·")[0].trim()) + ": " + hhmm(l.lv) + "</small>").join("") + "</span>" : "<span>Leave at<b>" + esc(t12(s.Time)) + "</b></span>") + "</div>" : "") +
     '<div class="getthere"></div>' + (s.Note ? '<p class="note">' + esc(ampm(s.Note)) + "</p>" : "") + foodBox(s.Food) + '<div class="btns">' +
-    (prev ? (os.length ? os.map(o => '<a class="btn go" target="_blank" rel="noopener" href="' + dir(o, m, from) + '">🧭 Directions to ' + esc(o.label) + " from " + esc(nice(prev.Place)) + "</a>").join("")
+    (prev ? (os.length ? ways.map(l => '<a class="btn go" target="_blank" rel="noopener" href="' + dir(l.o, l.m, l.from) + '">🧭 Directions to ' + esc(l.o.label) + " from " + esc(l.from.name || nice(prev.Place)) + "</a>").join("")
       : '<a class="btn go" target="_blank" rel="noopener" href="' + dir(s, m, from) + '">🧭 Directions from ' + esc(nice(prev.Place)) + "</a>") : "") +
-    (os.length ? os.map(o => '<a class="btn" target="_blank" rel="noopener" href="' + dir(o, m) + '">📍 ' + esc(o.label.split("·")[0].trim()) + " from where I am</a>").join("")
+    (os.length ? os.map(o => '<a class="btn" target="_blank" rel="noopener" href="' + dir(o, o.mode || m) + '">📍 ' + esc(o.label.split("·")[0].trim()) + " from where I am</a>").join("")
       : '<a class="btn' + (prev ? "" : " go") + '" target="_blank" rel="noopener" href="' + dir(s, m) + '">📍 From where I am</a>') +
     (m === "driving" ? '<a class="btn" target="_blank" rel="noopener" href="' + dir(s, "transit", prev) + '">🚇 Train instead</a>' : "") +
     "</div>" + (imgs.length && credits.length ? '<div class="credit">' + credits.map(credit).join("<br>") + "</div>" : "");
-  legs(d, k).forEach(l => card.querySelector(".getthere").appendChild(legLink(l)));
+  ways.forEach(l => card.querySelector(".getthere").appendChild(legLink(l)));
   const strip = card.querySelector(".strip");
   if (strip) strip.addEventListener("scroll", () => { const j = Math.round(strip.scrollLeft / strip.clientWidth); card.querySelectorAll(".dots i").forEach((x, n) => x.classList.toggle("on", n === j)); const h = card.querySelector(".hint"); if (h && j > 0) h.remove(); }, {passive:true});
   card.querySelector("#cback").onclick = () => closeCard();
