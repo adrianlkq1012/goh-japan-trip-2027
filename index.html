@@ -74,7 +74,7 @@ body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system
 @media (prefers-color-scheme:dark){.cost{background:#33260a;color:#fcd34d}.cost.free{background:#0f2e1a;color:#86efac}.money .cash{background:#33260a;color:#fcd34d}}
 .stay{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;background:var(--line);color:var(--text);margin:3px 0 0 4px;font-weight:600}
 /* Flight card (first and last day) */
-.pass{background:var(--card);border:1px solid var(--line);border-radius:18px;margin:0 0 12px;position:relative;overflow:hidden}
+.pass{background:var(--card);border:1px solid var(--line);border-radius:18px;margin:12px 0;position:relative;overflow:hidden}
 .pass-hd{display:flex;justify-content:space-between;align-items:center;background:var(--dc,var(--blue));color:#fff;padding:9px 16px;font-size:14px;font-weight:600}
 .pass-hd span{font-weight:500;opacity:.92}
 .pass-rt{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;padding:14px 16px 12px}
@@ -416,7 +416,7 @@ html,body{height:100%}
   </section>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-<script src="outfits.js?v=2"></script>
+<script src="outfits.js?v=3"></script>
 <script>
 // ---- Settings ---------------------------------------------------------------
 const SHEET = "1tFVoOYXnMDHfdTJf_jX84IN6nFCpTD9oTy3zd9AFtBw"; // "Goh Japan Trip 2027 · Website data" (view-only data, no bookings)
@@ -1123,6 +1123,7 @@ function route(){
   document.getElementById("altwrap").hidden = !alt;
   document.getElementById("ofwrap").hidden = !of;
   document.getElementById("mainwrap").hidden = ck || alt || of;
+  if (of) ofStrip();
   if (ck || alt || of) window.scrollTo(0, 0); else setTimeout(() => { map.invalidateSize(); setSnap(snap); }, 0);
 }
 window.addEventListener("hashchange", route);

@@ -231,7 +231,8 @@ function ofOpen(hash){
   ofDay = m[1] != null ? Math.min(+m[1], LOOKS.length - 1) : (typeof current === "number" ? Math.min(current, LOOKS.length - 1) : 0); ofIn = false;
   drawOutfits(); return true;
 }
-function ofGo(k, dir){ if (k < 0 || k >= LOOKS.length) return; ofDay = k; ofIn = false; history.replaceState(null, "", "#outfits-" + k); drawOutfits();
+function ofStrip(){ const s = document.querySelector("#ofview .of-days"), on = s && s.querySelector(".on"); if (on) s.scrollLeft = on.offsetLeft - s.clientWidth / 2 + on.offsetWidth / 2; }
+function ofGo(k){ if (k < 0 || k >= LOOKS.length) return; ofDay = k; ofIn = false; history.replaceState(null, "", "#outfits-" + k); drawOutfits();
   const y = document.querySelector("#ofview .of-days").offsetTop - 8; if (window.scrollY > y + 40) window.scrollTo({top: y}); }
 document.addEventListener("DOMContentLoaded", () => {
   const v = document.getElementById("ofview"); if (!v) return;
