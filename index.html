@@ -244,6 +244,19 @@ body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system
 .of-swap span{flex:1;text-align:center;min-width:0}.of-swap small{display:block;font-size:12px;color:var(--muted)}.of-swap b{font-size:15px;font-weight:600}
 .of-rand{width:100%;min-height:46px;border:0;border-top:1px solid var(--line);background:none;color:var(--text);font:inherit;font-size:14.5px;font-weight:600;cursor:pointer}
 .of-add{margin-left:auto;flex:none;font-style:normal;font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-bg);border-radius:999px;padding:3px 9px}
+.of-tabs{display:flex;gap:22px;border-bottom:1px solid var(--line);margin:6px 0 12px}
+.of-tabs a{color:var(--muted);text-decoration:none;font-size:16px;font-weight:600;padding:10px 0;min-height:44px;margin-bottom:-1px;border-bottom:2px solid transparent}
+.of-tabs [aria-current]{color:var(--text);border-color:var(--text)}
+.of-jump{display:flex;gap:6px;overflow-x:auto;margin:10px -14px 0;padding:2px 14px;scrollbar-width:none}.of-jump::-webkit-scrollbar{display:none}
+.of-jump button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:0 13px;min-height:40px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}.of-jump i{font-style:normal;font-weight:500;color:var(--muted)}
+.of-gh{margin:26px 0 2px;font-size:21px;font-weight:650;letter-spacing:-.01em}.of-gp{margin:0 0 12px;font-size:14px;line-height:1.45;color:var(--muted);text-wrap:pretty}
+#ofview section{scroll-margin-top:8px}
+.of-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px 10px}
+.of-card{position:relative;display:block;color:inherit;text-decoration:none;min-width:0}
+.of-card .of-board{background:#e9e5dc;border-radius:14px;overflow:hidden;aspect-ratio:1/1.12!important;margin-bottom:7px}
+.of-card .of-p{cursor:pointer}
+.of-card b{display:block;font-size:14.5px;font-weight:600;line-height:1.3}.of-card span{display:block;font-size:13px;line-height:1.35;color:var(--muted)}.of-card small{display:block;font-size:12px;color:var(--muted);margin-top:3px}
+.of-card>div{position:relative}.of-card em{position:absolute;right:8px;bottom:8px;z-index:12;font-style:normal;font-size:12px;font-weight:700;background:#fff;color:#1d1d1b;border-radius:999px;padding:3px 9px;box-shadow:0 1px 3px rgba(0,0,0,.18)}
 .of-adv{background:var(--accent-bg);color:var(--accent);border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.45;margin:4px 0 12px}
 .of-feel{display:flex;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:4px}
 .of-feel div{flex:1;background:var(--card);padding:9px 6px 10px;text-align:center;min-width:0}
@@ -429,7 +442,7 @@ html,body{height:100%}
   </section>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-<script src="outfits.js?v=5"></script>
+<script src="outfits.js?v=6"></script>
 <script>
 // ---- Settings ---------------------------------------------------------------
 const SHEET = "1tFVoOYXnMDHfdTJf_jX84IN6nFCpTD9oTy3zd9AFtBw"; // "Goh Japan Trip 2027 · Website data" (view-only data, no bookings)

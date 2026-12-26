@@ -2,7 +2,7 @@
 // "Him" uses his real clothes (ids starting a-). The others are ideas until we know what they own.
 // The pictures in wear/ are drawn by tools/outfits/, never photos.
 // [width px, height px, real width in cm]
-const WSIZE = {"h-thermal":[199,243,30.7],"scarf-green":[165,328,38.2],"duffel":[307,294,48.7],"r-jacket":[434,383,92.7],"r-black":[427,344,91.2],"r-charcoal":[285,522,60.9],"r-sneaker":[231,297,22.9],"tote":[259,333,36],"d-halfzip":[448,407,95.7],"d-shoe":[231,297,22.9],"m-oat":[440,355,94],"scarf-mustard":[165,328,38.2],"beanie-charcoal":[189,204,21.9],"gloves-black":[220,290,22.9],"socks-white":[228,245,25.8],"r-thermal":[199,243,30.7],"r-white":[450,400,96.2],"r-jeans":[281,522,60],"r-loafer":[226,297,22.4],"d-coat":[423,465,90.4],"d-roll":[448,415,95.7],"scarf-wine":[165,328,38.2],"m-rose":[436,355,93.2],"m-roll":[438,408,93.6],"h-charcoal":[245,522,52.4],"boots-black":[295,330,29.5],"scarf-ice":[165,328,38.2],"sunnies":[279,133,16.8],"r-puffer":[438,380,93.6],"r-ivory":[430,371,91.9],"r-cobalt":[442,341,94.4],"r-ivoryt":[290,522,62],"beanie-cream":[189,204,21.9],"d-padded":[454,400,97],"d-navy":[448,362,95.7],"m-coat":[413,486,88.2],"m-navy":[251,522,53.6],"h-tee":[379,365,81],"bag-black":[210,270,30.9],"r-coat":[411,556,87.8],"r-cardi":[432,342,92.3],"r-tee":[379,328,81],"r-skirt":[243,422,51.9],"scarf-graphite":[165,328,38.2],"d-shirt":[448,400,95.7],"d-cord":[248,522,53],"m-down":[436,380,93.2],"m-shoe":[231,297,22.9],"a-leather":[457,369,97.6],"a-zip":[446,369,95.3],"a-half":[457,407,97.6],"a-blue":[282,522,60.3],"a-runner":[231,297,22.9],"a-brown":[459,368,98.1],"a-knit":[459,355,98.1],"a-hood":[452,451,96.6],"a-indigo":[276,522,59],"a-washed":[457,369,97.6],"a-cardi":[448,355,95.7],"a-boot":[295,330,29.5],"a-bjean":[276,522,59],"a-coat":[434,576,92.7],"a-polo":[452,366,96.6],"a-vest":[275,321,58.8],"a-trouser":[269,522,57.5]};
+const WSIZE = {"h-thermal":[199,243,30.7],"scarf-green":[165,328,38.2],"duffel":[307,294,48.7],"r-jacket":[434,383,92.7],"r-black":[427,344,91.2],"r-charcoal":[285,522,60.9],"r-sneaker":[231,297,22.9],"tote":[259,333,36],"d-halfzip":[448,407,95.7],"d-shoe":[231,297,22.9],"m-oat":[440,355,94],"scarf-mustard":[165,328,38.2],"beanie-charcoal":[189,204,21.9],"gloves-black":[220,290,22.9],"socks-white":[228,245,25.8],"r-thermal":[199,243,30.7],"r-white":[450,400,96.2],"r-jeans":[281,522,60],"r-loafer":[226,297,22.4],"d-coat":[423,465,90.4],"d-roll":[448,415,95.7],"scarf-wine":[165,328,38.2],"m-rose":[436,355,93.2],"m-roll":[438,408,93.6],"h-charcoal":[245,522,52.4],"boots-black":[295,330,29.5],"scarf-ice":[165,328,38.2],"sunnies":[279,133,16.8],"r-puffer":[438,380,93.6],"r-ivory":[430,371,91.9],"r-cobalt":[442,341,94.4],"r-ivoryt":[290,522,62],"beanie-cream":[189,204,21.9],"d-padded":[454,400,97],"d-navy":[448,362,95.7],"m-coat":[413,486,88.2],"m-navy":[251,522,53.6],"h-tee":[379,365,81],"bag-black":[210,270,30.9],"r-coat":[411,556,87.8],"r-cardi":[432,342,92.3],"r-tee":[379,328,81],"r-skirt":[243,422,51.9],"scarf-graphite":[165,328,38.2],"d-shirt":[448,400,95.7],"d-cord":[248,522,53],"m-down":[436,380,93.2],"m-shoe":[231,297,22.9],"a-leather":[457,369,97.6],"a-zip":[446,369,95.3],"a-half":[457,407,97.6],"a-blue":[282,522,60.3],"a-runner":[231,297,22.9],"a-brown":[459,368,98.1],"a-knit":[459,355,98.1],"a-hood":[452,451,96.6],"a-indigo":[276,522,59],"a-washed":[457,369,97.6],"a-cardi":[450,378,96.2],"a-boot":[295,330,29.5],"a-bjean":[276,522,59],"a-coat":[434,576,92.7],"a-polo":[452,366,96.6],"a-vest":[275,321,58.8],"a-trouser":[269,522,57.5]};
 // id: [name, why it's in the bag, group]
 const WEAR = {
   "a-coat":["Long black coat","Double-breasted, below the knee. Buttoned up, it covers the most","Jackets"],
@@ -12,7 +12,7 @@ const WEAR = {
   "a-hood":["Light grey hoodie","The hood sits over a jacket collar and keeps the neck warm","Tops"],
   "a-half":["Dark half-zip","Closes right up to the chin","Tops"],
   "a-knit":["Light grey knit","Goes with all four jackets","Tops"],
-  "a-cardi":["Dark grey cardigan","Worn open over the white T-shirt","Tops"],
+  "a-cardi":["Dark grey collared cardigan","Smooth knit, shirt collar, chest pocket. Open over the white T-shirt, or buttoned up like a shirt","Tops"],
   "a-polo":["Taupe knit polo","The softest colour in the suitcase","Tops"],
   "a-zip":["Black zip jacket","Thin enough to go under the coat","Tops"],
   "a-vest":["Thin down vest","No collar, so it hides under any of the four jackets","Tops"],
@@ -57,6 +57,9 @@ const WEAR = {
   "m-oat":["Oat knit","","Tops"],"m-rose":["Dusty rose cardigan","","Tops"],"m-roll":["Cream roll neck","A light colour near the face looks good in photos","Tops"],
   "m-navy":["Navy straight trousers","","Bottoms"],"m-shoe":["Light grey walking shoes","Cushioned, good grip","Shoes"]
 };
+// Phones keep old pictures: when one is redrawn under the same name, raise its number here
+const REDRAWN = {"a-cardi":2};
+const pic = id => "wear/" + id + ".webp" + (REDRAWN[id] ? "?" + REDRAWN[id] : "");
 const WHO = {him:"Him", her:"Her", dad:"Dad", mum:"Mum"};
 // top: from the skin outwards. The last one is the jacket, unless flat:1 (no jacket)
 const LOOKS = [
@@ -148,7 +151,7 @@ const HIM = [
   mix:[{n:"Coat + half-zip", top:[T0,"a-half","a-vest","a-coat"], b:"a-indigo", s:"a-boot", a:[...XB,"sunnies"], why:"The most covered you can be with these clothes, for the coldest morning."},
    {n:"Brown + light knit", top:[T0,"a-knit","a-vest","a-brown"], b:"a-indigo", s:"a-boot", a:[...XB], why:"A short jacket is easier on the steps and in the car. Turn the corduroy collar up, because this neck is open."},
    {n:"Coat + hoodie", top:[T0,"a-hood","a-coat"], b:"a-bjean", s:"a-boot", a:XB, why:"Hood up under the coat when the wind picks up at Oishi Park."}]},
- {idea:"Earth brown, grey and washed denim by the sea, with white shoes to keep it light.", col:[["#40312b","Dark brown",45],["#4f7394","Washed blue",40],["#55575c","Grey",15]],
+ {idea:"Earth brown, grey and washed denim by the sea, with white shoes to keep it light.", col:[["#40312b","Dark brown",45],["#4f7394","Washed blue",40],["#5c5e63","Grey",15]],
   trick:"Leave the cardigan open so the white T-shirt shows. Turn the corduroy collar up on the beach.",
   mix:[{n:"Brown + cardigan", top:[TE,"a-cardi","a-brown"], b:"a-blue", s:"a-runner", a:["sunnies"], why:"Your brown jacket and cardigan look, with the lighter jeans for the beach."},
    {n:"With dark jeans", y:1, top:[TE,"a-cardi","a-brown"], b:"a-indigo", s:"a-runner", a:["sunnies"], why:"The dark jeans make it a little smarter for dinner in Akasaka."},
@@ -172,12 +175,12 @@ const HIM = [
    {n:"Brown + light knit", top:[T0,"a-knit","a-brown"], b:"a-trouser", s:"a-runner", a:XB, why:"Smart trousers with white shoes: relaxed and tidy at the same time."}]},
  {idea:"Black and grey on top, and the washed jeans are your one blue thing. Shinjuku brings the rest of the colour.", col:[["#3b383a","Washed black",45],["#4f7394","Blue",35],["#c3c5c7","Light grey",20]],
   mix:[{n:"Washed black + hoodie", y:1, top:[TE,"a-hood","a-washed"], b:"a-blue", s:"a-runner", a:XB, why:"Easy to open and close in heated shops, and the best shoes for this much walking."},
-   {n:"Leather + cardigan", y:1, top:[TE,"a-cardi","a-leather"], b:"a-blue", s:"a-runner", a:XB, why:"A bit smarter for Isetan in the morning."},
+   {n:"Leather + cardigan", y:1, top:[TE,"a-cardi","a-leather"], b:"a-blue", s:"a-runner", a:XB, why:"The collar makes it a bit smarter for Isetan in the morning."},
    {n:"Leather + hoodie", top:[TE,"a-hood","a-leather"], b:"a-bjean", s:"a-runner", a:XB, why:"The one for neon photos: the leather catches the lights."}]},
  {idea:"All browns, from taupe to dark chocolate. The gate is already bright red, so quiet colours look best in front of it.", col:[["#40312b","Dark brown",45],["#352c29","Dark chocolate",30],["#a78d74","Taupe",25]],
   trick:"Keep the jacket open so the lighter polo shows. It stops the browns from blending into one.",
   mix:[{n:"Brown + polo", y:1, top:[T0,"a-polo","a-brown"], b:"a-trouser", s:"a-boot", a:["gloves-black"], why:"Three browns in a row, and smart enough for the farewell dinner."},
-   {n:"Coat + cardigan", top:[TE,"a-cardi","a-coat"], b:"a-trouser", s:"a-boot", a:["gloves-black"], why:"More formal, if you want to dress up for the last night."},
+   {n:"Coat + cardigan", top:[TE,"a-cardi","a-coat"], b:"a-trouser", s:"a-boot", a:["gloves-black"], why:"The collar makes the cardigan look like a shirt, so it suits the farewell dinner."},
    {n:"Washed black + polo", top:[T0,"a-polo","a-washed"], b:"a-indigo", s:"a-boot", a:["gloves-black"], why:"The relaxed one, for an afternoon in the Ginza shops."}]},
  {idea:"The biggest things go on you, not in the suitcase. Underneath, just a white T-shirt for KL.", col:[["#262629","Black",50],["#4f7394","Washed blue",38],["#f4f2ed","White",12]],
   mix:[{n:"Coat + black zip", top:[TE,"a-zip","a-coat"], b:"a-blue", s:"a-boot", a:["duffel","socks-white"], why:"Wearing the coat and boots frees the most space for shopping."},
@@ -189,6 +192,28 @@ const TO_ADD = ["a-vest","gloves-black"];
 // Everything he can swap, for "Mix your own"
 const CLOSET = {Jacket:["a-coat","a-brown","a-leather","a-washed"], Top:["a-half","a-hood","a-knit","a-cardi","a-polo","a-zip"], Bottom:["a-indigo","a-blue","a-bjean","a-trouser"], Shoes:["a-boot","a-runner"]};
 const WARM = {"a-coat":4,"a-brown":3,"a-leather":2,"a-washed":1.5,"a-half":2.5,"a-hood":2,"a-knit":2,"a-cardi":1.5,"a-zip":1.5,"a-polo":1};
+// All combinations: [heading, what it's for]. Weather comes from WARM, places are chosen by hand (day-mix: places)
+const WEATHER = {
+  cold:["Coldest days","Feels like -3 to 1 °C, with wind. Mt Fuji, the lakes and late evenings."],
+  city:["Normal winter days","Feels like 0 to 4 °C. Most of Tokyo and Kamakura."],
+  mild:["Milder or mostly indoors","Feels like 4 °C and up, or a day in and out of heated shops."],
+  plane:["On the plane","No jacket needed until we land."]};
+const PLACES = {
+  snow:["Snow, ice and steps","Chureito, Oshino Hakkai and the Fuji lakes. Boots, and jeans that stay off the ground.","Snow"],
+  sea:["Sea and wind","Enoshima, Shichirigahama and the Yokohama waterfront. Collars that close.","Sea"],
+  shrine:["Shrines and gardens","Meiji Jingu, Hokokuji and Senso-ji. Quiet colours next to wood, stone and bamboo.","Shrines"],
+  smart:["Smart streets and dinners","Ginza, Marunouchi, Azabudai and Roppongi.","Smart"],
+  walk:["Long walking days","Harajuku, Shibuya and Shinjuku. White shoes, and layers that come off fast.","Walking"],
+  night:["Night lights","Shibuya and Kabukicho. Black and leather look best under the signs.","Night"],
+  plane:["Flights","KL to Narita and back. A white T-shirt underneath for KL.","Flights"]};
+const GOODFOR = {"0-0":"plane","1-0":"snow","1-1":"shrine","1-2":"snow sea","2-0":"snow shrine","2-1":"snow sea","2-2":"snow night","3-0":"sea walk","3-1":"sea shrine walk","3-2":"shrine","3-3":"sea shrine",
+  "4-0":"night","4-1":"night smart","4-2":"walk night","5-0":"smart","5-1":"smart","5-2":"smart night","6-0":"walk smart","6-1":"smart","6-2":"walk smart","6-3":"walk shrine smart",
+  "7-0":"walk","7-1":"walk","7-2":"walk night","8-0":"shrine smart","8-1":"smart shrine","8-2":"shrine","9-0":"plane","9-1":"plane walk"};
+const SHORT = {"a-coat":"Coat","a-brown":"Brown jacket","a-leather":"Leather jacket","a-washed":"Washed black jacket","a-half":"half-zip","a-hood":"hoodie","a-knit":"light knit","a-cardi":"cardigan","a-polo":"polo","a-zip":"black zip","a-blue":"Blue jeans","a-indigo":"Dark indigo jeans","a-bjean":"Black jeans","a-trouser":"Brown trousers","a-boot":"boots","a-runner":"white shoes"};
+const ALLMIX = HIM.flatMap((h, i) => h.mix.map((m, k) => {
+  const top = m.top.find(id => CLOSET.Top.includes(id)), j = m.flat ? null : m.top[m.top.length - 1], w = j ? WARM[j] + WARM[top] : 0;
+  return {i, k, m, name: j ? SHORT[j] + " + " + SHORT[top] : "Hoodie + white T-shirt", sub: SHORT[m.b] + ", " + SHORT[m.s], we: !j ? "plane" : w >= 5 ? "cold" : w > 3.5 ? "city" : "mild", pl: GOODFOR[i + "-" + k].split(" ")};
+}));
 // A short honest comment on a mix for that day
 function mixSay(i, m){
   const j = m.top[m.top.length - 1], c = m.top[1], w = WARM[j] + WARM[c], cold = i === 1 || i === 2, need = cold ? 5 : 3.5, a = [];
@@ -204,7 +229,7 @@ const mixOf = (j, c, b, s, a) => ({n:"Your mix", own:1, top:[/cardi|zip/.test(c)
 
 // ---- Flat lay: every piece at its real size (in cm) on a 200 cm wide table ----
 const OF_OFF = /^(scarf|gloves|beanie)/;
-let ofWho = localStorage.getItem("gjo-who") || "him", ofDay = 0, ofIn = false, ofSel = null, ofOwn = null;
+let ofWho = localStorage.getItem("gjo-who") || "him", ofDay = 0, ofIn = false, ofSel = null, ofOwn = null, ofAll = false, ofBy = "weather", ofAllY = 0;
 // The mix chosen for each day is saved on the phone: a number, or the four pieces of an own mix
 const ofSaved = () => { try { return JSON.parse(localStorage.getItem("gjo-wear")) || {}; } catch { return {}; } };
 const ownOk = v => Array.isArray(v) && Object.values(CLOSET).every((l, k) => l.includes(v[k]));
@@ -252,7 +277,7 @@ function flatLay(o){
 function flatHtml(o, small){
   const f = flatLay(o);
   return '<div class="of-board' + (small ? " sm" : "") + '" style="aspect-ratio:200/' + f.H.toFixed(1) + '">' + f.list.map(p =>
-    '<div class="of-p" data-id="' + p.id + '" data-role="' + p.role + '" style="left:' + (p.x / 2).toFixed(2) + "%;top:" + (p.y / f.H * 100).toFixed(2) + "%;width:" + (p.w / 2).toFixed(2) + "%;z-index:" + p.z + ";--r:" + p.r + 'deg"><img src="wear/' + p.id + '.webp" width="' + WSIZE[p.id][0] + '" height="' + WSIZE[p.id][1] + '" alt="' + (small ? "" : esc(WEAR[p.id][0])) + '" decoding="' + (small ? "async" : "sync") + '">' +
+    '<div class="of-p" data-id="' + p.id + '" data-role="' + p.role + '" style="left:' + (p.x / 2).toFixed(2) + "%;top:" + (p.y / f.H * 100).toFixed(2) + "%;width:" + (p.w / 2).toFixed(2) + "%;z-index:" + p.z + ";--r:" + p.r + 'deg"><img src="' + pic(p.id) + '" width="' + WSIZE[p.id][0] + '" height="' + WSIZE[p.id][1] + '" alt="' + (small ? "" : esc(WEAR[p.id][0])) + '" decoding="' + (small ? "async" : "sync") + '">' +
     (p.n && !small ? "<i>" + p.n + "</i>" : "") + "</div>").join("") + "</div>";
 }
 // ---- Weather: the plan is for a normal early February. The live forecast adjusts it about 2 weeks before.
@@ -273,20 +298,33 @@ function drawOutfitCard(d){
   const box = document.getElementById("ofcard"), i = +d.Day, L = LOOKS[i]; if (!box) return; if (!L){ box.innerHTML = ""; return; }
   const o = ofO(i, ofWho), f = ofFeels(i), adv = ofAdvice(i), col = o.own ? ofOwnCol(o) : L[ofWho].col || L.col;
   const th = [o.top[o.top.length - 1], o.top[o.top.length - 2], o.b, o.s];
-  box.innerHTML = '<a class="ofc" href="#outfits-' + i + '"><span class="ofc-p">' + th.map((id, k) => '<img src="wear/' + id + '.webp" alt="" style="width:' + (WSIZE[id][2] * (k === 3 ? 1.1 : .56)).toFixed(0) + 'px">').join("") + "</span>" +
+  box.innerHTML = '<a class="ofc" href="#outfits-' + i + '"><span class="ofc-p">' + th.map((id, k) => '<img src="' + pic(id) + '" alt="" style="width:' + (WSIZE[id][2] * (k === 3 ? 1.1 : .56)).toFixed(0) + 'px">').join("") + "</span>" +
     '<span class="ofc-t"><small>What to wear</small><b>' + esc(L.t) + "</b><span>" + ofLayers(o) + " layers · feels like " + f[0] + " to " + f[1] + " °C</span>" + '<em>' + col.map(c => '<i style="background:' + c[0] + '"></i>').join("") + "</em></span><u>›</u></a>" +
     (adv && adv.a.length ? '<div class="ofc-a">' + esc(adv.a[0]) + "</div>" : "");
+}
+// ---- All combinations: every mix on one page, by weather or by place ----
+const ofTabs = () => '<nav class="of-tabs" aria-label="Outfits"><a href="#outfits-' + ofDay + '"' + (ofAll ? "" : ' aria-current="page"') + '>Day by day</a><a href="#outfits-all"' + (ofAll ? ' aria-current="page"' : "") + ">All combinations</a></nav>";
+function drawAll(v){
+  const G = ofBy === "place" ? PLACES : WEATHER, saved = ofSaved();
+  const sets = Object.entries(G).map(([g, x]) => [g, x, ALLMIX.filter(a => ofBy === "place" ? a.pl.includes(g) : a.we === g)]);
+  const card = a => { const on = ownOk(saved[a.i]) ? false : (LOOKS[a.i].him.mix[saved[a.i]] ? +saved[a.i] : 0) === a.k;
+    return '<a class="of-card" href="#outfits-' + a.i + "-" + a.k + '"><div>' + flatHtml(a.m, true) + (on ? "<em>Day " + a.i + "</em>" : "") + "</div><b>" + esc(a.name) + "</b><span>" + esc(a.sub) + "</span><small>" + (ofBy === "place" ? esc(WEATHER[a.we][0]) : a.pl.map(p => PLACES[p][2]).join(" · ")) + "</small></a>"; };
+  v.innerHTML = '<div class="ck-top"><a class="ck-back" href="#">‹ Back to the plan</a></div><h1>Outfits</h1>' + ofTabs() +
+    '<p class="ck-sub">All ' + ALLMIX.length + " outfits from his clothes. A day label marks the one planned for that day. Tap any outfit to see it in full.</p>" +
+    '<div class="of-who" role="group" aria-label="Sort by"><button type="button" data-by="weather" aria-pressed="' + (ofBy === "weather") + '">By weather</button><button type="button" data-by="place" aria-pressed="' + (ofBy === "place") + '">By place</button></div>' +
+    '<div class="of-jump">' + sets.map(([g, x, l]) => '<button type="button" data-jump="' + g + '">' + esc(ofBy === "place" ? x[2] : x[0]) + " <i>" + l.length + "</i></button>").join("") + "</div>" +
+    sets.map(([g, x, l]) => '<section id="ofg-' + g + '"><h2 class="of-gh">' + esc(x[0]) + '</h2><p class="of-gp">' + esc(x[1]) + '</p><div class="of-grid">' + l.map(card).join("") + "</div></section>").join("");
 }
 // ---- The page ----
 function ofPieces(o){ return [...o.top, o.b, o.s, ...o.a]; }
 function drawOutfits(){
-  const v = document.getElementById("ofview"), i = ofDay, L = LOOKS[i], d = DAYS[i]; if (!v || !d || !L) return;
+  const v = document.getElementById("ofview"), i = ofDay, L = LOOKS[i], d = DAYS[i]; if (v && ofAll) return drawAll(v); if (!v || !d || !L) return;
   const P = L[ofWho], o = ofCur(), adv = ofAdvice(i), nTop = o.top.length, chipsX = v.querySelector(".of-days")?.scrollLeft;
   const inside = id => (!o.flat && id === o.top[nTop - 1]) || OF_OFF.test(id) || (id === "sunnies");
   const lay = o.top.map((id, k) => [id, k + 1]), rest = [o.b, o.s, ...o.a].map(id => [id, 0]);
   const li = ([id, n]) => '<button type="button" class="of-li" data-id="' + id + '">' + (n ? "<i>" + n + "</i>" : '<i class="no"></i>') + "<span><b>" + esc(WEAR[id][0]) + "</b>" + (WEAR[id][1] ? "<small>" + esc(WEAR[id][1]) + "</small>" : "") + "</span>" + ofAdd(id) + "</button>";
   const col = o.own ? ofOwnCol(o) : P.col || L.col, trick = P.trick || L.trick;
-  v.innerHTML = '<div class="ck-top"><a class="ck-back" href="#">‹ Back to the plan</a></div><h1>Outfits</h1><p class="ck-sub">' + (P.mix ? "His looks use his own clothes: 17 pieces, mixed a different way each day." : "One look a day, all from one small suitcase each.") + "</p>" +
+  v.innerHTML = '<div class="ck-top"><a class="ck-back" href="#">‹ Back to the plan</a></div><h1>Outfits</h1>' + ofTabs() + '<p class="ck-sub">' + (P.mix ? "His looks use his own clothes: 17 pieces, mixed a different way each day." : "One look a day, all from one small suitcase each.") + "</p>" +
     '<div class="of-days">' + DAYS.slice(0, LOOKS.length).map((x, k) => '<button type="button" data-d="' + k + '" class="' + (k === i ? "on" : "") + '" style="--dc:' + dcol(x) + '"><b>Day ' + x.Day + "</b>" + esc(fmtDate(x.Date).replace(/,? .*$/, "")) + "</button>").join("") + "</div>" +
     '<div class="of-who" role="group" aria-label="Whose outfit">' + Object.entries(WHO).map(([k, n]) => '<button type="button" data-w="' + k + '" aria-pressed="' + (k === ofWho) + '">' + n + "</button>").join("") + "</div>" +
     '<div class="of-head"><small>Day ' + d.Day + " · " + esc(d.Title) + "</small><h2>" + esc(L.t) + "</h2><p>" + esc(P.idea || L.idea) + "</p></div>" + ofMixes(i, P, o) +
@@ -298,7 +336,7 @@ function drawOutfits(){
     '<h3>Layers, from the skin out</h3><div class="of-list">' + lay.map(li).join("") + "</div><h3>The rest</h3>" + '<div class="of-list">' + rest.map(li).join("") + "</div>" +
     '<h3>Colours</h3><div class="of-pal">' + col.map(c => '<div style="flex:' + Math.max(c[2], 13) + '"><i style="background:' + c[0] + '"></i><b>' + esc(c[1]) + "</b>" + (o.own ? "" : "<small>" + c[2] + "%</small>") + "</div>").join("") + "</div>" +
     (o.own ? "" : '<div class="of-trick"><b>The trick</b>' + esc(trick) + "</div>") +
-    '<h3>All of us together</h3><div class="of-fam">' + Object.entries(WHO).map(([k, n]) => [k, n, k === ofWho ? o : ofO(i, k)]).map(([k, n, x]) => '<button type="button" data-w="' + k + '" class="' + (k === ofWho ? "on" : "") + '">' + [x.top[x.top.length - 1], x.b, x.s].map(id => '<img src="wear/' + id + '.webp" alt="" loading="lazy" style="width:' + (WSIZE[id][2] * (id === x.s ? 1.25 : .72)).toFixed(0) + '%">').join("") + "<b>" + n + "</b></button>").join("") + "</div>" +
+    '<h3>All of us together</h3><div class="of-fam">' + Object.entries(WHO).map(([k, n]) => [k, n, k === ofWho ? o : ofO(i, k)]).map(([k, n, x]) => '<button type="button" data-w="' + k + '" class="' + (k === ofWho ? "on" : "") + '">' + [x.top[x.top.length - 1], x.b, x.s].map(id => '<img src="' + pic(id) + '" alt="" loading="lazy" style="width:' + (WSIZE[id][2] * (id === x.s ? 1.25 : .72)).toFixed(0) + '%">').join("") + "<b>" + n + "</b></button>").join("") + "</div>" +
     '<h3>Good to know</h3><ul class="of-tips">' + L.tips.map(t => "<li>" + esc(ampm(t)) + "</li>").join("") + "</ul>" +
     '<div class="of-nav">' + (i ? '<button type="button" data-d="' + (i - 1) + '">‹ ' + esc(LOOKS[i - 1].t) + "</button>" : "<span></span>") + (i < LOOKS.length - 1 ? '<button type="button" data-d="' + (i + 1) + '">' + esc(LOOKS[i + 1].t) + " ›</button>" : "") + "</div>" + packHtml();
   const strip = v.querySelector(".of-days"), on = strip.querySelector(".on"); strip.scrollLeft = chipsX ?? 0;
@@ -309,7 +347,7 @@ const ofCap = o => ofIn ? (o.flat ? "On the plane: both layers on, socks over th
 
 // ---- Mixes: other ways to wear the same clothes on that day ----
 const ofAdd = id => ofWho === "him" && TO_ADD.includes(id) ? '<em class="of-add">To add</em>' : "";
-const OWNCOL = {"a-coat":["#262629","Black"],"a-brown":["#40312b","Dark brown"],"a-leather":["#28282b","Black"],"a-washed":["#3b383a","Washed black"],"a-half":["#23252f","Ink"],"a-hood":["#c3c5c7","Light grey"],"a-knit":["#c9c9c8","Light grey"],"a-cardi":["#55575c","Dark grey"],"a-polo":["#a78d74","Taupe"],"a-zip":["#29292c","Black"],"a-indigo":["#232a40","Dark indigo"],"a-blue":["#4f7394","Washed blue"],"a-bjean":["#2b2b2e","Black"],"a-trouser":["#352c29","Dark brown"]};
+const OWNCOL = {"a-coat":["#262629","Black"],"a-brown":["#40312b","Dark brown"],"a-leather":["#28282b","Black"],"a-washed":["#3b383a","Washed black"],"a-half":["#23252f","Ink"],"a-hood":["#c3c5c7","Light grey"],"a-knit":["#c9c9c8","Light grey"],"a-cardi":["#5c5e63","Dark grey"],"a-polo":["#a78d74","Taupe"],"a-zip":["#29292c","Black"],"a-indigo":["#232a40","Dark indigo"],"a-blue":["#4f7394","Washed blue"],"a-bjean":["#2b2b2e","Black"],"a-trouser":["#352c29","Dark brown"]};
 const ofOwnCol = o => [[o.top[2], 45], [o.b, 35], [o.top[1], 20]].map(([id, n]) => [...OWNCOL[id], n]);
 const ofIsOn = (i, P) => { const s = ofSaved()[i]; return ofSel === "own" ? ownOk(s) && s.join() === ofOwn.join() : ofSel == null || (ownOk(s) ? false : (P.mix[s] ? +s : 0) === ofSel); };
 function ofMixes(i, P, o){
@@ -336,11 +374,14 @@ function packHtml(){
   const done = JSON.parse(localStorage.getItem("gjo-pack") || "{}"), groups = ["Jackets", "Base layer", "Tops", "Bottoms", "Shoes", "Extras"], ids = Object.keys(use), key = id => ofWho + ":" + id;
   const n = ids.filter(id => done[key(id)]).length;
   return '<div class="of-pack" id="ofpack"><h2>Pack for ' + (ofWho === "him" || ofWho === "her" ? ofWho : WHO[ofWho]) + '</h2><p class="ck-sub"><span id="ofn">' + n + "</span> of " + ids.length + " packed. This is everything for all ten looks. Ticks are saved on this phone.</p>" + (ofWho === "him" ? '<h3>Before you pack</h3><ul class="of-tips">' + PREP.map(x => "<li>" + esc(x) + "</li>").join("") + "</ul>" : "") +
-    groups.map(g => { const its = ids.filter(id => WEAR[id][2] === g); return its.length ? "<h3>" + g + "</h3>" + its.map(id => '<label class="of-pk"><input type="checkbox" data-k="' + key(id) + '"' + (done[key(id)] ? " checked" : "") + '><span class="im"><img src="wear/' + id + '.webp" alt="" loading="lazy"></span><span><b>' + esc(WEAR[id][0]) + (/thermal/.test(id) ? " × " + Math.ceil(use[id].length / 2) + ", with leggings" : /tee/.test(id) && use[id].length > 1 ? " × " + Math.ceil(use[id].length / 2) : id === "socks-white" ? ", plus 6 more pairs" : "") + "</b><small>Day " + use[id].join(", ") + "</small></span>" + ofAdd(id) + "</label>").join("") : ""; }).join("") + "</div>";
+    groups.map(g => { const its = ids.filter(id => WEAR[id][2] === g); return its.length ? "<h3>" + g + "</h3>" + its.map(id => '<label class="of-pk"><input type="checkbox" data-k="' + key(id) + '"' + (done[key(id)] ? " checked" : "") + '><span class="im"><img src="' + pic(id) + '" alt="" loading="lazy"></span><span><b>' + esc(WEAR[id][0]) + (/thermal/.test(id) ? " × " + Math.ceil(use[id].length / 2) + ", with leggings" : /tee/.test(id) && use[id].length > 1 ? " × " + Math.ceil(use[id].length / 2) : id === "socks-white" ? ", plus 6 more pairs" : "") + "</b><small>Day " + use[id].join(", ") + "</small></span>" + ofAdd(id) + "</label>").join("") : ""; }).join("") + "</div>";
 }
 function ofOpen(hash){
-  const m = /^#outfits(?:-(\d+))?$/.exec(hash); if (!m) return false;
-  ofDay = m[1] != null ? Math.min(+m[1], LOOKS.length - 1) : (typeof current === "number" ? Math.min(current, LOOKS.length - 1) : 0); ofIn = false; ofSel = null;
+  const m = /^#outfits(?:-(all|\d+)(?:-(\d+))?)?$/.exec(hash); if (!m) return false;
+  ofAll = m[1] === "all"; ofIn = false; ofSel = null;
+  if (ofAll){ drawOutfits(); const y = ofAllY; if (y) requestAnimationFrame(() => window.scrollTo(0, y)); return true; }
+  ofDay = m[1] != null ? Math.min(+m[1], LOOKS.length - 1) : (typeof current === "number" ? Math.min(current, LOOKS.length - 1) : 0);
+  if (m[2] != null && LOOKS[ofDay].him.mix[m[2]]){ ofWho = "him"; ofSel = +m[2]; }
   drawOutfits(); return true;
 }
 function ofStrip(){ const s = document.querySelector("#ofview .of-days"), on = s && s.querySelector(".on"); if (on) s.scrollLeft = on.offsetLeft - s.clientWidth / 2 + on.offsetWidth / 2; }
@@ -350,7 +391,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const v = document.getElementById("ofview"); if (!v) return;
   v.addEventListener("click", e => {
     const b = e.target.closest("button"); const p = e.target.closest(".of-p");
+    if (e.target.closest(".of-card")) ofAllY = window.scrollY;
     if (b){
+      if (b.dataset.by){ ofBy = b.dataset.by; ofAllY = 0; drawOutfits(); return; }
+      if (b.dataset.jump){ document.getElementById("ofg-" + b.dataset.jump).scrollIntoView(); return; }
       if (b.dataset.d != null) return ofGo(+b.dataset.d);
       if (b.dataset.w){ ofWho = b.dataset.w; localStorage.setItem("gjo-who", ofWho); ofSel = null; drawOutfits(); return; }
       if (b.dataset.m){ const o = ofCur(); if (b.dataset.m === "own"){ if (!o.own || !ofOwn) ofOwn = [o.top[o.top.length - 1], o.own ? o.top[1] : o.top.find(id => CLOSET.Top.includes(id)), o.b, o.s]; ofSel = "own"; } else ofSel = +b.dataset.m; drawOutfits(); if (ofSel === "own") window.scrollTo({top: v.querySelector(".of-sheet").getBoundingClientRect().top + window.scrollY - 10, behavior: "smooth"}); return; }
@@ -359,7 +403,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (b.dataset.wear) return ofSave();
       if (b.dataset.in != null){ ofIn = b.dataset.in === "1"; v.querySelector(".of-sheet").classList.toggle("in", ofIn); v.querySelectorAll(".of-tog button").forEach(x => x.setAttribute("aria-pressed", String((x.dataset.in === "1") === ofIn))); document.getElementById("ofcap").textContent = ofCap(ofCur()); return; }
       if (b.dataset.id) return ofPick(b.dataset.id, true);
-    } else if (p) ofPick(p.dataset.id);
+    } else if (p && !ofAll) ofPick(p.dataset.id);
   });
   v.addEventListener("change", e => { const k = e.target.dataset.k; if (!k) return; const s = JSON.parse(localStorage.getItem("gjo-pack") || "{}"); if (e.target.checked) s[k] = 1; else delete s[k]; localStorage.setItem("gjo-pack", JSON.stringify(s)); document.getElementById("ofn").textContent = v.querySelectorAll(".of-pk input:checked").length; });
   // swipe the flat lay to change day

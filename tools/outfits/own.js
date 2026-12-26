@@ -71,13 +71,18 @@ T.hoodie=o=>{const g=block2({y:236,w:262,len:618,sh:224,nk:84,nd:60,out:190,cuff
    {d:g.body,fab:f,col:c,edge:24,puff:13,lift:7,folds:g.bf},g.hem(54,{fab:'rib',col:sh(c,.985),edge:12,puff:10,lift:2,wr:.4}),
    {d:pk,fab:f,col:sh(c,1),edge:10,puff:7,lift:4,wr:.6,stitch:[[`M${X(105)} ${H-228} L${R(105)} ${H-228}`,[5,3],1.4],[`M${X(110)} ${H-226} L${X(160)} ${H-128}`,[5,3],1.4],[`M${R(110)} ${H-226} L${R(160)} ${H-128}`,[5,3],1.4]]},
    {d:mir(lip),fab:f,col:c,edge:14,puff:12,lift:6,wr:.5},{d:lip,fab:f,col:c,edge:14,puff:12,lift:7,wr:.5}]}};
-// Round-neck cardigan
-T.cardic=o=>{const g=block2({nk:76,nd:60,w:246,len:610,...o}),c=o.col,f=o.fab||'fine',y=g.y,b=[0,1,2,3,4,5].map(i=>[450,y+78+i*(g.len-110)/5.25]);
-  return{seed:o.seed||85,panels:[{d:g.back,fab:f,col:sh(c,.74),edge:5,puff:2,lift:0,wr:.3},{d:line(g.bn,22),fab:'rib',col:sh(c,.9),edge:8,puff:5,lift:2,wr:.2},
-   ...g.sleeves({fab:f,col:c,edge:26,puff:12,lift:8}),...g.cuffs(48,{fab:'rib',col:sh(c,.985),edge:14,puff:9,lift:3,wr:.4}),
-   {d:g.body,fab:f,col:c,edge:22,puff:12,folds:g.bf},g.hem(46,{fab:'rib',col:sh(c,.985),edge:12,puff:10,lift:2,wr:.4}),
-   {d:`M${X(17)} ${y+g.nd-6} L${R(17)} ${y+g.nd-6} L${R(17)} ${g.H+8} L${X(17)} ${g.H+8} Z`,fab:'rib',col:sh(c,.97),edge:8,puff:7,lift:4,wr:.3},
-   {d:line(g.nl,22),fab:'rib',col:sh(c,.97),edge:9,puff:6,lift:3,wr:.2},{d:dots(b,9.5),fab:'rubber',col:o.btn||'#17171a',edge:5,puff:5,lift:3,wr:0,spec:.4}]}};
+// Smooth knit cardigan cut like a shirt: collar, chest pocket, plain hem and cuffs
+T.knitshirt=o=>{const g=block2({nk:80,nd:58,w:262,len:640,sh:226,out:186,cuff:104,sl:566,fl:2,hc:14,...o}),c=o.col,f=o.fab||'fine',y=g.y,H=g.H,b=[0,1,2,3,4,5].map(i=>[450,y+76+i*(g.len-124)/5]);
+  const leaf=`M${X(12)} ${y+70} C${X(42)} ${y+50} ${X(70)} ${y+16} ${X(g.nk+2)} ${y-28} C${X(g.nk+20)} ${y-18} ${X(g.nk+34)} ${y+10} ${X(g.nk+38)} ${y+30} L${X(44)} ${y+112} C${X(34)} ${y+98} ${X(22)} ${y+82} ${X(12)} ${y+70} Z`;
+  const pk=`M${R(62)} ${y+176} L${R(176)} ${y+176} L${R(174)} ${y+312} L${R(64)} ${y+312} Z`;
+  return{seed:o.seed||85,panels:[
+   {d:`M${X(g.nk+2)} ${y-26} Q450 ${y-48} ${R(g.nk+2)} ${y-26} L${R(50)} ${y+74} L${X(50)} ${y+74} Z`,fab:f,col:sh(c,.74),edge:6,puff:2,lift:0,wr:.3},
+   ...g.sleeves({fab:f,col:c,edge:28,puff:14,lift:8}),...g.cuffs(14,{fab:f,col:sh(c,.97),edge:6,puff:5,lift:2,wr:.3}),
+   {d:g.body,fab:f,col:c,edge:22,puff:13,folds:g.bf},
+   {d:pk,fab:f,col:sh(c,1.02),edge:6,puff:4,lift:2,wr:.3,seams:[`M${R(62)} ${y+186} L${R(176)} ${y+186}`]},
+   {d:`M${X(20)} ${y+62} L${R(20)} ${y+62} L${R(20)} ${H+9} L${X(20)} ${H+9} Z`,fab:f,col:sh(c,.98),edge:6,puff:5,lift:3,wr:.3},
+   {d:leaf,fab:f,col:sh(c,1.02),edge:10,puff:9,lift:6,wr:.4,ang:-38},{d:mir(leaf),fab:f,col:sh(c,1.02),edge:10,puff:9,lift:6,wr:.4,ang:38},
+   {d:dots(b,10.5),fab:'rubber',col:o.btn||'#17171a',edge:5,puff:5,lift:3,wr:0,spec:.4},{d:dots(b.flatMap(([a,q])=>[[a-3,q],[a+3,q]]),1.6),fab:'rubber',col:'#55555a',edge:1,puff:0,lift:0,wr:0}]}};
 // Thin down vest, no collar
 T.vest=o=>{const g=block2({w:240,sh:166,drop:30,nk:80,vee:150,len:570,arm:270,y:120,fl:-4,...o}),c=o.col,y=g.y,H=g.H,q=[];for(let i=1;i<11;i++)q.push(`M100 ${y+40+i*50} C300 ${y+50+i*50} 380 ${y+36+i*50} 460 ${y+44+i*50}`);
   const half=`M450 ${y+150} C${X(20)} ${y+110} ${X(g.nk-8)} ${y+50} ${X(g.nk)} ${y} C${X(g.nk+30)} ${y+6} ${X(g.sh-20)} ${g.S-8} ${X(g.sh)} ${g.S} C${X(g.sh-10)} ${g.S+90} ${X(g.sh-6)} ${y+g.arm-60} ${X(g.w)} ${y+g.arm} C${X(g.w-2)} ${y+g.arm+120} ${X(g.hw)} ${H-160} ${X(g.hw)} ${H-6} Q${X(120)} ${H+4} 450 ${H+4} Z`,n={fab:'nylon',spec:.09};

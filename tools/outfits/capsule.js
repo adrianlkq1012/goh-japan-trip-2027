@@ -24,7 +24,7 @@ window.CAPSULE={
 // his own clothes, drawn from what he really owns
 'a-leather':['zipjk',{col:'#28282b',fab:'leather',leather:1,two:1,spec:.46,fk:1.5,seed:101}],'a-brown':['field',{col:'#40312b',ccol:'#31241f',seed:102}],'a-washed':['zipjk',{col:'#3b383a',fab:'denim',cfab:'cord',ccol:'#2f2927',chest:1,fade:1,len:600,w:274,seed:103}],
 'a-coat':['dbcoat',{col:'#262629',btn:'#4d4d50',seed:104}],'a-zip':['zipjk',{col:'#29292c',fab:'twill',plain:1,two:1,w:252,sh:218,len:590,seed:105}],
-'a-knit':['crew',{col:'#c9c9c8',fab:'knit',w:258,sh:224,len:620,seed:106}],'a-cardi':['cardic',{col:'#55575c',fab:'melange',seed:107}],'a-polo':['polo',{col:'#a78d74',w:252,sh:218,len:610,seed:108}],
+'a-knit':['crew',{col:'#c9c9c8',fab:'knit',w:258,sh:224,len:620,seed:106}],'a-cardi':['knitshirt',{col:'#5c5e63',seed:107}],'a-polo':['polo',{col:'#a78d74',w:252,sh:218,len:610,seed:108}],
 'a-half':['halfzip',{col:'#23252f',zip:'#4a4c55',w:256,sh:222,seed:109}],'a-hood':['hoodie',{col:'#c3c5c7',seed:110}],'a-boot':['boot',{col:'#2a2a2c',sole:'#222224',flat:1,seed:117}],'a-vest':['vest',{col:'#45484e',seed:111}],
 'a-blue':['trouser',{col:'#4f7394',fab:'denim',hem:118,mid:132,hip:224,wash:1.5,thread:'#a9895c',seed:112}],'a-indigo':['trouser',{col:'#232a40',fab:'denim',hem:114,mid:130,hip:224,wash:.35,thread:'#8a7350',seed:113}],
 'a-bjean':['trouser',{col:'#2b2b2e',fab:'denim',hem:114,mid:130,hip:226,wash:.45,thread:'#3c3c40',seed:114}],'a-trouser':['trouser',{col:'#352c29',pleat:1,hem:108,mid:130,hip:230,seed:115}],
