@@ -5,7 +5,7 @@ window.CAPSULE={
 'h-charcoal':['trouser',{col:'#53555a',fab:'melange',pleat:1,seed:41}],
 'boots-black':['boot',{col:'#2c2928',seed:64}],
 
-'gloves-black':['gloves',{col:'#2b2827'}],
+'socks-white':['socks',{col:'#efece5'}],'socks-dark':['socks',{col:'#3a3a3d'}],'gloves-black':['gloves',{col:'#2b2827'}],
 // her
 'r-thermal':['folded',{col:'#e8dfd0',seed:52}],'r-legs':['leggings',{col:'#e8dfd0',seed:54,waist:122,hip:158,len:810}],
 'r-tee':['tee',{col:'#f4f2ed',w:226,sh:200,len:580,seed:17}],
