@@ -88,4 +88,13 @@ T.duffel=o=>{const c=o.col;return{seed:72,u:15,panels:[{d:lp('M300 470 C300 280 
   {d:'M400 246 L500 246 C510 246 514 254 514 264 L514 286 C514 296 508 302 498 302 L402 302 C392 302 386 296 386 286 L386 264 C386 254 390 246 400 246 Z',fab:'leather',col:sh(c,.8),edge:12,puff:10,lift:6,wr:.2}]}};
 T.cap=o=>{const c=o.col;return{seed:73,u:26,panels:[{d:'M230 610 C210 380 300 250 450 246 C600 250 690 380 670 610 Q450 560 230 610 Z',fab:'twill',col:c,edge:70,puff:40,lift:12,wr:1,seams:['M450 246 L450 580','M450 246 C360 300 320 420 322 590','M450 246 C540 300 580 420 578 590']},
   {d:'M226 604 C300 560 600 560 674 604 C720 680 690 760 640 780 C540 740 360 740 260 780 C210 760 180 680 226 604 Z',fab:'twill',col:sh(c,.97),edge:24,puff:18,lift:10,wr:.4,stitch:[['M250 640 C330 604 570 604 650 640',[6,4],1.8],['M246 680 C330 644 570 644 654 680',[6,4],1.8],['M246 720 C330 684 570 684 654 720',[6,4],1.8]]},{d:dots([[450,250]],12),fab:'twill',col:sh(c,.95),edge:8,puff:8,lift:3,wr:0}]}};
+// Thermal leggings: close to the leg, ribbed waistband, no fly. Same scale as the clothes (9 px = 1 cm)
+T.leggings=o=>{const c=o.col,y=100,L=o.len||850,cr=y+(o.rise||230),H=y+L,wa=o.waist||132,hp=o.hip||164,m=o.mid||74,h=o.hem||38,
+  leg=`M${X(wa)} ${y+30} C${X(wa+18)} ${y+100} ${X(hp)} ${y+160} ${X(hp)} ${cr} C${X(hp-4)} ${cr+150} ${X(m+h+26)} ${H-330} ${X(m+h+14)} ${H-230} C${X(m+h+12)} ${H-130} ${X(m+h)} ${H-60} ${X(m+h)} ${H} L${X(m-h)} ${H} C${X(m-h-4)} ${H-160} ${X(m-h-22)} ${H-300} ${X(20)} ${cr+160} C${X(12)} ${cr+90} ${X(4)} ${cr+40} ${R(4)} ${cr} L${R(4)} ${y+30} Z`,
+  fo=[[`M${X(16)} ${cr+8} C${X(70)} ${cr-16} ${X(110)} ${cr-4} ${X(150)} ${cr+24}`,16,5,8],[`M${X(m+h+4)} ${H-250} C${X(m+10)} ${H-236} ${X(m-10)} ${H-246} ${X(m-h)} ${H-226}`,14,5,8],[`M${X(m+h-2)} ${H-70} C${X(m)} ${H-58} ${X(m-10)} ${H-66} ${X(m-h+4)} ${H-50}`,12,4,7]],
+  P=(d,f)=>({d,fab:'fine',col:c,edge:24,puff:15,lift:7,wr:.8,folds:f?fo.map(q=>[mir(q[0]),q[1],q[2],q[3]]):fo}),
+  cuff=`M${X(m+h+1)} ${H-34} L${X(m-h-1)} ${H-34} L${X(m-h)} ${H+3} L${X(m+h)} ${H+3} Z`;
+  return{seed:o.seed||53,panels:[{d:`M${X(wa-4)} ${y+4} Q450 ${y-12} ${R(wa-4)} ${y+4} L${R(wa-16)} ${y+40} L${X(wa-16)} ${y+40} Z`,fab:'fine',col:sh(c,.66),edge:6,puff:2,lift:0,wr:.3},P(mir(leg),1),P(leg),
+   ...[cuff,mir(cuff)].map(d=>({d,fab:'rib',col:sh(c,.98),edge:8,puff:6,lift:3,wr:.3})),
+   {d:`M${X(wa)} ${y} Q450 ${y+16} ${R(wa)} ${y} L${R(wa+4)} ${y+42} Q450 ${y+60} ${X(wa+4)} ${y+42} Z`,fab:'rib',col:c,edge:10,puff:9,lift:4,wr:.4}]}};
 })();

@@ -201,7 +201,7 @@ body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system
 .ofc-p img{position:absolute;height:auto}
 .ofc-p img:nth-child(1){left:0;top:0;z-index:2}.ofc-p img:nth-child(2){left:34px;top:12px;z-index:1}.ofc-p img:nth-child(3){left:84px;top:6px;z-index:2}.ofc-p img:nth-child(4){display:none}
 .ofc-t{flex:1;min-width:0;display:grid;gap:1px}
-.ofc-t small{font-size:12px;color:#6b6a64}.ofc-t b{font-size:16px;font-weight:600;line-height:1.25}.ofc-t>span{font-size:12.5px;color:#5c5b55;line-height:1.35}
+.ofc-t small{font-size:12px;color:#6b6a64}.ofc-t b{font-size:16px;font-weight:600;line-height:1.25}.ofc-t>span{font-size:12.5px;color:#5c5b55;line-height:1.35}.ofc-t strong{font-weight:600;color:#1d1d1b}
 .ofc-t em{display:flex;gap:4px;margin-top:4px}.ofc-t em i{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
 .ofc u{text-decoration:none;font-size:22px;color:#6b6a64;padding-right:4px}
 .ofc-a{margin:-4px 0 10px;background:var(--accent-bg);color:var(--accent);border-radius:12px;padding:8px 12px;font-size:13px;font-weight:600}
@@ -224,6 +224,9 @@ body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system
 .of-p{position:absolute;transform:rotate(var(--r));transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1);cursor:pointer}
 .of-p img{display:block;width:100%;height:auto;-webkit-user-drag:none;user-select:none}
 .of-p i{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) rotate(calc(var(--r)*-1));width:23px;height:23px;border-radius:50%;background:#fff;color:#1d1d1b;font-style:normal;font-size:13px;font-weight:700;display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.28)}
+.of-p .fi,.of-li .fi{width:32px;height:32px;font-size:19px;line-height:1;background:#fff;padding-bottom:1px}.of-li i.fi{width:24px;height:24px;font-size:17px;background:none;box-shadow:none}
+.of-p.hot img{filter:drop-shadow(0 0 7px rgba(236,96,20,.62))}.of-card .of-p .fi{width:21px;height:21px;font-size:12.5px}
+.of-heat{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 6px 10px}.of-heat i{flex:none;white-space:nowrap;font-style:normal;font-size:27px;line-height:1;letter-spacing:-.08em}.of-heat b{display:block;font-size:16.5px;font-weight:650;line-height:1.25}.of-heat small{display:block;font-size:13px;line-height:1.35;color:#5c5b55}
 .of-p[data-role=base] i{top:62%}.of-p[data-role=under] i{left:25%;top:24%}
 .of-sheet.in .offin{opacity:.16;transform:rotate(var(--r)) translateY(-6px)}
 .of-sheet:not(.in) .has .of-p:not(.pick){opacity:.28}
@@ -272,7 +275,7 @@ body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system
 .of-li.pick{background:var(--blue-bg)}
 .of-pal{display:flex;gap:8px}.of-pal div{min-width:0}.of-pal i{display:block;height:54px;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(128,128,128,.25);margin-bottom:6px}.of-pal b{display:block;font-size:13px;font-weight:600;line-height:1.25}.of-pal small{font-size:12px;color:var(--muted)}
 .of-trick{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:12px;font-size:15px;line-height:1.5}.of-trick b{display:block;font-size:13px;color:var(--muted);font-weight:600}
-.of-fam{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#e9e5dc;border-radius:18px;padding:10px 6px}
+.of-fam{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:4px;background:#e9e5dc;border-radius:18px;padding:10px 6px}
 .of-fam button{border:0;background:none;border-radius:12px;padding:4px 0 6px;font:inherit;color:#1d1d1b;cursor:pointer;display:flex;flex-direction:column;align-items:center}
 .of-fam img{height:auto;display:block}.of-fam img+img{margin-top:-14%}.of-fam img+img+img{margin-top:-2%}.of-fam b{margin-top:auto;padding-top:6px;font-size:13px;font-weight:600}
 .of-fam .on{background:rgba(255,255,255,.55)}
@@ -443,7 +446,7 @@ html,body{height:100%}
   </section>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-<script src="outfits.js?v=10"></script>
+<script src="outfits.js?v=11"></script>
 <script>
 // ---- Settings ---------------------------------------------------------------
 const SHEET = "1tFVoOYXnMDHfdTJf_jX84IN6nFCpTD9oTy3zd9AFtBw"; // "Goh Japan Trip 2027 · Website data" (view-only data, no bookings)

@@ -101,4 +101,19 @@ T.vest=o=>{const g=block2({w:240,sh:166,drop:30,nk:80,vee:150,len:570,arm:270,y:
    {d:`M${X(8)} ${y+146} L${R(8)} ${y+146} L${R(8)} ${H+7} L${X(8)} ${H+7} Z`,...n,col:sh(c,.82),edge:4,puff:5,lift:3,wr:.3},{d:dots([0,1,2,3].map(i=>[450,y+186+i*112]),8),fab:'metal',col:'#7d7d7b',edge:4,puff:4,lift:3,wr:0,spec:.5}]}};
 // Pull-on boots from above are hard to read, so these stand side by side like the grip boots
 function block2(o){return GH.block(o)}
+// White running shoes from the side: black padded collar, thick sole with nine slots. Paths are in an 822-wide frame (toe right, then mirrored), u = 28
+T.slotrun=o=>{const c=o.col,s=o.sole,b=o.black,l=o.lace,K=.98,fp=d=>x=>x.fill(new Path2D(d)),lp=(d,w)=>x=>{x.lineWidth=w;x.lineCap='round';for(const q of [].concat(d))x.stroke(new Path2D(q))};
+  const one=(dx,dy,k)=>{const M=f=>x=>{x.save();x.translate(dx+822*K,dy);x.scale(-K,K);f(x);x.restore()},A=(d,fab,col,p)=>({d:M(typeof d==='function'?d:fp(d)),fab,col:sh(col,k),edge:14,puff:9,lift:3,wr:.3,...p});return[
+   A('M236 150 C240 110 244 80 252 62 C262 52 308 60 346 82 L372 128 L330 170 L240 180 Z','jersey',b,{edge:16,puff:12,lift:8}),
+   A('M806 236 C822 240 826 262 824 300 C818 336 796 366 752 386 C700 408 640 432 560 446 L540 420 L760 330 Z','rubber',b,{edge:8,puff:6,lift:10}),
+   A('M60 86 C44 120 40 190 22 268 C100 318 300 344 480 344 C640 344 760 320 818 292 C824 262 818 246 800 236 C740 218 640 214 570 196 C500 176 440 140 392 108 C366 92 330 92 300 98 C268 106 250 124 242 150 C234 178 220 190 196 188 C150 182 112 152 98 116 C92 96 78 78 60 86 Z',o.fab||'jersey',c,{edge:60,puff:30,lift:12,wr:.5,tex:.55}),
+   A('M286 112 C300 98 340 92 372 104 C430 140 500 182 572 202 L560 232 C500 226 440 206 396 186 C356 170 316 162 290 158 C276 146 276 126 286 112 Z','jersey',sh(c,1.02),{edge:12,puff:5,lift:2,tex:.4}),
+   A(lp('M66 90 C80 84 92 98 100 122 C114 156 150 182 198 186 C226 186 234 168 242 144 C252 116 276 102 306 98 C326 95 342 100 356 112',17),'jersey',b,{edge:9,puff:10,lift:4,wr:.3}),
+   A(x=>{for(const[a,q,r]of[[297,141,8],[366,154,5.5],[414,172,5.5],[456,190,5.5],[504,208,5]]){x.beginPath();x.arc(a,q,r,0,7);x.fill()}},'rubber','#4a4a4a',{edge:4,puff:-4,lift:0,wr:0}),
+   A(lp(['M300 130 C306 116 326 118 326 134 C326 146 314 150 306 146','M346 92 C376 96 388 122 368 152','M384 112 C412 118 430 146 416 170','M424 142 C452 146 470 168 458 188','M470 168 C498 174 514 190 506 206','M322 134 C350 144 392 140 414 126','M372 158 C410 168 440 160 462 150'],11),'rib',l,{edge:5,puff:8,lift:5,wr:0,tex:.4}),
+   A(lp(['M528 226 L552 196','M552 196 L578 234','M526 208 C548 220 566 218 584 208'],10),'rib',l,{edge:5,puff:7,lift:5,wr:0,tex:.4}),
+   A('M12 250 C70 268 150 290 252 300 C380 314 520 324 620 318 C700 312 770 298 820 282 C826 322 802 368 758 388 C700 412 640 436 566 450 L548 443 L520 454 L420 454 L404 443 L382 454 L330 452 L312 441 L292 452 L246 450 L228 439 L206 448 C116 444 38 430 6 402 C-14 374 -10 290 12 250 Z','rubber',s,{edge:38,puff:26,lift:9,wr:.5}),
+   A(lp('M20 290 C100 310 190 320 300 330 C440 344 560 346 640 338 C710 330 770 316 812 302',4),'rubber',sh(s,.93),{edge:2,puff:-2,lift:0,wr:0}),
+   ...[[46,366,23,10,-8],[125,386,28,13,-24],[203,386,26,13,-34],[282,393,29,12,-20],[370,394,29,12,-14],[459,395,28,11,3],[547,400,28,12,16],[621,388,26,11,14],[692,368,24,9,2]].map(([a,q,w,h,r])=>A(x=>{x.beginPath();x.ellipse(a,q,w,h,r*Math.PI/180,0,7);x.fill()},'rubber','#3a3936',{edge:8,puff:-11,lift:0,wr:0}))]};
+  return{seed:o.seed||119,u:28,panels:[...one(74,120,.9),...one(14,330,1)]}};
 })();
