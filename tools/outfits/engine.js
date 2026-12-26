@@ -44,6 +44,10 @@ const F={
   nylon:(u,v)=>({h:.02*vn(u,v),c:vn(u*.3,v*.3)*1.2}),
   leather:(u,v)=>({h:.34*Math.abs(fbm(u*.26,v*.26,3)),c:5*fbm(u*.06,v*.06,3)}),
   suede:(u,v)=>({h:.2*vn(u*.9,v*.9),c:10*fbm(u*.05,v*.05,3)+5*vn(u*.9,v*.9)}),
+  // small check in three colours: ground, col2 and col3
+  check:(u,v)=>{const st=q=>{const s=((q%22)+22)%22;return s<6.2?1:s>=11&&s<17.2?2:0},a=st(u),b=st(v);return{h:.10*Math.sin((u+v)*1.1),c:2.5*vn(u*.5,v*.5),mix:(a===1?.5:0)+(b===1?.5:0),mix3:(a===2?.5:0)+(b===2?.5:0)}},
+  fur:(u,v)=>{const w=5*vn(u*.018,v*.012),n=vn(u*.24+w,v*.028+w*.3),m=vn(u*.62+w*2,v*.055);return{h:2.6*n+1.7*m,c:20*n+13*m+9*fbm(u*.012,v*.016,3)}},
+  boucle:(u,v)=>{const n=Math.abs(fbm(u*.19,v*.19,3)),m=vn(u*.55,v*.55);return{h:3.4*n+1.1*m,c:30*(n-.17)+7*m+(m>.62?16:0)}},
   rubber:(u,v)=>({h:.03*vn(u,v),c:0}),metal:()=>({h:0,c:0})
 };
 const SPEC={nylon:[.30,26],leather:[.34,34],metal:[.9,60],rubber:[.10,14],denim:[.02,8],poplin:[.05,10]};
@@ -57,7 +61,7 @@ function render(piece){
     const fillPath=x=>{tr(x);if(typeof p.d==='function')p.d(x);else for(const d of [].concat(p.d))x.fill(new Path2D(d))};
     const m=raster(fillPath),strokes=(list,def)=>{const o=new Float32Array(N);for(const f of list){const [d,w,h,b]=f,a=raster(x=>{tr(x);x.lineWidth=w;x.stroke(new Path2D(d))},b??def);for(let i=0;i<N;i++)o[i]+=a[i]*h}return o};
     let qm=null;if(p.quilt){const q=raster(x=>{tr(x);x.lineWidth=2.2;for(const d of p.quilt)x.stroke(new Path2D(d))});qm=new Float32Array(N);for(let i=0;i<N;i++)qm[i]=m[i]>.5&&q[i]<.4?1:0}
-    const D=edt(qm||m),edge=p.edge??16,puff=p.puff??7,fo=p.folds?strokes(p.folds,9):null,wr=p.wr??1,fab=F[p.fab||'wool'],col=hex(p.col),c2=p.col2?hex(p.col2):null;
+    const D=edt(qm||m),edge=p.edge??16,puff=p.puff??7,fo=p.folds?strokes(p.folds,9):null,wr=p.wr??1,fab=F[p.fab||'wool'],col=hex(p.col),c2=p.col2?hex(p.col2):null,c3=p.col3?hex(p.col3):null;
     const ca=Math.cos((p.ang||0)*Math.PI/180),sa=Math.sin((p.ang||0)*Math.PI/180),ox=r()*90,oy=r()*90,sc=p.fs||1;
     // soft shadow of this panel on what is under it
     const lift=p.lift??7;if(lift){const sh=blurF(m,Math.max(2,Math.round(lift*.9)));const dx=Math.round(lift*.45),dy=Math.round(lift*.9);for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x,yy=y-dy,xx=x-dx;const s=yy>=0&&xx>=0?sh[yy*W+xx]:0;occ[i]*=1-.42*s*(1-m[i])}}
@@ -72,7 +76,7 @@ function render(piece){
       if(fo)h+=fo[i]; if(seam)h-=seam[i]*2.2; if(st)h+=st[i]*.8;
       h+=f.h*(p.tex??1);
       hgt[i]=hgt[i]*(1-a)+(h+base)*a;
-      let C=col;if(c2&&f.mix)C=[0,1,2].map(k=>col[k]+(c2[k]-col[k])*f.mix);
+      let C=col;if(c2&&f.mix)C=[0,1,2].map(k=>col[k]+(c2[k]-col[k])*f.mix);if(c3&&f.mix3)C=[0,1,2].map(k=>C[k]+(c3[k]-C[k])*Math.min(1,f.mix3/(1-Math.min(.99,(f.mix||0)*.5))));
       let cv0=f.c*(p.ctex??1);
       if(p.fade)cv0+=p.fade(x,y,d)||0;
       for(let k=0;k<3;k++){let q=C[k]+cv0;if(st&&stc)q=q*(1-st[i]*.85)+stc[k]*st[i]*.85;else if(st)q-=st[i]*7;alb[i*3+k]=alb[i*3+k]*(1-a)+q*a}

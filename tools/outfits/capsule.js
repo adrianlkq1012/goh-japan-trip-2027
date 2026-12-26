@@ -4,15 +4,12 @@ window.CAPSULE={
 'h-tee':['tee',{col:'#f4f2ed',seed:5}],'h-thermal':['folded',{col:'#45474b',seed:51}],
 'h-charcoal':['trouser',{col:'#53555a',fab:'melange',pleat:1,seed:41}],
 'boots-black':['boot',{col:'#2c2928',seed:64}],
-'beanie-charcoal':['beanie',{col:'#3f4247'}],'scarf-ice':['scarf',{col:'#a9bfd2'}],'scarf-green':['scarf',{col:'#3c5a46'}],
+'beanie-charcoal':['beanie',{col:'#3f4247'}],'scarf-green':['scarf',{col:'#3c5a46'}],
 'gloves-black':['gloves',{col:'#2b2827'}],'sunnies':['sunnies',{}],'bag-black':['crossbody',{col:'#25262a'}],'duffel':['duffel',{col:'#2b2e33'}],'socks-white':['socks',{col:'#ebe8e0'}],
 // her
-'r-puffer':['puffer',{col:'#ded5c3',w:258,sh:216,len:560,seed:13}],'r-coat':['coat',{col:'#96979a',fab:'melange',kind:'lapel',w:250,sh:212,len:985,seed:22}],'r-jacket':['jacket',{col:'#4f372b',w:248,sh:210,len:530,n:62,band:46,buttons:1,btn:'#2b1c15',seed:32}],
-'r-thermal':['folded',{col:'#e8dfd0',seed:52}],'r-ivory':['high',{col:'#efe8da',fab:'rib',w:222,sh:196,len:560,sl:540,seed:10}],'r-cardi':['cardi',{col:'#b3c7d9',w:226,sh:198,len:540,sl:540,seed:6}],
-'r-black':['crew',{col:'#29292c',fab:'fine',w:218,sh:194,len:555,sl:545,seed:14}],'r-white':['shirt',{col:'#f6f5f2',w:246,sh:216,len:690,seed:15}],'r-cobalt':['crew',{col:'#2b50b0',fab:'knit',w:236,sh:208,len:555,sl:540,seed:16}],
-'r-tee':['tee',{col:'#f4f2ed',w:226,sh:200,len:580,seed:17}],'r-charcoal':['trouser',{col:'#55575c',fab:'melange',pleat:1,hem:122,mid:132,waist:142,hip:212,rise:296,seed:46}],'r-jeans':['trouser',{col:'#34466a',fab:'denim',hem:120,mid:130,waist:142,hip:210,rise:296,wash:1.25,seed:47}],
-'r-ivoryt':['trouser',{col:'#ece4d4',pleat:1,hem:124,mid:134,waist:142,hip:212,rise:296,seed:48}],'r-skirt':['skirt',{col:'#28282b',seed:44}],'r-sneaker':['sneaker',{col:'#efebe2',col2:'#f6f3ec',fab:'leather',seed:71}],
-'r-loafer':['loafer',{col:'#4a2f22',seed:63}],'beanie-cream':['beanie',{col:'#ebe2d0',seed:66}],'scarf-graphite':['scarf',{col:'#5a5d61',seed:67}],'tote':['tote',{col:'#e6dfcf',handle:'#2a3247'}],
+'r-thermal':['folded',{col:'#e8dfd0',seed:52}],
+'r-tee':['tee',{col:'#f4f2ed',w:226,sh:200,len:580,seed:17}],
+'beanie-cream':['beanie',{col:'#ebe2d0',seed:66}],'tote':['tote',{col:'#e6dfcf',handle:'#2a3247'}],
 // dad
 'd-coat':['coat',{col:'#b5a890',w:272,len:810,hidden:false,btn:'#5b4a37',seed:23}],'d-padded':['puffer',{col:'#2c3650',w:280,sh:232,len:650,step:58,seed:18}],'d-shirt':['shirt',{col:'#c9d8e8',w:262,seed:20}],
 'd-halfzip':['halfzip',{col:'#c6c7c6',w:256,seed:8}],'d-roll':['high',{col:'#efeae0',fab:'knit',n:100,w:254,seed:24}],'d-navy':['crew',{col:'#2c3650',fab:'fine',w:256,seed:25}],
@@ -29,4 +26,13 @@ window.CAPSULE={
 'a-blue':['trouser',{col:'#4f7394',fab:'denim',hem:118,mid:132,hip:224,wash:1.5,thread:'#a9895c',seed:112}],'a-indigo':['trouser',{col:'#232a40',fab:'denim',hem:114,mid:130,hip:224,wash:.35,thread:'#8a7350',seed:113}],
 'a-bjean':['trouser',{col:'#2b2b2e',fab:'denim',hem:114,mid:130,hip:226,wash:.45,thread:'#3c3c40',seed:114}],'a-trouser':['trouser',{col:'#352c29',pleat:1,hem:108,mid:130,hip:230,seed:115}],
 'a-runner':['sneaker',{col:'#eeece6',col2:'#e4e3dc',mesh:'jersey',sole:'#f4f2ec',lace:'#f6f4ee',seed:116}],
+'a-henley':['henley',{col:'#262628',len:552,seed:118}],
+// her own clothes, drawn from what she really owns
+'w-coat':['mac',{col:'#857a6b',seed:201}],'w-check':['quiltjk',{col:'#d2c8b0',col2:'#33404d',col3:'#6f5030',ccol:'#35251e',seed:202}],'w-fur':['furjk',{col:'#33241f',seed:203}],'w-belt':['belted',{col:'#dccdb3',seed:204}],'w-tweed':['tweed',{col:'#232325',seed:205}],
+'w-roll':['high',{col:'#eee9e0',fab:'rib',n:72,w:212,sh:190,len:560,sl:540,seed:206}],'w-broll':['high',{col:'#262628',fab:'rib',n:72,w:212,sh:190,len:560,sl:540,seed:207}],
+'w-blue':['shirt',{col:'#8fb3dd',straight:1,hc:8,w:248,sh:216,len:520,nb:5,bs:92,seed:208}],'w-white':['shirt',{col:'#f4f3f0',straight:1,hc:8,w:248,sh:216,len:520,nb:5,bs:92,seed:209}],'w-denim':['shirt',{col:'#262f3d',fab:'denim',btn:'#d9d7d3',w:252,sh:218,len:640,seed:210}],'w-brown':['shirt',{col:'#3d2a23',fab:'suede',btn:'#4d372c',w:246,sh:214,len:620,seed:211}],
+'w-grey':['cardic',{col:'#505255',seed:212}],'w-red':['cardi',{col:'#a4141f',fab:'fuzzy',btn:'#7d0f18',w:230,sh:202,len:530,seed:213}],'w-polo':['polo',{col:'#33241f',nb:5,btn:'#8f8c85',w:218,sh:194,len:570,seed:214}],
+'w-bjean':['trouser',{col:'#33577d',fab:'denim',hem:134,mid:141,waist:142,hip:214,rise:300,len:985,wash:.6,thread:'#7d8ea2',seed:215}],'w-indigo':['trouser',{col:'#1f293b',fab:'denim',hem:108,mid:126,waist:142,hip:222,rise:300,len:950,wash:.25,thread:'#7a6a4e',seed:216}],
+'w-black':['trouser',{col:'#232325',fab:'denim',hem:100,mid:118,waist:142,hip:208,rise:300,len:960,wash:.15,thread:'#333336',seed:217}],'w-wide':['trouser',{col:'#2b2a2c',pleat:1,hem:146,mid:152,waist:144,hip:216,rise:304,len:1000,seed:218}],'w-cream':['trouser',{col:'#dccfb4',pleat:1,hem:116,mid:128,waist:142,hip:218,rise:300,len:950,seed:219}],
+'w-run':['runside',{col:'#e9e3da',col2:'#e6dccd',sole:'#e4d6c5',stripe:'#a2948a',heel:'#c9bbab',lace:'#d3cabd',tongue:'#dfcfc1',out:'#b3a796',seed:220}],'w-boot':['sqboot',{col:'#46312b',sole:'#2b201c',seed:221}],'w-cboot':['sqboot',{col:'#e3d5c0',sole:'#cbb594',seed:222}],
 };

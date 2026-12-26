@@ -83,6 +83,14 @@ T.knitshirt=o=>{const g=block2({nk:80,nd:58,w:262,len:640,sh:226,out:186,cuff:10
    {d:`M${X(20)} ${y+62} L${R(20)} ${y+62} L${R(20)} ${H+9} L${X(20)} ${H+9} Z`,fab:f,col:sh(c,.98),edge:6,puff:5,lift:3,wr:.3},
    {d:leaf,fab:f,col:sh(c,1.02),edge:10,puff:9,lift:6,wr:.4,ang:-38},{d:mir(leaf),fab:f,col:sh(c,1.02),edge:10,puff:9,lift:6,wr:.4,ang:38},
    {d:dots(b,10.5),fab:'rubber',col:o.btn||'#17171a',edge:5,puff:5,lift:3,wr:0,spec:.4},{d:dots(b.flatMap(([a,q])=>[[a-3,q],[a+3,q]]),1.6),fab:'rubber',col:'#55555a',edge:1,puff:0,lift:0,wr:0}]}};
+// Cropped henley: round neck, short button placket plain hem at the waist
+T.henley=o=>{const g=block2({nk:80,nd:50,w:246,len:530,sh:220,out:184,cuff:94,sl:560,fl:4,...o}),c=o.col,f=o.fab||'fine',y=g.y,H=g.H,e=y+218,n=y+g.nd,bs=[0,1,2,3].map(i=>[450,y+76+i*40]);
+  return{seed:o.seed||87,panels:[{d:g.back,fab:f,col:sh(c,.76),edge:4,puff:1,lift:0,wr:.3},{d:line(g.bn,20),fab:'rib',col:sh(c,.95),edge:8,puff:4,lift:2,wr:.2},
+   ...g.sleeves({fab:f,col:c,edge:26,puff:11,lift:8}),...g.cuffs(44,{fab:'rib',col:sh(c,1.03),edge:13,puff:8,lift:3,wr:.4}),
+   {d:g.body,fab:f,col:c,edge:22,puff:11,lift:7,folds:g.bf,stitch:[[`M${X(g.hw-2)} ${H-20} Q450 ${H-8} ${R(g.hw-2)} ${H-20}`,[5,3],1.5]],stitchCol:sh(c,1.6)},
+   {d:line(g.nl,19),fab:'rib',col:sh(c,1.05),edge:9,puff:6,lift:3,wr:.2},
+   {d:`M${X(18)} ${n-2} L${R(18)} ${n-2} L${R(18)} ${e} L${X(18)} ${e} Z`,fab:f,col:sh(c,1.08),edge:6,puff:6,lift:4,wr:.3,stitch:[[`M${X(12)} ${n+8} L${X(12)} ${e-8} L${R(12)} ${e-8} L${R(12)} ${n+8}`,[5,3],1.4]],stitchCol:sh(c,1.7)},
+   {d:dots(bs,8.5),fab:'rubber',col:o.btn||'#4c4b4d',edge:4,puff:5,lift:3,wr:0,spec:.45},{d:dots(bs.flatMap(([a,q])=>[[a-2.6,q],[a+2.6,q]]),1.4),fab:'rubber',col:'#141415',edge:1,puff:0,lift:0,wr:0}]}};
 // Thin down vest, no collar
 T.vest=o=>{const g=block2({w:240,sh:166,drop:30,nk:80,vee:150,len:570,arm:270,y:120,fl:-4,...o}),c=o.col,y=g.y,H=g.H,q=[];for(let i=1;i<11;i++)q.push(`M100 ${y+40+i*50} C300 ${y+50+i*50} 380 ${y+36+i*50} 460 ${y+44+i*50}`);
   const half=`M450 ${y+150} C${X(20)} ${y+110} ${X(g.nk-8)} ${y+50} ${X(g.nk)} ${y} C${X(g.nk+30)} ${y+6} ${X(g.sh-20)} ${g.S-8} ${X(g.sh)} ${g.S} C${X(g.sh-10)} ${g.S+90} ${X(g.sh-6)} ${y+g.arm-60} ${X(g.w)} ${y+g.arm} C${X(g.w-2)} ${y+g.arm+120} ${X(g.hw)} ${H-160} ${X(g.hw)} ${H-6} Q${X(120)} ${H+4} 450 ${H+4} Z`,n={fab:'nylon',spec:.09};
