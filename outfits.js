@@ -178,7 +178,8 @@ const HIM = [
   trick:"Button the polo to the top and leave the jacket open. Three colours, no logos, nothing else needed.",
   mix:[{n:"Leather + polo", y:1, pl:"smart", top:[T0,"a-polo","a-leather"], b:"a-trouser", s:"a-boot", a:XB, why:"Black leather over two browns. The polo is light, so take the thin vest for the evening."},
    {n:"Coat + polo", pl:"smart", top:[T0,"a-polo","a-coat"], b:"a-trouser", s:"a-boot", a:XB, why:"Your two smartest pieces together. Warmer too, so pick this one on a cold day."},
-   {n:"Coat + light knit", pl:"walk smart", top:[T0,"a-knit","a-coat"], b:"a-blue", s:"a-runner", a:XB, why:"The lightest colours you own under one dark coat, with easy shoes for a day in the shops."}]},
+   {n:"Coat + light knit", pl:"walk smart", top:[T0,"a-knit","a-coat"], b:"a-blue", s:"a-runner", a:XB, why:"The lightest colours you own under one dark coat, with easy shoes for a day in the shops."},
+   {n:"Henley + brown trousers", pl:"smart", top:[TE,"a-henley","a-coat"], b:"a-trouser", s:"a-boot", a:XB, why:"The long coat over the black henley. Open the top two buttons, so a little white shows between the blacks."}]},
  {idea:"Black and grey, quiet on purpose. Shinjuku brings the rest of the colour.",
   mix:[{n:"Leather + cardigan", y:1, pl:"walk", top:[TE,"a-cardi","a-leather"], b:"a-blue", s:"a-runner", a:XB, why:"The collar makes it a bit smarter for Isetan in the morning. Take the thin vest for the night."},
    {n:"Leather + hoodie", pl:"walk night", top:[TE,"a-hood","a-leather"], b:"a-bjean", s:"a-runner", a:XB, why:"The one for neon photos: the leather catches the lights."},
@@ -188,7 +189,8 @@ const HIM = [
   trick:"Keep the jacket open so the lighter polo shows. It stops the browns from blending into one.",
   mix:[{n:"Brown + polo", y:1, pl:"shrine smart", top:[T0,"a-polo","a-brown"], b:"a-trouser", s:"a-boot", a:XB, why:"Three browns in a row, and smart enough for the farewell dinner."},
    {n:"Coat + cardigan", pl:"smart shrine", top:[TE,"a-cardi","a-coat"], b:"a-trouser", s:"a-boot", a:XB, why:"The collar makes the cardigan look like a shirt, so it suits the farewell dinner."},
-   {n:"Washed black + polo", pl:"shrine", top:[T0,"a-polo","a-washed"], b:"a-indigo", s:"a-boot", a:XB, why:"The relaxed one, for an afternoon in the Ginza shops. It's light, so add the thin vest."}]},
+   {n:"Washed black + polo", pl:"shrine", top:[T0,"a-polo","a-washed"], b:"a-indigo", s:"a-boot", a:XB, why:"The relaxed one, for an afternoon in the Ginza shops. It's light, so add the thin vest."},
+   {n:"Henley + brown trousers", pl:"shrine smart", top:[TE,"a-henley","a-brown"], b:"a-trouser", s:"a-boot", a:XB, why:"Black between two browns. Open the top two buttons, so the white T-shirt shows at the neck."}]},
  {idea:"The big coat goes on you, not in the suitcase. Underneath, just a white T-shirt for KL.",
   mix:[{n:"Coat + half-zip", y:1, pl:"plane walk", top:[TE,"a-half","a-coat"], b:"a-blue", s:"a-runner", a:XF, why:"Soft shoes for the flight. The boots go in the suitcase."},
    {n:"Coat + black zip", pl:"plane", top:[TE,"a-zip","a-coat"], b:"a-blue", s:"a-boot", a:XF, why:"Wearing the coat and boots frees the most space for shopping."},
@@ -326,7 +328,7 @@ function mixSay(i, m, who){
   if (i === LOOKS.length - 1) return (w >= need ? "Warm enough on the way to the airport." : "A bit light for the morning in Tokyo, but fine on the plane.") + (him ? " Wear a white T-shirt underneath for KL." : neck ? " Keep a T-shirt in the carry-on for KL." : " Take the roll-neck off before landing in KL.");
   a.push(w >= need ? "Warm enough for this day" + (heat(i, m, who) ? " with the Heattech on." : ", even without Heattech.") : w >= need - 1 ? "A bit light, even with the Heattech. " + (him ? "Add the thin vest underneath." : j === "w-fur" || j === "w-check" ? "Add the white roll-neck or a cardigan underneath." : "The fur or the check jacket is warmer.") : "Too light for this day. Keep it for a mild one.");
   if (him){
-    if (i === 2 && m.s === "a-runner") a.push("The pagoda steps can be icy, so change to the boots.");
+    if (cold && m.s === "a-runner") a.push((i === 1 ? "Oshino Hakkai" : "The pagoda steps") + " can be icy, so change to the boots.");
     else if (cold && m.b === "a-blue") a.push("These jeans are long, so turn them up if there's snow.");
     else if (m.b === "a-indigo" && m.s === "a-runner") a.push("Wash the dark jeans once first. New indigo can rub off on white shoes.");
     else if (c === "a-zip" && (j === "a-leather" || j === "a-washed")) a.push("Two collars and two zips look busy. The coat or the brown jacket works better.");
@@ -468,9 +470,9 @@ function drawOutfits(){
     '<div class="of-days">' + DAYS.slice(0, LOOKS.length).map((x, k) => '<button type="button" data-d="' + k + '" class="' + (k === i ? "on" : "") + '" style="--dc:' + dcol(x) + '"><b>Day ' + x.Day + "</b>" + esc(fmtDate(x.Date).replace(/,? .*$/, "")) + (h => h ? " " + FIRE[h] : "")(heat(k, ofO(k, ofWho), ofWho)) + "</button>").join("") + "</div>" +
     '<div class="of-who" role="group" aria-label="Whose outfit">' + Object.entries(WHO).map(([k, n]) => '<button type="button" data-w="' + k + '" aria-pressed="' + (k === ofWho) + '">' + n + "</button>").join("") + "</div>" +
     '<div class="of-head"><small>Day ' + d.Day + " · " + esc(d.Title) + "</small><h2>" + esc(L.t) + "</h2><p>" + esc(P.idea || L.idea) + "</p></div>" + ofMixes(i, P, r) +
-    '<div class="of-sheet' + (ofIn ? " in" : "") + '" style="--dc:' + dcol(d) + '"><div class="of-heat' + (o.heat ? "" : " off") + '">' + (o.heat ? "<i>" + FIRE[o.heat] + "</i>" : "") + "<span><b>" + say[0] + "</b><small>" + esc(say[1]) + "</small></span></div>" + flatHtml(o) +
-      '<div class="of-tog" role="group" aria-label="Outside or inside"><button type="button" data-in="0" aria-pressed="' + !ofIn + '">Outside</button><button type="button" data-in="1" aria-pressed="' + ofIn + '">Inside</button></div></div>' +
-    '<p class="of-cap" id="ofcap">' + ofCap(o) + "</p>" + ofMixSay(i, P, r) + ofFlight(i) + ofPair(i, o) +
+    '<div class="of-sheet' + (o.own ? " of-mixer" : ofIn ? " in" : "") + '" style="--dc:' + dcol(d) + '">' + (o.own ? ofMixer(i, r, o, say) : '<div class="of-heat' + (o.heat ? "" : " off") + '">' + (o.heat ? "<i>" + FIRE[o.heat] + "</i>" : "") + "<span><b>" + say[0] + "</b><small>" + esc(say[1]) + "</small></span></div>" + flatHtml(o) +
+      '<div class="of-tog" role="group" aria-label="Outside or inside"><button type="button" data-in="0" aria-pressed="' + !ofIn + '">Outside</button><button type="button" data-in="1" aria-pressed="' + ofIn + '">Inside</button></div>') + "</div>" +
+    (o.own ? ofMixSay(i, P, r) : "") + '<p class="of-cap" id="ofcap">' + ofCap(o) + "</p>" + (o.own ? "" : ofMixSay(i, P, r)) + ofFlight(i) + ofPair(i, o) +
     (adv ? '<div class="of-adv"><b>Forecast ' + adv.lo + " to " + adv.hi + " °C.</b> " + (adv.a.length ? esc(adv.a.join(". ")) + "." : "Close to normal, so wear it as shown.") + "</div>" : "") +
     '<h3>Weather</h3><div class="of-feel">' + L.feel.map(([t, p, c]) => "<div><small>" + esc(/^\d/.test(t) ? t12(t) : t) + "</small><b>" + (c == null ? "~20°" : c + "°") + "</b><span>" + esc(p) + "</span></div>").join("") + '</div><p class="of-note">What it feels like with the wind, in a normal early February.</p>' +
     '<h3>Layers, from the skin out</h3><div class="of-list">' + lay.map(li).join("") + "</div><h3>The rest</h3>" + '<div class="of-list">' + rest.map(li).join("") + "</div>" +
@@ -484,7 +486,7 @@ function drawOutfits(){
   if (mo) mx.scrollLeft += mo.getBoundingClientRect().left - mx.getBoundingClientRect().left - (mx.clientWidth - mo.offsetWidth) / 2;
   v.querySelectorAll(".of-board .of-p").forEach(p => { if (inside(p.dataset.id)) p.classList.add("offin"); });
 }
-const ofCap = o => ofIn ? (o.flat ? "On the plane: both layers on." : "In the car, on trains and in shops: take off the faded pieces." + (o.heat ? " The Heattech stays on." : "")) : o.flat ? "In KL: just number 1. Number 2 goes on when the plane gets cold." : o.heat ? "🔥 goes on first, against the skin. Then follow the numbers." : "Numbers show the order, starting from the skin.";
+const ofCap = o => o.own ? "You can also tap a piece in the picture to change it." : ofIn ? (o.flat ? "On the plane: both layers on." : "In the car, on trains and in shops: take off the faded pieces." + (o.heat ? " The Heattech stays on." : "")) : o.flat ? "In KL: just number 1. Number 2 goes on when the plane gets cold." : o.heat ? "🔥 goes on first, against the skin. Then follow the numbers." : "Numbers show the order, starting from the skin.";
 
 // ---- Mixes: other ways to wear the same clothes on that day ----
 const ofAdd = id => OWN[ofWho]?.add.includes(id) ? '<em class="of-add">To add</em>' : "";
@@ -518,7 +520,7 @@ function ofPair(i, o){
   return '<h3>Together in photos</h3><div class="of-fam">' + ids.map(k => col(k, k === ofWho ? o : p)).join("") + '</div><div class="of-match' + (m.ok ? "" : " no") + '"><b>' + (m.ok ? "✓ Matched" : "Not matched yet") + "</b>" + (m.ok ? m.c.map(c => '<span><i style="background:' + FAM[c][0] + '"></i>' + c + "</span>").join("") : best[0].ok ? "" : "<span>No shared colour, so this one stands out. Pick number 1 to match.</span>") + "</div>" +
     (!m.ok && best[0].ok ? '<button type="button" class="of-wear" data-pair="' + best[1] + '">Match it with ' + WHO[other] + "'s " + esc(L[best[1]].n) + "</button>" : "");
 }
-const ofIsOn = (i, P) => { const s = ofSaved(ofWho)[i]; return ofSel === "own" ? ownOk(s, ofWho) && s.join() === ofOwn.join() : ofSel == null || (ownOk(s, ofWho) ? false : (P.mix[s] ? +s : 0) === ofSel); };
+const ofIsOn = (i, P) => { const s = ofSaved(ofWho)[i]; return ofSel === "own" ? ownOk(s, ofWho) && s.slice(+!i).join() === ofOwn.slice(+!i).join() : ofSel == null || (ownOk(s, ofWho) ? false : (P.mix[s] ? +s : 0) === ofSel); };
 function ofMixes(i, P, o){
   if (!P.mix || P.mix.length < 2) return "";
   const on = o.own ? "own" : P.mix.indexOf(o);
@@ -528,11 +530,61 @@ function ofMixes(i, P, o){
 function ofMixSay(i, P, o){
   if (!P.mix) return ""; if (P.mix.length < 2) return '<p class="of-why">' + esc(o.why) + "</p>";
   const day = DAYS[i].Day, on = ofIsOn(i, P);
-  return (o.own ? '<div class="of-swap">' + Object.keys(OWN[ofWho].closet).map((g, k) => { if (!i && !k) return ""; const id = ofFour(o)[k]; return '<div><button type="button" data-s="' + k + ',-1" aria-label="Previous ' + g.toLowerCase() + '">‹</button><span><small>' + g + "</small><b>" + esc(WEAR[id][0]) + '</b></span><button type="button" data-s="' + k + ',1" aria-label="Next ' + g.toLowerCase() + '">›</button></div>'; }).join("") + '<button type="button" class="of-rand" data-rand="1">🎲 Surprise me</button></div>' : "") +
-    '<p class="of-why">' + esc(o.own ? mixSay(i, o, ofWho) : o.why) + '</p><button type="button" class="of-wear' + (on ? " on" : "") + '" data-wear="1"' + (on ? " disabled" : "") + ">" + (on ? "✓ Wearing this on Day " + (i < 2 ? "0 and 1" : day) : "Wear this on Day " + (i < 2 ? "0 and 1" : day)) + "</button>";
+  if (o.own) return '<p class="of-why">' + esc(mixSay(i, o, ofWho)) + "</p>";
+  return '<p class="of-why">' + esc(o.why) + '</p><button type="button" class="of-wear' + (on ? " on" : "") + '" data-wear="1"' + (on ? " disabled" : "") + ">" + (on ? "✓ Wearing this on Day " + (i < 2 ? "0 and 1" : day) : "Wear this on Day " + (i < 2 ? "0 and 1" : day)) + "</button>";
 }
 // The four pieces that can be swapped: jacket, top, bottom, shoes
 const ofFour = o => [o.flat ? OWN[ofWho].closet.Jacket.at(ofWho === "him" ? -1 : 0) : o.top[o.top.length - 1], mainTop(o, ofWho), o.b, o.s];
+// ---- Mix your own: the picture and all its buttons fit on one phone screen, so every change is seen as it happens ----
+let ofPast = [], ofPastAt = "", ofSeen = new Set(), ofPics = {};
+const ofMine = () => ofSel === "own" && ofOwn ? ofOwn : ofFour(ofCur()); // the four pieces on the table now
+const ofBack = () => ofPastAt === ofDay + ofWho ? ofPast : [];
+const ofOther = () => Object.keys(WHO).find(k => OWN[k] && k !== ofWho);
+const OF_BAD = /too light|bit light|busy|change to the|marks easily|gets lost|almost match/i;
+function ofMixer(i, r, o, say){
+  const on = ofIsOn(i, LOOKS[i][ofWho]), four = ofFour(r), txt = mixSay(i, r, ofWho), w = ofOther(), m = w && ofMatch(o, ofWho, dress(i, ofO(i, w), w), w);
+  const tick = (ok, t) => '<span class="' + (ok ? "ok" : "no") + '">' + (ok ? "✓ " : "! ") + t + "</span>", light = /(too|a bit) light/i.exec(txt), warn = OF_BAD.test(txt) && !light;
+  if (!ofPics[ofWho]) ofPics[ofWho] = Object.values(OWN[ofWho].closet).flat().map(id => { const x = new Image(); x.src = pic(id); return x; }); // so nothing loads late while mixing
+  return '<div class="of-heat' + (o.heat ? "" : " off") + '">' + (o.heat ? "<i>" + FIRE[o.heat] + "</i>" : "") + "<span><b>" + say[0] + "</b><small>" + (light ? tick(0, light[0]) : warn ? tick(0, "See the tip below") : tick(1, i ? "Warm enough" : "Fine for the plane")) + (m ? tick(m.ok, m.ok ? "Matches " + WHO[w] : "No match with " + WHO[w]) : "") + "</small></span></div>" +
+    '<div class="of-stage" style="--ar:' + (200 / flatLay(o).H).toFixed(3) + '">' + flatHtml(o) + "</div>" +
+    '<div class="of-swap">' + Object.keys(OWN[ofWho].closet).map((g, k) => !i && !k ? "" : '<div><button type="button" data-s="' + k + ',-1" aria-label="Previous ' + g.toLowerCase() + '">‹</button><b>' + esc(FLNAME(four[k])) + '</b><button type="button" data-s="' + k + ',1" aria-label="Next ' + g.toLowerCase() + '">›</button></div>').join("") + "</div>" +
+    '<div class="of-act"><button type="button" class="of-undo" data-undo="1" aria-label="Back to the last mix"' + (ofBack().length ? "" : " disabled") + '><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button><button type="button" data-rand="1"><i>🎲</i> Surprise me</button><button type="button" class="of-keep' + (on ? " on" : "") + '" data-wear="1"' + (on ? " disabled" : "") + ">" + (on ? "✓ Wearing it" : "Wear " + (i < 2 ? "Day 0 and 1" : "on Day " + DAYS[i].Day)) + "</button></div>";
+}
+// Put another mix on the table. how: the button that was pressed, so it keeps the focus
+function ofTry(x, how){
+  const v = document.getElementById("ofview"), was = ofSpots();
+  if (ofPastAt !== ofDay + ofWho){ ofPast = []; ofPastAt = ofDay + ofWho; }
+  if (how !== "[data-undo]") ofPast.push(ofMine());
+  ofOwn = x; ofSel = "own"; ofIn = false; drawOutfits(); ofMove(was, how === "[data-rand]"); ofFit();
+  if (how) v.querySelector(how).focus({preventScroll: true});
+}
+function ofStep(k, d, how){ const l = Object.values(OWN[ofWho].closet)[k], x = ofMine().slice(); x[k] = l[(l.indexOf(x[k]) + d + l.length) % l.length]; ofTry(x, how); }
+// Surprise me: warm enough, no warning, and a colour shared with the other person. New every time, and at least two or three pieces change
+function ofRandom(){
+  const a = LOOKS[ofDay][ofWho].a, w = ofOther(), p = w && dress(ofDay, ofO(ofDay, w), w), now = ofMine(), key = x => ofDay + ofWho + x;
+  const all = Object.values(OWN[ofWho].closet).reduce((L, l, k) => L.flatMap(x => (ofDay ? l : k === 0 ? [now[0]] : k === 3 ? [ofWho === "him" ? "a-runner" : "w-run"] : l).map(id => [...x, id])), [[]]); // soft shoes for the flight
+  const mix = x => mixOf(ofWho, ...x, a), fine = x => !OF_BAD.test(mixSay(ofDay, mix(x), ofWho)), good = x => fine(x) && (!p || ofMatch(dress(ofDay, mix(x), ofWho), ofWho, p, w).ok), fresh = x => !ofSeen.has(key(x)) && good(x);
+  const deck = all.map(x => [Math.random(), x]).sort((m, n) => m[0] - n[0]).map(m => m[1]);
+  for (const [n, ok] of [[3, fresh], [2, fresh], [1, fresh], [2, good], [1, good], [2, fine], [1, () => true]]){
+    const x = deck.find(x => x.filter((id, k) => id !== now[k]).length >= n && ok(x)); if (x){ ofSeen.add(key(x)); return x; }
+  }
+}
+// New pieces pop in, the others slide to their new place
+const ofSpots = () => { const t = document.querySelector("#ofview .of-stage"), T = t && t.getBoundingClientRect(), m = {}; if (t) t.querySelectorAll(".of-p").forEach(p => { const b = p.getBoundingClientRect(); m[p.dataset.id] = [b.left - T.left, b.top - T.top]; }); return m; };
+function ofMove(was, roll){
+  const v = document.getElementById("ofview"), now = ofSpots(), e = {duration: 240, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards"}; let n = 0;
+  if (!v.animate || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  v.querySelectorAll(".of-stage .of-p").forEach(p => {
+    const a = was[p.dataset.id], b = now[p.dataset.id]; if (!a) return p.animate([{opacity: 0, scale: ".86"}, {opacity: 1, scale: "1"}], {...e, delay: 30 * n++});
+    const x = a[0] - b[0], y = a[1] - b[1]; if (Math.abs(x) + Math.abs(y) > 1) p.animate([{translate: x + "px " + y + "px"}, {translate: "0px 0px"}], e);
+  });
+  if (roll) v.querySelector("[data-rand] i").animate([{rotate: "-220deg"}, {rotate: "0deg"}], {...e, duration: 420});
+}
+// If part of the mixer is cut off, line it up with the screen
+function ofFit(){
+  const r = document.querySelector("#ofview .of-sheet").getBoundingClientRect(), gap = innerHeight - r.height;
+  if (gap >= 0 && (r.top < 0 || r.bottom > innerHeight)) window.scrollTo({top: window.scrollY + r.top - Math.min(10, gap / 2), behavior: "smooth"});
+}
 function ofSave(){
   const s = ofSaved(ofWho); if (ofSel === "own") s[ofDay] = ofOwn.slice(); else if (ofSel) s[ofDay] = ofSel; else delete s[ofDay];
   if (ofDay < 2){ // Day 1 is the flight outfit plus warm things, so both days change together
@@ -572,20 +624,26 @@ document.addEventListener("DOMContentLoaded", () => {
       if (b.dataset.jump){ document.getElementById("ofg-" + b.dataset.jump).scrollIntoView(); return; }
       if (b.dataset.d != null) return ofGo(+b.dataset.d);
       if (b.dataset.w){ ofWho = b.dataset.w; localStorage.setItem("gjo-who", ofWho); ofSel = null; ofAllY = 0; drawOutfits(); return; }
-      if (b.dataset.m){ const o = ofCur(); if (b.dataset.m === "own"){ if (!o.own || !ofOwn) ofOwn = ofFour(o); ofSel = "own"; } else ofSel = +b.dataset.m; drawOutfits(); if (ofSel === "own") window.scrollTo({top: v.querySelector(".of-sheet").getBoundingClientRect().top + window.scrollY - 10, behavior: "smooth"}); return; }
-      if (b.dataset.s){ const [k, d] = b.dataset.s.split(",").map(Number), l = Object.values(OWN[ofWho].closet)[k]; if (ofSel !== "own") ofOwn = null; const o = ofCur(); ofOwn = ofOwn || ofFour(o); ofSel = "own"; ofOwn[k] = l[(l.indexOf(ofOwn[k]) + d + l.length) % l.length]; drawOutfits(); v.querySelector('[data-s="' + b.dataset.s + '"]').focus({preventScroll: true}); return; }
-      if (b.dataset.rand){ const was = String(ofOwn); do ofOwn = Object.values(OWN[ofWho].closet).map(l => l[Math.floor(Math.random() * l.length)]); while (String(ofOwn) === was || /too light|busy|change to the|marks easily|gets lost|almost match/i.test(mixSay(ofDay, mixOf(ofWho, ...ofOwn, []), ofWho))); ofSel = "own"; drawOutfits(); return; }
+      if (b.dataset.m){ if (b.dataset.m === "own"){ ofOwn = ofMine(); ofSel = "own"; ofIn = false; } else ofSel = +b.dataset.m; drawOutfits(); if (ofSel === "own") ofFit(); return; }
+      if (b.dataset.s){ const [k, d] = b.dataset.s.split(",").map(Number); return ofStep(k, d, '[data-s="' + b.dataset.s + '"]'); }
+      if (b.dataset.rand) return ofTry(ofRandom(), "[data-rand]");
+      if (b.dataset.undo) return ofTry(ofBack().pop(), "[data-undo]");
       if (b.dataset.wear) return ofSave();
       if (b.dataset.pair){ const w = Object.keys(OWN).find(k => k !== ofWho), s = ofSaved(w); if (+b.dataset.pair) s[ofDay] = +b.dataset.pair; else delete s[ofDay]; localStorage.setItem(wearKey(w), JSON.stringify(s)); drawOutfits(); return; }
       if (b.dataset.in != null){ ofIn = b.dataset.in === "1"; v.querySelector(".of-sheet").classList.toggle("in", ofIn); v.querySelectorAll(".of-tog button").forEach(x => x.setAttribute("aria-pressed", String((x.dataset.in === "1") === ofIn))); document.getElementById("ofcap").textContent = ofCap(dress(ofDay, ofCur(), ofWho)); return; }
       if (b.dataset.id) return ofPick(b.dataset.id, true);
-    } else if (p && !ofAll) ofPick(p.dataset.id);
+    } else if (p && !ofAll){
+      if (!v.querySelector(".of-mixer")) return ofPick(p.dataset.id);
+      const k = ofMine().indexOf(p.dataset.id); if (k >= 0) ofStep(k, 1); // in the mixer a tap brings the next piece
+    }
   });
   v.addEventListener("change", e => { const k = e.target.dataset.k; if (!k) return; const s = JSON.parse(localStorage.getItem("gjo-pack") || "{}"); if (e.target.checked) s[k] = 1; else delete s[k]; localStorage.setItem("gjo-pack", JSON.stringify(s)); document.getElementById("ofn").textContent = v.querySelectorAll(".of-pk input:checked").length; });
-  // swipe the flat lay to change day
-  let x0 = null, y0 = 0;
-  v.addEventListener("touchstart", e => { x0 = e.target.closest(".of-sheet") ? e.touches[0].clientX : null; y0 = e.touches[0].clientY; }, {passive: true});
-  v.addEventListener("touchend", e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null; if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) ofGo(ofDay + (dx < 0 ? 1 : -1)); }, {passive: true});
+  // swipe the flat lay to change day, or a piece in the mixer to change that piece
+  let x0 = null, y0 = 0, p0 = null;
+  v.addEventListener("touchstart", e => { x0 = e.target.closest(".of-sheet") ? e.touches[0].clientX : null; y0 = e.touches[0].clientY; p0 = e.target.closest(".of-p")?.dataset.id; }, {passive: true});
+  v.addEventListener("touchend", e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null; if (Math.abs(dx) < 60 || Math.abs(dx) < 2 * Math.abs(dy)) return;
+    if (!v.querySelector(".of-mixer")) return ofGo(ofDay + (dx < 0 ? 1 : -1));
+    const k = ofMine().indexOf(p0); if (k >= 0) ofStep(k, dx < 0 ? 1 : -1); }, {passive: true});
 });
 function ofPick(id, scroll){
   const v = document.getElementById("ofview"), was = v.querySelector('.of-p.pick')?.dataset.id;

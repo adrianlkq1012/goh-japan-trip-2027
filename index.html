@@ -241,11 +241,21 @@ body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system
 .of-why{margin:2px 2px 10px;font-size:15px;line-height:1.5;text-wrap:pretty}
 .of-wear{display:block;width:100%;border:0;border-radius:14px;min-height:48px;background:var(--text);color:var(--bg);font:inherit;font-size:15px;font-weight:600;cursor:pointer;margin:0 0 16px}
 .of-wear.on{background:none;border:1px solid var(--line);color:var(--muted);cursor:default}
-.of-swap{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:0 0 12px}
-.of-swap>div{display:flex;align-items:center;border-top:1px solid var(--line)}.of-swap>div:first-child{border-top:0}
-.of-swap>div button{flex:none;width:52px;min-height:54px;border:0;background:none;color:var(--text);font:inherit;font-size:24px;cursor:pointer}
-.of-swap span{flex:1;text-align:center;min-width:0}.of-swap small{display:block;font-size:12px;color:var(--muted)}.of-swap b{font-size:15px;font-weight:600}
-.of-rand{width:100%;min-height:46px;border:0;border-top:1px solid var(--line);background:none;color:var(--text);font:inherit;font-size:14.5px;font-weight:600;cursor:pointer}
+/* Mix your own: picture and buttons on one phone screen. The picture has a fixed height, so the buttons never move under the thumb */
+#ofview{--vh:1vh}@supports(height:1svh){#ofview{--vh:1svh}}
+.of-mixer{padding:10px;margin-bottom:12px}.of-mixer .of-heat{min-height:40px;padding:0 4px 4px}.of-mixer .of-heat b{font-size:16px}
+.of-heat small span{font-weight:600;white-space:nowrap;color:#9a4407}.of-heat small .ok{color:#11692f}.of-heat small span+span{margin-left:12px}
+.of-stage{--sh:clamp(min(300px,100*var(--vh) - 252px),100*var(--vh) - 292px,min(110vw - 52px,563px));height:var(--sh);display:grid;place-items:center}
+.of-stage .of-board{width:min(100%,var(--sh)*var(--ar))}
+.of-swap{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+.of-swap>div{display:flex;align-items:center;height:48px;border-radius:12px;background:#fff;overflow:hidden}.of-swap>div:first-child:nth-last-child(3){grid-column:1/-1}
+.of-swap button{flex:none;width:40px;height:100%;padding:0 0 5px;border:0;background:none;color:inherit;font:inherit;font-size:24px;cursor:pointer;transition:background .12s}.of-swap button:active{background:rgba(0,0,0,.08)}
+.of-swap b{flex:1;min-width:0;margin:0 -6px;text-align:center;font-size:12.5px;font-weight:600;line-height:1.2;text-wrap:balance;pointer-events:none}
+.of-act{display:grid;grid-template-columns:48px 1fr 1fr;gap:6px}
+.of-act button{height:48px;padding:0;border:0;border-radius:12px;background:#fff;color:#1d1d1b;font:inherit;font-size:14.5px;font-weight:600;white-space:nowrap;cursor:pointer;transition:transform .12s ease-out;-webkit-user-select:none;user-select:none}
+.of-act button:active{transform:scale(.96)}.of-act i{display:inline-block;font-style:normal;margin-right:2px}.of-undo{display:grid;place-items:center}.of-undo:disabled{opacity:.4}
+.of-act .of-keep{background:#1d1d1b;color:#fff}.of-act .on{background:none;color:#5c5b55;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+@media (max-height:480px) and (min-width:560px){.of-mixer{display:grid;grid-template-columns:minmax(0,1fr) 252px;gap:6px 12px;align-content:center}.of-mixer>*{grid-column:2}.of-mixer .of-stage{--sh:calc(100*var(--vh) - 40px);grid-column:1;grid-row:1/4}.of-mixer .of-heat{min-height:0;padding:0}.of-mixer .of-heat i,.of-mixer .of-heat b{display:none}.of-mixer .of-heat small{font-size:12px}.of-mixer .of-heat small span+span{margin-left:8px}.of-mixer .of-swap{grid-template-columns:1fr;gap:4px;margin:0}.of-mixer .of-swap>div{height:40px}.of-act{grid-template-columns:44px 1fr}.of-act button{height:44px}.of-keep{grid-column:1/-1}}
 .of-add{margin-left:auto;flex:none;font-style:normal;font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-bg);border-radius:999px;padding:3px 9px}
 .of-tabs{display:flex;gap:22px;border-bottom:1px solid var(--line);margin:6px 0 12px}
 .of-tabs a{color:var(--muted);text-decoration:none;font-size:16px;font-weight:600;padding:10px 0;min-height:44px;margin-bottom:-1px;border-bottom:2px solid transparent}
@@ -448,7 +458,7 @@ html,body{height:100%}
   </section>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-<script src="outfits.js?v=13"></script>
+<script src="outfits.js?v=14"></script>
 <script>
 // ---- Settings ---------------------------------------------------------------
 const SHEET = "1tFVoOYXnMDHfdTJf_jX84IN6nFCpTD9oTy3zd9AFtBw"; // "Goh Japan Trip 2027 · Website data" (view-only data, no bookings)
