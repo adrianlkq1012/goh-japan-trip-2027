@@ -444,6 +444,8 @@ function drawOutfits(){
     '<div class="of-nav">' + (i ? '<button type="button" data-d="' + (i - 1) + '">‹ ' + esc(LOOKS[i - 1].t) + "</button>" : "<span></span>") + (i < LOOKS.length - 1 ? '<button type="button" data-d="' + (i + 1) + '">' + esc(LOOKS[i + 1].t) + " ›</button>" : "") + "</div>" + packHtml();
   const strip = v.querySelector(".of-days"), on = strip.querySelector(".on"); strip.scrollLeft = chipsX ?? 0;
   const l = on.offsetLeft - strip.clientWidth / 2 + on.offsetWidth / 2; strip.scrollTo({left: l, behavior: chipsX == null ? "auto" : "smooth"});
+  const mx = v.querySelector(".of-mix"), mo = mx && mx.querySelector('[aria-pressed="true"]'); // keep the chosen mix in view
+  if (mo) mx.scrollLeft += mo.getBoundingClientRect().left - mx.getBoundingClientRect().left - (mx.clientWidth - mo.offsetWidth) / 2;
   v.querySelectorAll(".of-board .of-p").forEach(p => { if (inside(p.dataset.id)) p.classList.add("offin"); });
 }
 const ofCap = o => ofIn ? (o.flat ? "On the plane: both layers on, socks over the feet." : "In the car, on trains and in shops: take off the faded pieces.") : o.flat ? (o.top[0] === "w-roll" ? "In KL: just number 2, buttoned up. Number 1 goes on when you're on the plane." : "Walking to the car and around the airport: just number 1.") : "Numbers show the order, starting from the skin.";
