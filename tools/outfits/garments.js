@@ -181,5 +181,5 @@ T.folded=o=>{const c=o.col,f=o.fab||'fine',y=250,hi=o.high,b=`M200 ${y+26} C198 
    {d:`M322 ${y-6} Q450 ${y+24} 578 ${y-6} L578 ${y+6} C566 ${y+72} 510 ${y+106} 450 ${y+106} C390 ${y+106} 334 ${y+72} 322 ${y+6} Z`,fab:f,col:sh(c,.74),edge:8,puff:2,lift:0,wr:.3},
    {d:line(`M322 ${y} Q450 ${y+34} 578 ${y}`,26),fab:'rib',col:sh(c,.9),edge:9,puff:6,lift:3,wr:.2},
    {d:line(nl,hi?54:30),fab:'rib',col:sh(c,.985),edge:hi?18:11,puff:hi?14:8,lift:4,wr:.3}]}};
-window.G=T;window.GH={mir,both,sh,X,R,dots,line};
+window.G=T;window.GH={mir,both,sh,X,R,dots,line,block};
 })();

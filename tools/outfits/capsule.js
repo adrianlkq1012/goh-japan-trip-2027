@@ -1,13 +1,10 @@
 // id: [garment, options]. Colours are the whole trip's palette, chosen to mix with each other.
 window.CAPSULE={
 // him
-'h-puffer':['puffer',{col:'#4d5155',seed:12}],'h-coat':['coat',{col:'#2a3247',seed:21}],'h-blouson':['jacket',{col:'#29292c',seed:31}],
-'h-tee':['tee',{col:'#f4f2ed',seed:5}],'h-thermal':['folded',{col:'#45474b',seed:51}],'h-mock':['high',{col:'#e9e2d3',fab:'knit',seed:9}],
-'h-stripe':['shirt',{col:'#eef2f7',col2:'#86a3c6',fab:'stripe',seed:11}],'h-polo':['polo',{col:'#523a2d',seed:4,btn:'#2f1f17'}],'h-crew':['crew',{col:'#a6a8ab',fab:'melange',seed:7}],
-'h-blackmock':['high',{col:'#29292c',seed:19}],'h-charcoal':['trouser',{col:'#53555a',fab:'melange',pleat:1,seed:41}],'h-jeans':['trouser',{col:'#2f3e5b',fab:'denim',hem:98,seed:42}],
-'h-black':['trouser',{col:'#2a2a2d',pleat:1,hem:100,mid:122,seed:43}],'h-cord':['trouser',{col:'#cfc2a8',fab:'cord',hem:102,mid:122,hip:220,seed:45}],
-'boots-black':['boot',{col:'#2c2928',seed:64}],'h-derby':['derby',{col:'#3b271d',welt:'#a98a62',inn:'#8a6f55',seed:62}],'h-runners':['sneaker',{col:'#909294',col2:'#aeb0b1',seed:61}],
-'beanie-charcoal':['beanie',{col:'#3f4247'}],'scarf-ice':['scarf',{col:'#a9bfd2'}],'scarf-cobalt':['scarf',{col:'#2a4fae'}],'scarf-green':['scarf',{col:'#3c5a46'}],
+'h-tee':['tee',{col:'#f4f2ed',seed:5}],'h-thermal':['folded',{col:'#45474b',seed:51}],
+'h-charcoal':['trouser',{col:'#53555a',fab:'melange',pleat:1,seed:41}],
+'boots-black':['boot',{col:'#2c2928',seed:64}],
+'beanie-charcoal':['beanie',{col:'#3f4247'}],'scarf-ice':['scarf',{col:'#a9bfd2'}],'scarf-green':['scarf',{col:'#3c5a46'}],
 'gloves-black':['gloves',{col:'#2b2827'}],'sunnies':['sunnies',{}],'bag-black':['crossbody',{col:'#25262a'}],'duffel':['duffel',{col:'#2b2e33'}],'socks-white':['socks',{col:'#ebe8e0'}],
 // her
 'r-puffer':['puffer',{col:'#ded5c3',w:258,sh:216,len:560,seed:13}],'r-coat':['coat',{col:'#96979a',fab:'melange',kind:'lapel',w:250,sh:212,len:985,seed:22}],'r-jacket':['jacket',{col:'#4f372b',w:248,sh:210,len:530,n:62,band:46,buttons:1,btn:'#2b1c15',seed:32}],
@@ -23,4 +20,13 @@ window.CAPSULE={
 // mum
 'm-coat':['coat',{col:'#8094aa',w:250,sh:214,len:850,btn:'#4c5a6b',seed:26}],'m-down':['puffer',{col:'#c9cbcc',w:254,sh:214,len:600,seed:27}],'m-oat':['crew',{col:'#d3c6ae',fab:'knit',w:236,sh:206,len:575,seed:28}],
 'm-rose':['cardi',{col:'#c79a98',w:232,sh:202,len:560,seed:29,btn:'#f0e6dc'}],'m-navy':['trouser',{col:'#2f3850',hem:100,mid:120,waist:148,hip:212,seed:50}],'m-shoe':['sneaker',{col:'#cfcfcd',col2:'#e3e2df',seed:74}],
-'scarf-mustard':['scarf',{col:'#c0923e',seed:69}],'m-roll':['high',{col:'#f0e9dc',fab:'knit',n:100,w:234,sh:204,len:570,seed:33}]};
+'scarf-mustard':['scarf',{col:'#c0923e',seed:69}],'m-roll':['high',{col:'#f0e9dc',fab:'knit',n:100,w:234,sh:204,len:570,seed:33}],
+// his own clothes, drawn from what he really owns
+'a-leather':['zipjk',{col:'#28282b',fab:'leather',leather:1,two:1,spec:.46,fk:1.5,seed:101}],'a-brown':['field',{col:'#40312b',ccol:'#31241f',seed:102}],'a-washed':['zipjk',{col:'#3b383a',fab:'denim',cfab:'cord',ccol:'#2f2927',chest:1,fade:1,len:600,w:274,seed:103}],
+'a-coat':['dbcoat',{col:'#262629',btn:'#4d4d50',seed:104}],'a-zip':['zipjk',{col:'#29292c',fab:'twill',plain:1,two:1,w:252,sh:218,len:590,seed:105}],
+'a-knit':['crew',{col:'#c9c9c8',fab:'knit',w:258,sh:224,len:620,seed:106}],'a-cardi':['cardic',{col:'#55575c',fab:'melange',seed:107}],'a-polo':['polo',{col:'#a78d74',w:252,sh:218,len:610,seed:108}],
+'a-half':['halfzip',{col:'#23252f',zip:'#4a4c55',w:256,sh:222,seed:109}],'a-hood':['hoodie',{col:'#c3c5c7',seed:110}],'a-boot':['boot',{col:'#2a2a2c',sole:'#222224',flat:1,seed:117}],'a-vest':['vest',{col:'#45484e',seed:111}],
+'a-blue':['trouser',{col:'#4f7394',fab:'denim',hem:118,mid:132,hip:224,wash:1.5,thread:'#a9895c',seed:112}],'a-indigo':['trouser',{col:'#232a40',fab:'denim',hem:114,mid:130,hip:224,wash:.35,thread:'#8a7350',seed:113}],
+'a-bjean':['trouser',{col:'#2b2b2e',fab:'denim',hem:114,mid:130,hip:226,wash:.45,thread:'#3c3c40',seed:114}],'a-trouser':['trouser',{col:'#352c29',pleat:1,hem:108,mid:130,hip:230,seed:115}],
+'a-runner':['sneaker',{col:'#eeece6',col2:'#e4e3dc',mesh:'jersey',sole:'#f4f2ec',lace:'#f6f4ee',seed:116}],
+};
