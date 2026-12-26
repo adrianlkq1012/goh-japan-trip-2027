@@ -64,7 +64,7 @@ const LOOKS = [
   col:[["#a6a8ab","Grey",60],["#53555a","Charcoal",30],["#f4f2ed","White",10]],
   trick:"Leave the sweater off until you're inside the airport. One layer is enough in KL.",
   feel:[["18:00","Ipoh",33],["22:10","KLIA",31],["On board","Cold cabin",null]],
-  tips:["Pack these in the carry-on, not the suitcase: Heattech top and leggings, the thick jacket, beanie, gloves and thick socks. We go straight from Narita to Fuji.","Keep the boots at the very top of a suitcase.","The cabin limit is 7 kg each, so carry the jacket on your arm."],
+  tips:["Pack these in the carry-on, not the suitcase: Heattech top and leggings, the thick jacket, gloves, thick socks, and a beanie if you wear one. We go straight from Narita to Fuji.","Keep the boots at the very top of a suitcase.","The cabin limit is 7 kg each, so carry the jacket on your arm."],
   her:{top:["r-tee","r-cardi"],flat:1,b:"r-charcoal",s:"r-sneaker",a:["tote","socks-white"]},
   dad:{top:["d-shirt","d-navy"],flat:1,b:"h-charcoal",s:"d-shoe",a:["duffel","socks-white"]}, mum:{top:["r-tee","m-oat"],flat:1,b:"m-navy",s:"m-shoe",a:["scarf-green","tote"]}},
  {t:"Ash and snow", idea:"The flight outfit, plus the warm things from the carry-on. One of you in ash grey, one in snow white, like the lava and ice around the lakes.",
@@ -78,14 +78,14 @@ const LOOKS = [
   col:[["#ebe4d6","Snow white",45],["#2f3e5b","Navy denim",40],["#a9bfd2","Ice blue",15]],
   trick:"Short jacket with straight jeans. It makes legs look longer in the Chureito photo.",
   feel:[["08:40","Chureito",-3],["13:25","Oishi Park",1],["15:55","Kawaguchiko",-1],["19:15","Gotemba",-2]],
-  tips:["Chureito is about 400 steps and can be icy: boots on, hands free.","Open the jacket on the way up so you don't sweat, close it at the top.","Low winter sun over the lake road: keep the sunglasses in the car.","Dinner and supper are shoes-off, so wear good socks.","Gyukatsu smells stick to wool. Leave the scarf in the car."],
+  tips:["Chureito is about 400 steps and can be icy: boots on, hands free.","Open the jacket on the way up so you don't sweat, close it at the top.","Low winter sun over the lake road: keep the sunglasses in the car.","Dinner and supper are shoes-off, so wear good socks.","Gyukatsu smells stick to wool. Hang coats away from the kitchen."],
   her:{top:["r-thermal","r-ivory","r-cardi","r-puffer"],b:"r-jeans",s:"boots-black",a:["scarf-graphite","beanie-cream","gloves-black"]},
   dad:{top:["h-thermal","d-roll","d-padded"],b:"d-cord",s:"boots-black",a:["scarf-wine","beanie-charcoal","gloves-black"]}, mum:{top:["r-thermal","m-roll","m-down"],b:"m-navy",s:"boots-black",a:["scarf-mustard","beanie-cream","gloves-black"]}},
- {t:"Salt wind", idea:"Navy, cream and washed denim for the sea, with one touch of bamboo green for Hokokuji.",
-  col:[["#2a3247","Navy",50],["#34466a","Denim",35],["#3c5a46","Bamboo green",15]],
-  trick:"Tuck the scarf inside the jacket. It stays put in the wind and shows just a strip of colour.",
+ {t:"Salt wind", idea:"Navy, cream and washed denim for the sea.",
+  col:[["#2a3247","Navy",50],["#34466a","Denim",35],["#ebe4d6","Cream",15]],
+  trick:"If you wear a scarf, tuck it inside the jacket. It stays put in the wind and shows just a strip of colour.",
   feel:[["10:00","Enoshima",3],["13:00","The beach",5],["15:00","Hokokuji",4],["17:30","Yokohama",2]],
-  tips:["It's windy on the beach. Button up and tuck the scarf in.","Lots of stairs on Enoshima, so no smooth soles.","If lunch is on tatami, shoes come off.","Last driving day: coat on the back seat, sunglasses in the door."],
+  tips:["It's windy on the beach. Button up and turn the collar up.","Lots of stairs on Enoshima, so no smooth soles.","If lunch is on tatami, shoes come off.","Last driving day: coat on the back seat, sunglasses in the door."],
   her:{top:["r-thermal","r-ivory","r-jacket"],b:"r-jeans",s:"r-sneaker",a:["scarf-ice","sunnies","tote"]},
   dad:{top:["d-shirt","d-halfzip","d-coat"],b:"d-cord",s:"d-shoe",a:["beanie-charcoal","sunnies"]}, mum:{top:["r-thermal","m-oat","m-coat"],b:"m-navy",s:"m-shoe",a:["scarf-green","sunnies"]}},
  {t:"Black, three ways", idea:"All black for the first day in Tokyo, but in three fabrics: wool, smooth knit and twill. One thin white line breaks it up.",
@@ -118,9 +118,9 @@ const LOOKS = [
   dad:{top:["d-shirt","d-halfzip","d-padded"],b:"h-charcoal",s:"d-shoe",a:["beanie-charcoal","gloves-black"]}, mum:{top:["r-thermal","m-oat","m-down"],b:"h-charcoal",s:"m-shoe",a:["beanie-cream","gloves-black"]}},
  {t:"Against the red gate", idea:"Senso-ji is bright red, so none of us wear red. Cream, charcoal and forest green stand out in front of it.",
   col:[["#53555a","Charcoal",50],["#ebe4d6","Cream",35],["#3c5a46","Forest green",15]],
-  trick:"Same green scarf on both of you, everything else different. Matching, without a uniform.",
+  trick:"The scarf is the only colour. Keep everything else cream and charcoal.",
   feel:[["10:15","Senso-ji",1],["12:40","Hoppy Street",4],["16:00","Ginza",3],["20:25","Heading back",-1]],
-  tips:["The gyukatsu lunch often has a queue outside, so keep the scarf on.","The farewell buffet is tonight. This outfit works for both, no need to change.","Dad's wine scarf stays off for the gate photo and goes on for dinner."],
+  tips:["The gyukatsu lunch often has a queue outside, so keep the jacket closed.","The farewell buffet is tonight. This outfit works for both, no need to change.","Dad's wine scarf stays off for the gate photo and goes on for dinner."],
   her:{top:["r-thermal","r-ivory","r-coat"],b:"r-charcoal",s:"r-loafer",a:["scarf-green","tote"]},
   dad:{top:["d-shirt","d-navy","d-coat"],b:"h-charcoal",s:"d-shoe",a:["scarf-wine","gloves-black"]}, mum:{top:["r-thermal","m-roll","m-coat"],b:"m-navy",s:"m-shoe",a:["scarf-green","bag-black"]}},
  {t:"Soft landing", idea:"Easy layers that come off one by one, because KL is still 26 °C at midnight.",
@@ -134,26 +134,26 @@ const LOOKS = [
 
 // ---- Him: his own clothes. The first mix is the pick for the day, the others work just as well.
 // y:1 = an outfit from his own photos, otherwise a new mix of the same pieces
-const T0 = "h-thermal", TE = "h-tee", XB = ["beanie-charcoal","gloves-black"];
+const T0 = "h-thermal", TE = "h-tee", XB = ["gloves-black"];
 const HIM = [
  {idea:"Soft grey and black for a night on the plane. The thick jacket and Heattech ride in the carry-on.", col:[["#c3c5c7","Light grey",50],["#2b2b2e","Black",40],["#f4f2ed","White",10]],
   mix:[{n:"Hoodie", top:[TE,"a-hood"], flat:1, b:"a-bjean", s:"a-runner", a:["duffel","socks-white"], why:"Loose enough to sleep in, and tomorrow's outfit starts from here."}]},
  {idea:"Dark brown like lava rock, pale grey like ash. It's the flight outfit, so at EXPASA you only add the Heattech, jacket and boots.", col:[["#40312b","Lava brown",45],["#c3c5c7","Ash grey",30],["#2b2b2e","Black",25]],
-  trick:"Pull the hood out over the corduroy collar. It covers the neck, so no scarf needed.",
+  trick:"Pull the hood out over the corduroy collar. It keeps your neck warm by the lake.",
   mix:[{n:"Brown + hoodie", top:[T0,"a-hood","a-brown"], b:"a-bjean", s:"a-boot", a:XB, why:"The hood adds a second layer around the neck by the lake."},
    {n:"Brown + black zip", y:1, top:[TE,"a-zip","a-brown"], b:"a-blue", s:"a-boot", a:XB, why:"The lightest of the three, so wear the Heattech under the T-shirt and add the thin vest."},
    {n:"Brown + half-zip", top:[T0,"a-half","a-brown"], b:"a-bjean", s:"a-boot", a:XB, why:"The darkest of the three. The collar closes right up to the chin."}]},
- {idea:"A long black coat, dark blue underneath and one green scarf. It stands out against the snow and the red pagoda.", col:[["#262629","Black",45],["#232a40","Dark indigo",40],["#3c5a46","Forest green",15]],
-  trick:"Button the coat for the climb, open it for the photo. The vest underneath stays hidden.",
-  mix:[{n:"Coat + half-zip", top:[T0,"a-half","a-vest","a-coat"], b:"a-indigo", s:"a-boot", a:["scarf-green",...XB,"sunnies"], why:"The most covered you can be with these clothes, for the coldest morning."},
-   {n:"Brown + light knit", top:[T0,"a-knit","a-vest","a-brown"], b:"a-indigo", s:"a-boot", a:["scarf-green",...XB], why:"A short jacket is easier on the steps and in and out of the car."},
+ {idea:"A long black coat with dark blue underneath. One dark, clean shape against the snow and the red pagoda.", col:[["#262629","Black",60],["#232a40","Dark indigo",40]],
+  trick:"Zip the half-zip up to the chin for the climb, then open the coat for the photo. The vest stays hidden.",
+  mix:[{n:"Coat + half-zip", top:[T0,"a-half","a-vest","a-coat"], b:"a-indigo", s:"a-boot", a:[...XB,"sunnies"], why:"The most covered you can be with these clothes, for the coldest morning."},
+   {n:"Brown + light knit", top:[T0,"a-knit","a-vest","a-brown"], b:"a-indigo", s:"a-boot", a:[...XB], why:"A short jacket is easier on the steps and in the car. Turn the corduroy collar up, because this neck is open."},
    {n:"Coat + hoodie", top:[T0,"a-hood","a-coat"], b:"a-bjean", s:"a-boot", a:XB, why:"Hood up under the coat when the wind picks up at Oishi Park."}]},
- {idea:"Earth brown, grey and washed denim by the sea. The bamboo green comes from the scarf.", col:[["#40312b","Dark brown",45],["#4f7394","Washed blue",40],["#3c5a46","Bamboo green",15]],
+ {idea:"Earth brown, grey and washed denim by the sea, with white shoes to keep it light.", col:[["#40312b","Dark brown",45],["#4f7394","Washed blue",40],["#55575c","Grey",15]],
   trick:"Leave the cardigan open so the white T-shirt shows. Turn the corduroy collar up on the beach.",
-  mix:[{n:"Brown + cardigan", top:[TE,"a-cardi","a-brown"], b:"a-blue", s:"a-runner", a:["scarf-green","sunnies"], why:"Your brown jacket and cardigan look, with the lighter jeans for the beach."},
-   {n:"With dark jeans", y:1, top:[TE,"a-cardi","a-brown"], b:"a-indigo", s:"a-runner", a:["scarf-green","sunnies"], why:"The dark jeans make it a little smarter for dinner in Akasaka."},
-   {n:"Washed black + knit", y:1, top:[T0,"a-knit","a-washed"], b:"a-indigo", s:"a-boot", a:["scarf-green","sunnies"], why:"For a mild day without wind. Cotton doesn't stop a sea breeze."},
-   {n:"Brown + polo", top:[T0,"a-polo","a-brown"], b:"a-blue", s:"a-boot", a:["scarf-green","sunnies"], why:"Taupe, dark brown and washed blue. Warm colours look good against a grey sea."}]},
+  mix:[{n:"Brown + cardigan", top:[TE,"a-cardi","a-brown"], b:"a-blue", s:"a-runner", a:["sunnies"], why:"Your brown jacket and cardigan look, with the lighter jeans for the beach."},
+   {n:"With dark jeans", y:1, top:[TE,"a-cardi","a-brown"], b:"a-indigo", s:"a-runner", a:["sunnies"], why:"The dark jeans make it a little smarter for dinner in Akasaka."},
+   {n:"Washed black + knit", y:1, top:[T0,"a-knit","a-washed"], b:"a-indigo", s:"a-boot", a:["sunnies"], why:"For a mild day without wind. Cotton doesn't stop a sea breeze."},
+   {n:"Brown + polo", top:[T0,"a-polo","a-brown"], b:"a-blue", s:"a-boot", a:["sunnies"], why:"Taupe, dark brown and washed blue. Warm colours look good against a grey sea."}]},
  {idea:"All black for the first day in Tokyo, in three fabrics: shiny leather, soft knit and faded denim.", col:[["#28282b","Black",88],["#b4b4b0","Silver zip",12]],
   trick:"Hold the half-zip against the black jeans in daylight. In the photos it looks very dark navy. If they clash, wear the coat mix.",
   mix:[{n:"Leather + half-zip", y:1, top:[T0,"a-half","a-leather"], b:"a-bjean", s:"a-boot", a:XB, why:"The strongest of your photos. For the evening, the thin vest fits underneath."},
@@ -161,30 +161,31 @@ const HIM = [
    {n:"Leather + cardigan", top:[TE,"a-cardi","a-leather"], b:"a-bjean", s:"a-runner", a:XB, why:"Softer, and the white shoes are kinder on a long walking day."}]},
  {idea:"Ink black over taupe and dark chocolate. The smartest look of the trip, for Ginza.", col:[["#262629","Ink black",50],["#352c29","Dark chocolate",30],["#a78d74","Taupe",20]],
   trick:"Button the polo to the top and leave the coat open. Three colours, no logos, nothing else needed.",
-  mix:[{n:"Coat + polo", top:[T0,"a-polo","a-coat"], b:"a-trouser", s:"a-boot", a:["scarf-green","gloves-black"], why:"Your two smartest pieces, which you haven't worn together yet."},
+  mix:[{n:"Coat + polo", top:[T0,"a-polo","a-coat"], b:"a-trouser", s:"a-boot", a:["gloves-black"], why:"Your two smartest pieces, which you haven't worn together yet."},
    {n:"Leather + polo", y:1, top:[T0,"a-polo","a-leather"], b:"a-trouser", s:"a-boot", a:XB, why:"The same colours, less formal. Better when it's mild."},
    {n:"Coat + black zip", y:1, top:[TE,"a-zip","a-coat"], b:"a-trouser", s:"a-boot", a:XB, why:"All dark, with the silver zip as the only detail."}]},
  {idea:"Pale grey, dark denim and white shoes under one black layer. Clean lines for a day of pale stone and glass.", col:[["#c9c9c8","Light grey",35],["#232a40","Dark indigo",40],["#28282b","Black",25]],
   trick:"Let a finger of grey show under the jacket. It breaks the black from the dark jeans.",
-  mix:[{n:"Leather + light knit", top:[T0,"a-knit","a-leather"], b:"a-indigo", s:"a-runner", a:["beanie-charcoal"], why:"Your leather and grey look, with white shoes to lift it."},
-   {n:"With the boots", y:1, top:[T0,"a-knit","a-leather"], b:"a-indigo", s:"a-boot", a:["beanie-charcoal"], why:"Boots make it dressier for the sukiyaki dinner."},
+  mix:[{n:"Leather + light knit", top:[T0,"a-knit","a-leather"], b:"a-indigo", s:"a-runner", a:XB, why:"Your leather and grey look, with white shoes to lift it."},
+   {n:"With the boots", y:1, top:[T0,"a-knit","a-leather"], b:"a-indigo", s:"a-boot", a:XB, why:"Boots make it dressier for the sukiyaki dinner."},
    {n:"Coat + light knit", top:[T0,"a-knit","a-coat"], b:"a-blue", s:"a-runner", a:["gloves-black"], why:"The lightest colours you own under one dark coat."},
-   {n:"Brown + light knit", top:[T0,"a-knit","a-brown"], b:"a-trouser", s:"a-runner", a:["beanie-charcoal"], why:"Smart trousers with white shoes: relaxed and tidy at the same time."}]},
+   {n:"Brown + light knit", top:[T0,"a-knit","a-brown"], b:"a-trouser", s:"a-runner", a:XB, why:"Smart trousers with white shoes: relaxed and tidy at the same time."}]},
  {idea:"Black and grey on top, and the washed jeans are your one blue thing. Shinjuku brings the rest of the colour.", col:[["#3b383a","Washed black",45],["#4f7394","Blue",35],["#c3c5c7","Light grey",20]],
   mix:[{n:"Washed black + hoodie", y:1, top:[TE,"a-hood","a-washed"], b:"a-blue", s:"a-runner", a:XB, why:"Easy to open and close in heated shops, and the best shoes for this much walking."},
    {n:"Leather + cardigan", y:1, top:[TE,"a-cardi","a-leather"], b:"a-blue", s:"a-runner", a:XB, why:"A bit smarter for Isetan in the morning."},
    {n:"Leather + hoodie", top:[TE,"a-hood","a-leather"], b:"a-bjean", s:"a-runner", a:XB, why:"The one for neon photos: the leather catches the lights."}]},
- {idea:"All browns, from taupe to dark chocolate, with a forest green scarf. Nothing red, so you stand out at the gate.", col:[["#40312b","Dark brown",55],["#a78d74","Taupe",30],["#3c5a46","Forest green",15]],
-  mix:[{n:"Brown + polo", y:1, top:[T0,"a-polo","a-brown"], b:"a-trouser", s:"a-boot", a:["scarf-green","gloves-black"], why:"Three browns in a row, and smart enough for the farewell dinner."},
-   {n:"Coat + cardigan", top:[TE,"a-cardi","a-coat"], b:"a-trouser", s:"a-boot", a:["scarf-green","gloves-black"], why:"More formal, if you want to dress up for the last night."},
-   {n:"Washed black + polo", top:[T0,"a-polo","a-washed"], b:"a-indigo", s:"a-boot", a:["scarf-green","gloves-black"], why:"The relaxed one, for an afternoon in the Ginza shops."}]},
+ {idea:"All browns, from taupe to dark chocolate. The gate is already bright red, so quiet colours look best in front of it.", col:[["#40312b","Dark brown",45],["#352c29","Dark chocolate",30],["#a78d74","Taupe",25]],
+  trick:"Keep the jacket open so the lighter polo shows. It stops the browns from blending into one.",
+  mix:[{n:"Brown + polo", y:1, top:[T0,"a-polo","a-brown"], b:"a-trouser", s:"a-boot", a:["gloves-black"], why:"Three browns in a row, and smart enough for the farewell dinner."},
+   {n:"Coat + cardigan", top:[TE,"a-cardi","a-coat"], b:"a-trouser", s:"a-boot", a:["gloves-black"], why:"More formal, if you want to dress up for the last night."},
+   {n:"Washed black + polo", top:[T0,"a-polo","a-washed"], b:"a-indigo", s:"a-boot", a:["gloves-black"], why:"The relaxed one, for an afternoon in the Ginza shops."}]},
  {idea:"The biggest things go on you, not in the suitcase. Underneath, just a white T-shirt for KL.", col:[["#262629","Black",50],["#4f7394","Washed blue",38],["#f4f2ed","White",12]],
   mix:[{n:"Coat + black zip", top:[TE,"a-zip","a-coat"], b:"a-blue", s:"a-boot", a:["duffel","socks-white"], why:"Wearing the coat and boots frees the most space for shopping."},
    {n:"Coat + half-zip", y:1, top:[TE,"a-half","a-coat"], b:"a-blue", s:"a-runner", a:["duffel","socks-white"], why:"Softer shoes for the flight. The boots go in the suitcase."}]}
 ];
 HIM.forEach((h, i) => { LOOKS[i].him = {...h.mix[0], idea: h.idea, col: h.col, trick: h.trick, mix: h.mix}; });
 // Things that were not in his photos
-const TO_ADD = ["a-vest","scarf-green","beanie-charcoal","gloves-black"];
+const TO_ADD = ["a-vest","gloves-black"];
 // Everything he can swap, for "Mix your own"
 const CLOSET = {Jacket:["a-coat","a-brown","a-leather","a-washed"], Top:["a-half","a-hood","a-knit","a-cardi","a-polo","a-zip"], Bottom:["a-indigo","a-blue","a-bjean","a-trouser"], Shoes:["a-boot","a-runner"]};
 const WARM = {"a-coat":4,"a-brown":3,"a-leather":2,"a-washed":1.5,"a-half":2.5,"a-hood":2,"a-knit":2,"a-cardi":1.5,"a-zip":1.5,"a-polo":1};
@@ -239,7 +240,7 @@ function flatLay(o){
     put(o.b, 74, 84, 1, 0, 2, 0, "bottom"); put(o.s, 20, 104, 1.5, -5, 2, 0, "shoes"); right = 77 + WSIZE[o.b][2];
   }
   // extras fill the right side: tall ones first, small ones in what is left
-  const ord = o.a.slice().sort((a, b) => h(b) - h(a)), y = Math.max(jacket ? (long ? 94 : 91) : 88, jacket && mids.length === 1 ? h(mids[0]) : 0), scarf = ord.some(id => /scarf/.test(id)); let x = right, cy = y;
+  const ord = o.a.slice().sort((a, b) => h(b) - h(a)), y = Math.max(jacket ? (long ? 94 : 91) : 88, jacket && mids.length === 1 ? h(mids[0]) : 0), scarf = ord.some(id => /scarf/.test(id)); let x = right, cy = y + (ord.length === 1 ? 14 : 0);
   ord.forEach((id, i) => {
     const s = /scarf/.test(id), k = s ? .93 : /duffel/.test(id) ? 1.1 : /sunnies/.test(id) ? 1.8 : /socks/.test(id) ? 1.35 : /tote/.test(id) ? (scarf ? 1 : 1.2) : /bag/.test(id) ? (scarf ? 1.12 : 1.45) : scarf ? 1.38 : 1.5, w = WSIZE[id][2] * k, hh = h(id) * k;
     put(id, Math.min(s ? x : scarf ? x + 1 : x + (198 - x - w) / 2, 199 - w), cy + (scarf && !s && ord.length < 3 ? 34 : 0), k, [3, -4, 5, -3][i], s ? 2 : 3, 0, "extra");
@@ -257,11 +258,11 @@ function flatHtml(o, small){
 // ---- Weather: the plan is for a normal early February. The live forecast adjusts it about 2 weeks before.
 function ofAdvice(i){
   const d = DAYS[i], f = d && forecast[d.Day]; if (!f || i === 0) return null;
-  const t = TYPICAL[d["Weather area"]] || [9, 0], a = [], thermal = ofO(i, ofWho).top[0] === "h-thermal";
-  if (f.hi <= t[0] - 3 || f.lo <= t[1] - 4) a.push("Colder than usual: " + (thermal ? "" : "add the Heattech top, and ") + "take the beanie, scarf and gloves");
-  else if (f.hi >= t[0] + 4) a.push(thermal ? "Milder than usual: skip the Heattech" : "Milder than usual: you can leave the scarf");
+  const t = TYPICAL[d["Weather area"]] || [9, 0], a = [], thermal = ofO(i, ofWho).top[0] === "h-thermal", own = !!LOOKS[i][ofWho].mix;
+  if (f.hi <= t[0] - 3 || f.lo <= t[1] - 4) a.push("Colder than usual: " + (thermal ? "" : "add the Heattech top, and ") + (own ? "wear the thin vest and gloves" : "take the beanie, scarf and gloves"));
+  else if (f.hi >= t[0] + 4) a.push(thermal ? "Milder than usual: skip the Heattech" : own ? "Milder than usual: no need for the vest" : "Milder than usual: you can leave the scarf");
   if (f.snow >= 1) a.push("Snow: wear the boots"); else if (f.rain >= 50) a.push("Rain likely: take an umbrella and leave the light shoes");
-  if (f.wind >= 30 && !/scarf and/.test(a[0] || "")) a.push("Windy: take a scarf");
+  if (f.wind >= 30 && !/scarf and/.test(a[0] || "")) a.push(own ? "Windy: close the collar" : "Windy: take a scarf");
   return {hi: Math.round(f.hi), lo: Math.round(f.lo), a};
 }
 const ofLayers = (o) => o.top.length;
