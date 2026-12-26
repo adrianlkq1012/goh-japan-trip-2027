@@ -2,8 +2,8 @@
 // "Him" uses his real clothes (ids starting a-). The others are ideas until we know what they own.
 // The pictures in wear/ are drawn by tools/outfits/, never photos.
 // [width px, height px, real width in cm]
-const WSIZE = {"h-thermal":[199,243,30.7],"scarf-green":[165,328,38.2],"duffel":[307,294,48.7],"r-jacket":[434,383,92.7],"r-black":[427,344,91.2],"r-charcoal":[285,522,60.9],"r-sneaker":[231,297,22.9],"tote":[259,333,36],"d-halfzip":[448,407,95.7],"d-shoe":[231,297,22.9],"m-oat":[440,355,94],"scarf-mustard":[165,328,38.2],"beanie-charcoal":[189,204,21.9],"gloves-black":[220,290,22.9],"socks-white":[228,245,25.8],"r-thermal":[199,243,30.7],"r-white":[450,400,96.2],"r-jeans":[281,522,60],"r-loafer":[226,297,22.4],"d-coat":[423,465,90.4],"d-roll":[448,415,95.7],"scarf-wine":[165,328,38.2],"m-rose":[436,355,93.2],"m-roll":[438,408,93.6],"h-charcoal":[245,522,52.4],"boots-black":[295,330,29.5],"scarf-ice":[165,328,38.2],"sunnies":[279,133,16.8],"r-puffer":[438,380,93.6],"r-ivory":[430,371,91.9],"r-cobalt":[442,341,94.4],"r-ivoryt":[290,522,62],"beanie-cream":[189,204,21.9],"d-padded":[454,400,97],"d-navy":[448,362,95.7],"m-coat":[413,486,88.2],"m-navy":[251,522,53.6],"h-tee":[379,365,81],"bag-black":[210,270,30.9],"r-coat":[411,556,87.8],"r-cardi":[432,342,92.3],"r-tee":[379,328,81],"r-skirt":[243,422,51.9],"scarf-graphite":[165,328,38.2],"d-shirt":[448,400,95.7],"d-cord":[248,522,53],"m-down":[436,380,93.2],"m-shoe":[231,297,22.9],"a-leather":[457,369,97.6],"a-zip":[446,369,95.3],"a-half":[457,407,97.6],"a-blue":[282,522,60.3],"a-runner":[231,297,22.9],"a-brown":[459,368,98.1],"a-knit":[459,355,98.1],"a-hood":[452,451,96.6],"a-indigo":[276,522,59],"a-washed":[457,369,97.6],"a-cardi":[450,378,96.2],"a-boot":[295,330,29.5],"a-bjean":[276,522,59],"a-coat":[434,576,92.7],"a-polo":[452,366,96.6],"a-vest":[275,321,58.8],"a-trouser":[269,522,57.5]};
-// id: [name, why it's in the bag, group]
+const WSIZE = {"h-thermal":[199,243,30.7],"scarf-green":[165,328,38.2],"r-jacket":[434,383,92.7],"r-black":[427,344,91.2],"r-charcoal":[285,522,60.9],"r-sneaker":[231,297,22.9],"d-halfzip":[448,407,95.7],"d-shoe":[231,297,22.9],"m-oat":[440,355,94],"scarf-mustard":[165,328,38.2],"beanie-charcoal":[189,204,21.9],"gloves-black":[220,290,22.9],"socks-white":[228,245,25.8],"r-thermal":[199,243,30.7],"r-white":[450,400,96.2],"r-jeans":[281,522,60],"r-loafer":[226,297,22.4],"d-coat":[423,465,90.4],"d-roll":[448,415,95.7],"scarf-wine":[165,328,38.2],"m-rose":[436,355,93.2],"m-roll":[438,408,93.6],"h-charcoal":[245,522,52.4],"boots-black":[295,330,29.5],"scarf-ice":[165,328,38.2],"sunnies":[279,133,16.8],"r-puffer":[438,380,93.6],"r-ivory":[430,371,91.9],"r-cobalt":[442,341,94.4],"r-ivoryt":[290,522,62],"beanie-cream":[189,204,21.9],"d-padded":[454,400,97],"d-navy":[448,362,95.7],"m-coat":[413,486,88.2],"m-navy":[251,522,53.6],"h-tee":[379,365,81],"r-coat":[411,556,87.8],"r-cardi":[432,342,92.3],"r-tee":[379,328,81],"r-skirt":[243,422,51.9],"scarf-graphite":[165,328,38.2],"d-shirt":[448,400,95.7],"d-cord":[248,522,53],"m-down":[436,380,93.2],"m-shoe":[231,297,22.9],"a-leather":[457,369,97.6],"a-zip":[446,369,95.3],"a-half":[457,407,97.6],"a-blue":[282,522,60.3],"a-runner":[231,297,22.9],"a-brown":[459,368,98.1],"a-knit":[459,355,98.1],"a-hood":[452,451,96.6],"a-indigo":[276,522,59],"a-washed":[457,369,97.6],"a-cardi":[450,378,96.2],"a-boot":[295,330,29.5],"a-bjean":[276,522,59],"a-coat":[434,576,92.7],"a-polo":[452,366,96.6],"a-vest":[275,321,58.8],"a-trouser":[269,522,57.5]};
+// id: [name, why we pack it, group]
 const WEAR = {
   "a-coat":["Long black coat","Double-breasted, below the knee. Buttoned up, it covers the most","Jackets"],
   "a-brown":["Dark brown field jacket","Corduroy collar that stands up against the wind, two big pockets","Jackets"],
@@ -30,8 +30,8 @@ const WEAR = {
   "scarf-ice":["Ice blue scarf","","Extras"],
   "scarf-green":["Forest green scarf","","Extras"],"scarf-graphite":["Graphite scarf","","Extras"],"scarf-wine":["Wine red scarf","","Extras"],"scarf-mustard":["Mustard scarf","","Extras"],
   "gloves-black":["Black gloves","Touch-screen tips, for the photos","Extras"],
-  "sunnies":["Sunglasses","","Extras"],"bag-black":["Small black bag","","Extras"],"tote":["Canvas tote","","Extras"],
-  "duffel":["Carry-on bag","","Extras"],"socks-white":["Thick white socks","","Extras"],
+  "sunnies":["Sunglasses","","Extras"],
+  "socks-white":["Thick white socks","","Extras"],
   "r-puffer":["Oat short puffer","Down or padded, matt fabric, stops at the hip","Jackets"],
   "r-coat":["Grey wool coat","Long and straight, soft shoulders","Jackets"],
   "r-jacket":["Chocolate short jacket","High neck that closes against the wind","Jackets"],
@@ -68,8 +68,8 @@ const LOOKS = [
   trick:"Leave the sweater off until you're inside the airport. One layer is enough in KL.",
   feel:[["18:00","Ipoh",33],["22:10","KLIA",31],["On board","Cold cabin",null]],
   tips:["Pack these in the carry-on, not the suitcase: Heattech top and leggings, the thick jacket, gloves, thick socks, and a beanie if you wear one. We go straight from Narita to Fuji.","Keep the boots at the very top of a suitcase.","The cabin limit is 7 kg each, so carry the jacket on your arm."],
-  her:{top:["r-tee","r-cardi"],flat:1,b:"r-charcoal",s:"r-sneaker",a:["tote","socks-white"]},
-  dad:{top:["d-shirt","d-navy"],flat:1,b:"h-charcoal",s:"d-shoe",a:["duffel","socks-white"]}, mum:{top:["r-tee","m-oat"],flat:1,b:"m-navy",s:"m-shoe",a:["scarf-green","tote"]}},
+  her:{top:["r-tee","r-cardi"],flat:1,b:"r-charcoal",s:"r-sneaker",a:["socks-white"]},
+  dad:{top:["d-shirt","d-navy"],flat:1,b:"h-charcoal",s:"d-shoe",a:["socks-white"]}, mum:{top:["r-tee","m-oat"],flat:1,b:"m-navy",s:"m-shoe",a:["scarf-green"]}},
  {t:"Ash and snow", idea:"The flight outfit, plus the warm things from the carry-on. One of you in ash grey, one in snow white, like the lava and ice around the lakes.",
   col:[["#6b6e73","Ash grey",65],["#e6dfd1","Snow",28],["#2c2928","Black",7]],
   trick:"Trousers should just touch the shoe. No fabric piling up at the ankle.",
@@ -89,55 +89,55 @@ const LOOKS = [
   trick:"If you wear a scarf, tuck it inside the jacket. It stays put in the wind and shows just a strip of colour.",
   feel:[["10:00","Enoshima",3],["13:00","The beach",5],["15:00","Hokokuji",4],["17:30","Yokohama",2]],
   tips:["It's windy on the beach. Button up and turn the collar up.","Lots of stairs on Enoshima, so no smooth soles.","If lunch is on tatami, shoes come off.","Last driving day: coat on the back seat, sunglasses in the door."],
-  her:{top:["r-thermal","r-ivory","r-jacket"],b:"r-jeans",s:"r-sneaker",a:["scarf-ice","sunnies","tote"]},
+  her:{top:["r-thermal","r-ivory","r-jacket"],b:"r-jeans",s:"r-sneaker",a:["scarf-ice","sunnies"]},
   dad:{top:["d-shirt","d-halfzip","d-coat"],b:"d-cord",s:"d-shoe",a:["beanie-charcoal","sunnies"]}, mum:{top:["r-thermal","m-oat","m-coat"],b:"m-navy",s:"m-shoe",a:["scarf-green","sunnies"]}},
  {t:"Black, three ways", idea:"All black for the first day in Tokyo, but in three fabrics: wool, smooth knit and twill. One thin white line breaks it up.",
   col:[["#29292c","Black",85],["#96979a","Grey",10],["#f4f2ed","White line",5]],
   trick:"Mix fabrics, not colours. Then let the white T-shirt show by one finger at the hem.",
   feel:[["09:00","Meiji Jingu",0],["13:15","Cat Street",4],["18:00","Shibuya",1],["20:00","Heading back",-1]],
   tips:["Meiji Jingu has long gravel paths, so flat soles.","Dinner is grilled at the table and the smell stays in wool. Ask if they have a bag for coats. Leather just wipes clean.","Her grey coat is on purpose: it stands out in front of the Shibuya lights, where all black disappears."],
-  her:{top:["r-tee","r-black","r-coat"],b:"r-skirt",s:"boots-black",a:["bag-black","gloves-black"]},
-  dad:{top:["h-thermal","d-navy","d-coat"],b:"h-charcoal",s:"d-shoe",a:["beanie-charcoal","gloves-black"]}, mum:{top:["r-thermal","m-roll","m-coat"],b:"h-charcoal",s:"m-shoe",a:["bag-black","gloves-black"]}},
+  her:{top:["r-tee","r-black","r-coat"],b:"r-skirt",s:"boots-black",a:["gloves-black"]},
+  dad:{top:["h-thermal","d-navy","d-coat"],b:"h-charcoal",s:"d-shoe",a:["beanie-charcoal","gloves-black"]}, mum:{top:["r-thermal","m-roll","m-coat"],b:"h-charcoal",s:"m-shoe",a:["gloves-black"]}},
  {t:"Ginza ink", idea:"Navy next to chocolate, this winter's best pairing. The smartest day of the trip.",
   col:[["#2a3247","Navy",50],["#523a2d","Chocolate",35],["#b3c7d9","Pale blue",15]],
   trick:"Put the pale blue right next to the chocolate. The contrast does the work.",
   feel:[["09:10","Tsukiji",0],["13:00","Ginza",4],["16:45","KITTE rooftop",2],["20:00","Heading back",-1]],
   tips:["Tsukiji is wet underfoot and you eat standing up. Nothing that drags on the floor.","From 12:00 Ginza's main street is closed to cars, so take the outfit photos there.","Tonkatsu for dinner: hang coats away from the kitchen."],
-  her:{top:["r-thermal","r-cardi","r-jacket"],b:"r-ivoryt",s:"r-loafer",a:["tote","gloves-black"]},
-  dad:{top:["h-thermal","d-roll","d-coat"],b:"h-charcoal",s:"d-shoe",a:["scarf-wine","gloves-black"]}, mum:{top:["r-thermal","m-oat","m-coat"],b:"m-navy",s:"m-shoe",a:["scarf-mustard","tote"]}},
+  her:{top:["r-thermal","r-cardi","r-jacket"],b:"r-ivoryt",s:"r-loafer",a:["gloves-black"]},
+  dad:{top:["h-thermal","d-roll","d-coat"],b:"h-charcoal",s:"d-shoe",a:["scarf-wine","gloves-black"]}, mum:{top:["r-thermal","m-oat","m-coat"],b:"m-navy",s:"m-shoe",a:["scarf-mustard"]}},
  {t:"Gallery white", idea:"Cream on cream, one shade apart. Azabudai Hills is all pale stone and glass, so the clothes match the buildings.",
   col:[["#ebe4d6","Cream",60],["#cfc2a8","Oat",25],["#3b271d","Dark brown",15]],
   trick:"Keep the two creams clearly different, one white and one sandy. Too close looks like a mistake.",
   feel:[["10:30","Ark Hills queue",1],["13:00","Azabudai Hills",4],["17:40","Keyakizaka",2],["20:35","Heading back",-1]],
   tips:["Light trousers and sukiyaki: ask for a paper apron at dinner.","We queue outside from 10:30, so keep the coat closed until lunch.","Inside, take the coat off and it's one clean line of cream."],
-  her:{top:["r-thermal","r-white","r-coat"],b:"r-ivoryt",s:"r-loafer",a:["scarf-graphite","tote"]},
-  dad:{top:["h-thermal","d-halfzip","d-coat"],b:"d-cord",s:"d-shoe",a:["beanie-charcoal","gloves-black"]}, mum:{top:["r-thermal","m-rose","m-coat"],b:"h-charcoal",s:"m-shoe",a:["tote","gloves-black"]}},
+  her:{top:["r-thermal","r-white","r-coat"],b:"r-ivoryt",s:"r-loafer",a:["scarf-graphite"]},
+  dad:{top:["h-thermal","d-halfzip","d-coat"],b:"d-cord",s:"d-shoe",a:["beanie-charcoal","gloves-black"]}, mum:{top:["r-thermal","m-rose","m-coat"],b:"h-charcoal",s:"m-shoe",a:["gloves-black"]}},
  {t:"One blue thing", idea:"Grey and black from head to toe, then one piece in strong blue. Shinjuku brings the rest of the colour.",
   col:[["#8d9094","Greys",60],["#29292c","Black",32],["#2b50b0","Cobalt",8]],
   trick:"One blue thing each, never two.",
   feel:[["09:10","Shinjuku",0],["12:05","3D cat",3],["16:30","Night view",3],["19:40","Kabukicho",-1]],
   tips:["In and out of heated shops all day, so pick a jacket that's quick to take off.","The most walking of any Tokyo day: the runners, not the boots.","The blue is for the photos under the signs. Everything else stays quiet."],
-  her:{top:["r-tee","r-cobalt","r-coat"],b:"r-charcoal",s:"r-sneaker",a:["beanie-cream","bag-black"]},
+  her:{top:["r-tee","r-cobalt","r-coat"],b:"r-charcoal",s:"r-sneaker",a:["beanie-cream"]},
   dad:{top:["d-shirt","d-halfzip","d-padded"],b:"h-charcoal",s:"d-shoe",a:["beanie-charcoal","gloves-black"]}, mum:{top:["r-thermal","m-oat","m-down"],b:"h-charcoal",s:"m-shoe",a:["beanie-cream","gloves-black"]}},
  {t:"Against the red gate", idea:"Senso-ji is bright red, so none of us wear red. Cream, charcoal and forest green stand out in front of it.",
   col:[["#53555a","Charcoal",50],["#ebe4d6","Cream",35],["#3c5a46","Forest green",15]],
   trick:"The scarf is the only colour. Keep everything else cream and charcoal.",
   feel:[["10:15","Senso-ji",1],["12:40","Hoppy Street",4],["16:00","Ginza",3],["20:25","Heading back",-1]],
   tips:["The gyukatsu lunch often has a queue outside, so keep the jacket closed.","The farewell buffet is tonight. This outfit works for both, no need to change.","Dad's wine scarf stays off for the gate photo and goes on for dinner."],
-  her:{top:["r-thermal","r-ivory","r-coat"],b:"r-charcoal",s:"r-loafer",a:["scarf-green","tote"]},
-  dad:{top:["d-shirt","d-navy","d-coat"],b:"h-charcoal",s:"d-shoe",a:["scarf-wine","gloves-black"]}, mum:{top:["r-thermal","m-roll","m-coat"],b:"m-navy",s:"m-shoe",a:["scarf-green","bag-black"]}},
+  her:{top:["r-thermal","r-ivory","r-coat"],b:"r-charcoal",s:"r-loafer",a:["scarf-green"]},
+  dad:{top:["d-shirt","d-navy","d-coat"],b:"h-charcoal",s:"d-shoe",a:["scarf-wine","gloves-black"]}, mum:{top:["r-thermal","m-roll","m-coat"],b:"m-navy",s:"m-shoe",a:["scarf-green"]}},
  {t:"Soft landing", idea:"Easy layers that come off one by one, because KL is still 26 °C at midnight.",
   col:[["#34466a","Denim",50],["#53555a","Dark layers",35],["#f4f2ed","White",15]],
   trick:"Start with the white T-shirt. It has to look good on its own when we land.",
   feel:[["11:00","Akasaka",2],["12:30","Narita",2],["23:40","KLIA",30]],
   tips:["Wear the heaviest jacket and shoes, and save the space in the suitcase.","Slip-on shoes and no belt make security quicker.","Heattech goes in the suitcase today."],
-  her:{top:["r-tee","r-cardi","r-jacket"],b:"r-jeans",s:"r-sneaker",a:["tote","socks-white"]},
-  dad:{top:["d-shirt","d-navy","d-padded"],b:"d-cord",s:"d-shoe",a:["duffel","socks-white"]}, mum:{top:["r-tee","m-rose","m-down"],b:"m-navy",s:"m-shoe",a:["tote","socks-white"]}}
+  her:{top:["r-tee","r-cardi","r-jacket"],b:"r-jeans",s:"r-sneaker",a:["socks-white"]},
+  dad:{top:["d-shirt","d-navy","d-padded"],b:"d-cord",s:"d-shoe",a:["socks-white"]}, mum:{top:["r-tee","m-rose","m-down"],b:"m-navy",s:"m-shoe",a:["socks-white"]}}
 ];
 
 // ---- Him: his own clothes. Every day: first an outfit from his own photos (y:1), then new mixes of the same pieces.
 // The first one is the pick for the day. pl: the places it suits, see PLACES
-const T0 = "h-thermal", TE = "h-tee", XB = ["gloves-black"], XF = ["duffel","socks-white"];
+const T0 = "h-thermal", TE = "h-tee", XB = ["gloves-black"], XF = ["socks-white"];
 const HIM = [
  {idea:"Soft, loose layers for a night on the plane. The thick jacket and Heattech ride in the carry-on.",
   mix:[{n:"Washed black + hoodie", y:1, pl:"plane walk", top:[TE,"a-hood","a-washed"], b:"a-blue", s:"a-runner", a:XF, why:"Planes get cold, and wearing this jacket saves space in the suitcase. In KL, just carry it."},
@@ -274,7 +274,7 @@ function flatLay(o){
   // extras fill the right side: tall ones first, small ones in what is left
   const ord = o.a.slice().sort((a, b) => h(b) - h(a)), y = Math.max(jacket ? (long ? 94 : 91) : 88, jacket && mids.length === 1 ? h(mids[0]) : 0), scarf = ord.some(id => /scarf/.test(id)); let x = right, cy = y + (ord.length === 1 ? 14 : 0);
   ord.forEach((id, i) => {
-    const s = /scarf/.test(id), k = s ? .93 : /duffel/.test(id) ? 1.1 : /sunnies/.test(id) ? 1.8 : /socks/.test(id) ? 1.35 : /tote/.test(id) ? (scarf ? 1 : 1.2) : /bag/.test(id) ? (scarf ? 1.12 : 1.45) : scarf ? 1.38 : 1.5, w = WSIZE[id][2] * k, hh = h(id) * k;
+    const s = /scarf/.test(id), k = s ? .93 : /sunnies/.test(id) ? 1.8 : /socks/.test(id) ? 1.35 : scarf ? 1.38 : 1.5, w = WSIZE[id][2] * k, hh = h(id) * k;
     put(id, Math.min(s ? x : scarf ? x + 1 : x + (198 - x - w) / 2, 199 - w), cy + (scarf && !s && ord.length < 3 ? 34 : 0), k, [3, -4, 5, -3][i], s ? 2 : 3, 0, "extra");
     if (s) x += w; else cy += hh - (scarf && ord.length > 3 ? 5 : 1);
   });
