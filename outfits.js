@@ -103,7 +103,7 @@ const LOOKS = [
   col:[["#29292c","Black",85],["#96979a","Grey",10],["#f4f2ed","White line",5]],
   trick:"Mix fabrics, not colours. Then let the white T-shirt show by one finger at the hem.",
   feel:[["09:00","Meiji Jingu",0],["13:15","Cat Street",4],["18:00","Shibuya",1],["20:00","Heading back",-1]],
-  tips:["Meiji Jingu has long gravel paths, so flat soles.","Dinner is grilled at the table and the smell stays in wool. Ask if they have a bag for coats. Leather just wipes clean.","Her lighter coat is on purpose: it stands out in front of the Shibuya lights, where all black disappears."],
+  tips:["Meiji Jingu has long gravel paths, so flat soles.","Dinner is grilled at the table and the smell stays in wool. Ask if they have a bag for coats. Leather just wipes clean.","All black disappears at night, so stand close to the Shibuya signs for photos."],
   dad:{top:["h-thermal","d-navy","d-coat"],b:"h-charcoal",s:"d-shoe",a:["gloves-black"]}, mum:{top:["r-thermal","m-roll","m-coat"],b:"h-charcoal",s:"m-shoe",a:["gloves-black"]}},
  {t:"Ginza ink", idea:"Navy next to chocolate, this winter's best pairing. The smartest day of the trip.",
   col:[["#2a3247","Navy",50],["#523a2d","Chocolate",35],["#b3c7d9","Pale blue",15]],
@@ -171,7 +171,7 @@ const HIM = [
    {n:"Leather + half-zip", y:1, pl:"night", top:["h-btee","a-half","a-leather"], b:"a-bjean", s:"a-boot", a:XB, why:"The strongest of your photos, now black all the way through. The T-shirt hides the Heattech when you open the half-zip in a warm shop. For the evening, the thin vest fits underneath."},
    {n:"Coat + black zip", pl:"night smart", top:[TE,"a-zip","a-coat"], b:"a-bjean", s:"a-boot", a:XB, why:"Black from head to toe, with one white line down the middle."},
    {n:"Leather + cardigan", pl:"walk night", top:[TE,"a-cardi","a-leather"], b:"a-bjean", s:"a-runner", a:XB, why:"Softer, and the white shoes are kinder on a long walking day."}]},
- {idea:"Black leather, denim blue and dark brown next to her cream and black. Clean and smart for Ginza.",
+ {idea:"Black leather, denim blue and dark brown. She wears the same colours today. Clean and smart for Ginza.",
   trick:"Leave the shirt untucked, because it's cropped. Open the top two buttons, so the white T-shirt shows.",
   mix:[{n:"Leather + denim shirt", pick:1, pl:"smart walk", top:[TE,"a-denim","a-leather"], b:"a-trouser", s:"a-boot", a:XB, why:"Black, blue and dark brown, clean enough for Ginza. It's a light one, so take the thin vest for the early morning at Tsukiji. Keep the trouser hems off the wet market floor."},
    {n:"Leather + light knit", y:2, pl:"smart walk", top:[T0,"a-knit","a-leather"], b:"a-light", s:"a-boot", a:XB, why:"Your photo outfit with the lightest jeans. The pale jeans stop the black from looking heavy. Turn the hems up at Tsukiji, because the market floor is wet."},
@@ -212,63 +212,76 @@ HIM.forEach((h, i) => { LOOKS[i].him = {...h.mix[0], idea: h.idea, trick: h.tric
 // The white roll-neck goes under her shirts and cardigans, as in her photos
 const T1 = "r-thermal", WR = "w-roll", XG = ["w-glove"], TW = "r-tee";
 const HER = [
- {idea:"T-shirt, thin knit polo and jeans. Comfortable for the flight, and in KL the T-shirt is enough. No jacket.",
-  mix:[{n:"Brown polo + blue jeans", y:1, pl:"plane", top:[TW,"w-polo"], flat:1, b:"w-bjean", s:"w-run", a:X0, why:"Wear the polo open over the T-shirt, then button it up when the plane gets cold."},
-   {n:"Grey cardigan + dark jeans", pl:"plane", top:[TW,"w-grey"], flat:1, b:"w-indigo", s:"w-run", a:X0, why:"The softest one, and easy to take off in KL."},
+ {idea:"T-shirt, soft cardigan and jeans. Comfortable for the flight, and in KL the T-shirt is enough. No jacket.",
+  pair:"Grey on top and blue jeans on both of you, over the same white T-shirt.",
+  mix:[{n:"Grey cardigan + blue jeans", fit:1, pl:"plane", top:[TW,"w-grey"], flat:1, b:"w-bjean", s:"w-run", a:X0, why:"The softest one for the flight, and easy to take off in KL."},
+   {n:"Brown polo + blue jeans", y:1, pl:"plane", top:[TW,"w-polo"], flat:1, b:"w-bjean", s:"w-run", a:X0, why:"Wear the polo open over the T-shirt, then button it up when the plane gets cold."},
    {n:"Brown shirt + black trousers", pl:"plane", top:[TW,"w-brown"], flat:1, b:"w-black", s:"w-run", a:X0, why:"Open like a light jacket at the airport, buttoned up on the plane."}]},
  // Day 1 is always the Day 0 outfit with the same number, plus the jacket, Heattech, gloves and boots
- {idea:"The same clothes as the flight. Just add the check jacket, the Heattech and the boots. Blue jeans on both of you, and your checks stand out next to his black leather.",
-  trick:"Leave the jacket open for photos, so the dark polo makes one clean line down the middle.",
-  mix:[{n:"Check + brown polo", y:1, pl:"snow", top:[TW,"w-polo","w-check"], b:"w-bjean", s:"w-boot", a:XG, why:"Your photo outfit, with boots because Oshino Hakkai can be icy. Turn the jeans up if there's snow."},
-   {n:"Check + grey cardigan", pl:"snow", top:[TW,"w-grey","w-check"], b:"w-indigo", s:"w-boot", a:XG, why:"Button the cardigan right up by the lake."},
+ {idea:"The same clothes as the flight. Just add the check jacket, the Heattech and the boots. Your checks stand out next to his black leather.",
+  pair:"Adrian's grey hoodie and Shanelle's grey cardigan, with blue jeans on both. The checks keep it from looking like a uniform.",
+  trick:"Leave the jacket open for photos, so the grey cardigan and its gold buttons show.",
+  mix:[{n:"Check + grey cardigan", fit:1, pl:"snow", top:[TW,"w-grey","w-check"], b:"w-bjean", s:"w-boot", a:XG, why:"Button the cardigan right up by the lake. Boots because Oshino Hakkai can be icy. Turn the jeans up if there's snow."},
+   {n:"Check + brown polo", y:1, pl:"snow", top:[TW,"w-polo","w-check"], b:"w-bjean", s:"w-boot", a:XG, why:"Your photo outfit, with boots because Oshino Hakkai can be icy. Turn the jeans up if there's snow."},
    {n:"Fur + brown shirt", pl:"snow", top:[TW,"w-brown","w-fur"], b:"w-black", s:"w-boot", a:XG, why:"Brown on brown, and very warm. The fur takes the most space in the hand carry."}]},
- {idea:"Your warmest jacket for the coldest morning. Dark brown fur next to his dark brown jacket, with the snow behind you.",
-  trick:"Keep the fur closed on the steps, then open it at the top so the gold buttons show in the photo.",
-  mix:[{n:"Fur + grey cardigan", y:1, pl:"snow", top:[T1,"w-grey","w-fur"], b:"w-indigo", s:"w-boot", a:XG, why:"Button the cardigan right up. On a very cold morning, add the white roll-neck underneath."},
+ {idea:"Your warmest jacket for the coldest morning. Dark brown fur over a dark brown polo, with the snow behind you.",
+  pair:"Two short dark brown jackets, with jeans and boots on both. A pale collar shows at the neck: Adrian's grey knit and Shanelle's white roll-neck.",
+  trick:"Keep the fur closed on the steps, then open it at the top so the white roll-neck shows in the photo.",
+  mix:[{n:"Fur + brown polo", fit:1, pl:"snow", top:[T1,WR,"w-polo","w-fur"], b:"w-indigo", s:"w-boot", a:XG, why:"Your warmest mix of the trip, for the coldest morning. In the car, take the fur off and the polo is enough."},
+   {n:"Fur + grey cardigan", y:1, pl:"snow", top:[T1,"w-grey","w-fur"], b:"w-indigo", s:"w-boot", a:XG, why:"Button the cardigan right up. On a very cold morning, add the white roll-neck underneath."},
    {n:"Fur + white roll-neck", pl:"snow smart", top:[T1,WR,"w-fur"], b:"w-black", s:"w-boot", a:XG, why:"White next to the face is bright in photos, and these trousers stay off the wet steps."},
    {n:"Check + red cardigan", pl:"snow sea", top:[T1,WR,"w-red","w-check"], b:"w-indigo", s:"w-boot", a:XG, why:"A little red at the neck, to go with the pagoda behind you."}]},
- {idea:"Taupe, denim and cream by the sea. He's in brown, so you both stay in the same warm colours.",
-  trick:"Leave the coat open and zip the denim jacket halfway, so the black corduroy collar and the white roll-neck both show.",
-  mix:[{n:"Coat over denim jacket", y:2, pl:"sea shrine walk", top:[T1,WR,"w-djk","w-coat"], b:"w-cream", s:"w-run", a:XG, why:"Your photo outfit, with the denim jacket in place of the shirt. It keeps the sea wind out under the coat. In the car and at lunch, take the coat off. Keep the cream trousers off the wet sand."},
-   {n:"Check over denim jacket", pl:"sea walk", top:[T1,WR,"w-djk","w-check"], b:"w-black", s:"w-run", a:XG, why:"The warmer one for a windy day. Fold one corduroy collar down flat, so the two don't fight. Sand and spray don't show on black trousers."},
+ {idea:"Brown checks over denim by the sea, with black trousers that don't show sand.",
+  pair:"The jackets are like sisters: both short and brown, with a corduroy collar. Shanelle's denim jacket goes with Adrian's pale jeans, and her black trousers go with his T-shirt and boots.",
+  trick:"Leave the check jacket open and zip the denim halfway, so the blue and the white roll-neck both show.",
+  mix:[{n:"Check over denim jacket", fit:1, pl:"sea walk", top:[T1,WR,"w-djk","w-check"], b:"w-black", s:"w-run", a:XG, why:"Warm enough for the sea wind, and a short jacket is easier in the car. Fold the denim collar down flat, so the two collars don't fight. Sand and spray don't show on black trousers."},
+   {n:"Coat over denim jacket", y:2, pl:"sea shrine walk", top:[T1,WR,"w-djk","w-coat"], b:"w-cream", s:"w-run", a:XG, why:"Your photo outfit, with the denim jacket in place of the shirt. It keeps the sea wind out under the coat. In the car and at lunch, take the coat off. Keep the cream trousers off the wet sand."},
    {n:"Coat + blue shirt", pl:"sea shrine", top:[T1,WR,"w-blue","w-coat"], b:"w-cream", s:"w-run", a:XG, why:"Pale blue and cream, the lightest colours of the trip. For a sunny day without much wind."}]},
- {idea:"Grey and black next to his all black. Your coat is the lighter one, so you stand out at night.",
-  trick:"Keep the coat open. The small gold buttons are the only shine you need.",
-  mix:[{n:"Coat + grey cardigan", y:1, pl:"walk shrine", top:[T1,WR,"w-grey","w-coat"], b:"w-black", s:"w-run", a:XG, why:"Soft shoes for the long gravel paths at Meiji Jingu and a full day in Harajuku and Shibuya."},
-   {n:"Fur + black roll-neck", pl:"night smart", top:[T1,"w-broll","w-fur"], b:"w-wide", s:"w-boot", a:XG, why:"All dark like him, but in fur, rib and soft pleats. The warm one for the evening."},
+ {idea:"All black with dark brown fur. No light colours, just different fabrics.",
+  pair:"Black tops and black trousers on both. Adrian's leather is smooth and Shanelle's fur is soft, so the fabrics do the work.",
+  trick:"Leave the fur open, so the black roll-neck and trousers make one long, dark line.",
+  mix:[{n:"Fur + black roll-neck", fit:1, pl:"night walk smart", top:[T1,"w-broll","w-fur"], b:"w-black", s:"w-boot", a:XG, why:"The warm one, for Shibuya at night. It's a long walking day, so change to the running shoes if the boots aren't broken in."},
+   {n:"Coat + grey cardigan", y:1, pl:"walk shrine", top:[T1,WR,"w-grey","w-coat"], b:"w-black", s:"w-run", a:XG, why:"Soft shoes for the long gravel paths at Meiji Jingu and a full day in Harajuku and Shibuya."},
    {n:"Coat + black roll-neck", pl:"walk night", top:[T1,"w-broll","w-coat"], b:"w-black", s:"w-run", a:XG, why:"All black with the long coat open over it."},
    {n:"Fur + red cardigan", y:1, pl:"night walk", top:[T1,WR,"w-red","w-fur"], b:"w-cream", s:"w-run", a:XG, why:"The one for Shibuya at night. Red stands out next to his black."}]},
- {idea:"Cream on top, black below. Ginza is the smartest day, so this is the most dressed-up look.",
-  trick:"Tie the belt in a simple knot at the side, not a bow, and let the hem flare out.",
-  mix:[{n:"Belted + white roll-neck", y:1, pl:"smart", top:[T1,WR,"w-belt"], b:"w-wide", s:"w-boot", a:XG, why:"Turn the hems up at Tsukiji, because the market floor is wet, then let them down for Ginza."},
+ {idea:"Black tweed, white and blue jeans. Smart on top and relaxed below, for Ginza.",
+  pair:"The same four colours on both: a short black jacket, denim blue, white and dark brown.",
+  trick:"Leave the tweed open, so the white roll-neck makes a light line down the middle. Turn the hems up at Tsukiji.",
+  mix:[{n:"Tweed + white roll-neck", y:1, pl:"smart walk", top:[T1,WR,"w-tweed"], b:"w-bjean", s:"w-boot", a:XG, why:"Your photo outfit. It's your lightest jacket, and Tsukiji is about 0 °C in the morning. If it's a cold day, take the last one here, the long coat."},
+   {n:"Belted + white roll-neck", y:1, pl:"smart", top:[T1,WR,"w-belt"], b:"w-wide", s:"w-boot", a:XG, why:"Turn the hems up at Tsukiji, because the market floor is wet, then let them down for Ginza."},
    {n:"Tweed + white shirt", pl:"smart", top:[T1,WR,"w-white","w-tweed"], b:"w-black", s:"w-boot", a:XG, why:"Black, white and gold buttons. This is the lightest jacket, so pick it for a mild day."},
-   {n:"Coat + brown shirt", pl:"smart shrine", top:[T1,WR,"w-brown","w-coat"], b:"w-cream", s:"w-boot", a:XG, why:"Taupe, brown and cream. The warmest of these."},
-   {n:"Tweed + white roll-neck", y:1, pl:"smart walk", top:[T1,WR,"w-tweed"], b:"w-bjean", s:"w-boot", a:XG, why:"Smart on top, relaxed below. For a mild day spent mostly in the shops."}]},
- {idea:"A cream jacket over dark brown, with blue jeans. The brown shirt goes with his browns.",
+   {n:"Coat + brown shirt", pl:"smart shrine", top:[T1,WR,"w-brown","w-coat"], b:"w-cream", s:"w-boot", a:XG, why:"Taupe, brown and cream. The warmest of these."}]},
+ {idea:"A cream jacket over dark brown, with wide black trousers.",
+  pair:"You swap places: Adrian has the brown jacket and a light top, Shanelle has the light jacket and a brown top. Black trousers and soft shoes on both.",
   trick:"Leave the jacket open at the neck, so the brown collar and the white roll-neck both show.",
-  mix:[{n:"Belted + brown shirt", y:1, pl:"shrine smart", top:[T1,WR,"w-brown","w-belt"], b:"w-bjean", s:"w-boot", a:XG, why:"The cream goes with the pale stone at Azabudai Hills, and blue jeans are safer than cream trousers at the sukiyaki dinner. It's a light jacket, so take the check one if it's cold for the queue."},
+  mix:[{n:"Brown shirt + black trousers", fit:1, pl:"shrine smart", top:[T1,WR,"w-brown","w-belt"], b:"w-wide", s:"w-run", a:XG, why:"Wide trousers under the tied waist, like your photo, with soft shoes for the shops. Black is safe at the sukiyaki dinner. It's a light jacket, so take the check one if it's cold for the queue."},
+   {n:"Belted + brown shirt", y:1, pl:"shrine smart", top:[T1,WR,"w-brown","w-belt"], b:"w-bjean", s:"w-boot", a:XG, why:"The cream goes with the pale stone at Azabudai Hills, and blue jeans are safer than cream trousers at the sukiyaki dinner. It's a light jacket, so take the check one if it's cold for the queue."},
    {n:"Belted + white shirt", pl:"smart", top:[T1,WR,"w-white","w-belt"], b:"w-cream", s:"w-cboot", a:XG, why:"Cream from head to toe. Beautiful against the glass, but light, so only on a mild, dry day."},
    {n:"Fur + white roll-neck", pl:"smart", top:[T1,WR,"w-fur"], b:"w-cream", s:"w-cboot", a:XG, why:"Dark fur over all cream. The warmest one for the queue."}]},
- {idea:"White and cream with one checked jacket. You're the light one next to his black, and your brown checks go with his brown trousers.",
-  trick:"Leave the jacket open, so the white shirt and cream trousers make one long, light line.",
-  mix:[{n:"Check + white shirt", y:1, pl:"smart walk shrine", top:[T1,WR,"w-white","w-check"], b:"w-cream", s:"w-run", a:XG, why:"The padded jacket is good for the cold evening in Kabukicho, with soft shoes for the longest walking day."},
+ {idea:"Brown checks, a black roll-neck and cream trousers.",
+  pair:"Black tops on both, and Shanelle's brown checks go with Adrian's brown trousers. Her cream trousers are the one light thing, so you both show up at night.",
+  trick:"Tuck the roll-neck in and leave the jacket open, so the black and the cream meet at the waist.",
+  mix:[{n:"Check + black roll-neck", fit:1, pl:"smart walk night", top:[T1,"w-broll","w-check"], b:"w-cream", s:"w-run", a:XG, why:"The padded jacket is good for the cold evening in Kabukicho, with soft shoes for the longest walking day."},
+   {n:"Check + white shirt", y:1, pl:"smart walk shrine", top:[T1,WR,"w-white","w-check"], b:"w-cream", s:"w-run", a:XG, why:"The padded jacket is good for the cold evening in Kabukicho, with soft shoes for the longest walking day."},
    {n:"Coat + blue shirt", pl:"walk", top:[T1,WR,"w-blue","w-coat"], b:"w-black", s:"w-run", a:XG, why:"Here the shirt is the one blue thing. Everything else stays quiet."},
-   {n:"Check + black roll-neck", pl:"walk night", top:[T1,"w-broll","w-check"], b:"w-bjean", s:"w-run", a:XG, why:"A warm one for the night view and Kabukicho."},
    {n:"Fur + white shirt", y:1, pl:"night smart", top:[T1,WR,"w-white","w-fur"], b:"w-bjean", s:"w-cboot", a:XG, why:"The dressiest of the four. This is the longest walking day, so only if the cream boots are comfortable."},
    {n:"Fur over denim jacket", pl:"walk night", top:[T1,"w-broll","w-djk","w-fur"], b:"w-black", s:"w-run", a:XG, why:"A warm one for the night view. The denim is your one blue thing, between the black roll-neck and the dark fur. Take the fur off in the shops."}]},
- {idea:"Cream, black and blue jeans. The black roll-neck goes with his black coat, and with nothing red you both stand out from the gate.",
-  trick:"Tuck the black roll-neck in. The belt marks the waist, so keep everything under it flat.",
-  mix:[{n:"Belted + black roll-neck", y:1, pl:"shrine smart walk", top:[T1,"w-broll","w-belt"], b:"w-bjean", s:"w-run", a:XG, why:"Good for the gate photo in the morning, with soft shoes for Asakusa and Ginza, and smart enough for the farewell dinner."},
+ {idea:"A long coat over pale blue and black. Nothing red, so you both stand out from the gate.",
+  pair:"Two long coats, and the same pale blue the other way round: Adrian's jeans, Shanelle's shirt. He's black on top, she's black below.",
+  trick:"Leave the coat open, so the pale blue shows. It's the colour that ties you together.",
+  mix:[{n:"Coat + blue shirt", fit:1, pl:"shrine smart walk", top:[T1,WR,"w-blue","w-coat"], b:"w-black", s:"w-run", a:XG, why:"Soft shoes for Asakusa and Ginza, and the long coat is smart enough for the farewell dinner. Black trousers don't show street food."},
+   {n:"Belted + black roll-neck", y:1, pl:"shrine smart walk", top:[T1,"w-broll","w-belt"], b:"w-bjean", s:"w-run", a:XG, why:"Good for the gate photo in the morning, with soft shoes for Asakusa and Ginza, and smart enough for the farewell dinner."},
    {n:"Coat + grey cardigan", pl:"shrine smart", top:[T1,WR,"w-grey","w-coat"], b:"w-cream", s:"w-boot", a:XG, why:"Calm greys and cream in front of the red. Warmer than the belted jacket."},
    {n:"Check + brown polo", pl:"shrine smart", top:[T1,"w-polo","w-check"], b:"w-wide", s:"w-boot", a:XG, why:"Brown checks, a dark brown polo and dark trousers. A warm one for a cold morning."}]},
- {idea:"Your long coat next to his short leather jacket, and denim on both of you. Underneath, a light shirt that works in KL.",
-  trick:"Take the roll-neck off before landing. The blue shirt is all you need in KL.",
-  mix:[{n:"Coat + blue shirt", y:1, pl:"plane walk", top:[WR,"w-blue","w-coat"], b:"w-indigo", s:"w-run", a:XF, why:"Soft shoes for the flight. Wearing the coat leaves more room for shopping."},
+ {idea:"The flight outfit again, now with the long coat. Easy layers that come off one by one.",
+  pair:"Grey knits, blue jeans and white T-shirts on both, almost the way you flew in.",
+  trick:"Wear the coat on the plane, so there's more room in the suitcase for shopping.",
+  mix:[{n:"Coat + grey cardigan", fit:1, pl:"plane walk", top:[TW,"w-grey","w-coat"], b:"w-bjean", s:"w-run", a:XF, why:"The softest one for the flight. Take the cardigan off before landing, because the T-shirt is all you need in KL."},
+   {n:"Coat + blue shirt", y:1, pl:"plane walk", top:[WR,"w-blue","w-coat"], b:"w-indigo", s:"w-run", a:XF, why:"Soft shoes for the flight. Wearing the coat leaves more room for shopping."},
    {n:"Fur + blue shirt", pl:"plane", top:[WR,"w-blue","w-fur"], b:"w-bjean", s:"w-boot", a:XF, why:"The fur and the boots are the two bulkiest things you have, so wear them if the suitcase is full."},
-   {n:"Coat over denim jacket", pl:"plane walk", top:["w-white","w-djk","w-coat"], b:"w-black", s:"w-run", a:XF, why:"Three thin layers you can take off one by one. The white shirt is all you need in KL."},
-   {n:"Coat + grey cardigan", y:1, pl:"plane walk", top:[WR,"w-grey","w-coat"], b:"w-bjean", s:"w-run", a:XF, why:"The softest one for the flight. Carry a T-shirt for KL."}]}
+   {n:"Coat over denim jacket", pl:"plane walk", top:["w-white","w-djk","w-coat"], b:"w-black", s:"w-run", a:XF, why:"Three thin layers you can take off one by one. The white shirt is all you need in KL."}]}
 ];
-HER.forEach((h, i) => { LOOKS[i].her = {...h.mix[0], idea: h.idea, trick: h.trick, mix: h.mix}; });
+HER.forEach((h, i) => { LOOKS[i].her = {...h.mix[0], idea: h.idea, trick: h.trick, pair: h.pair, mix: h.mix}; });
 
 // What each person owns. closet: everything that can be swapped in "Mix your own"; add: things that were not in the photos
 const OWN = {
@@ -443,6 +456,10 @@ if (localStorage.getItem("gjo-order") === "16"){ // 28 Dec 2026: the black T-shi
   const s = ofSaved("him"); delete s[3];
   localStorage.setItem("gjo-wear", JSON.stringify(s)); localStorage.setItem("gjo-order", "17");
 }
+if (localStorage.getItem("gjo-order") === "17"){ // 28 Dec 2026: her outfits were matched again to his final ones, so the numbers moved. Her own mixes stay
+  const s = ofSaved("her"); for (const d in s) if (!Array.isArray(s[d])) delete s[d];
+  localStorage.setItem("gjo-wear-her", JSON.stringify(s)); localStorage.setItem("gjo-order", "18");
+}
 function ofO(i, who){
   const L = LOOKS[i][who]; if (!L.mix) return L;
   const s = ofSaved(who)[i]; return ownOk(s, who) ? mixOf(who, ...s, L.a) : L.mix[s] || L.mix[0];
@@ -516,7 +533,7 @@ function drawOutfitCard(d){
     '<span class="ofc-t"><small>What to wear</small><b>' + esc(L.t) + "</b><span>" + (o.heat ? "<strong>" + FIRE[o.heat] + " Heattech top" + (o.heat > 1 ? " + leggings" : "") + "</strong>" : "No Heattech") + "<br>Feels like " + f[0] + " to " + f[1] + " °C</span>" + '<em>' + col.map(c => '<i style="background:' + c[0] + '"></i>').join("") + "</em></span><u>›</u></a>" +
     (adv && adv.a.length ? '<div class="ofc-a">' + esc(adv.a[0]) + "</div>" : "");
 }
-const ofFrom = (m, who) => m.pick ? "Adrian's pick" : m.y > 1 ? (m.y > 2 ? "His photo, new jacket" : who === "him" ? "His photo, new jeans" : "Her photo, new jacket") : m.y ? "From " + OWN[who].his + " photos" : "New mix";
+const ofFrom = (m, who) => m.pick ? "Adrian's pick" : m.fit ? "Best match" : m.y > 1 ? (m.y > 2 ? "His photo, new jacket" : who === "him" ? "His photo, new jeans" : "Her photo, new jacket") : m.y ? "From " + OWN[who].his + " photos" : "New mix";
 // ---- All combinations: every mix on one page, by weather or by place ----
 const ofTabs = () => '<nav class="of-tabs" aria-label="Outfits"><a href="#outfits-' + ofDay + '"' + (ofAll ? "" : ' aria-current="page"') + '>Day by day</a><a href="#outfits-all"' + (ofAll ? ' aria-current="page"' : "") + ">All combinations</a></nav>";
 function drawAll(v){
@@ -587,11 +604,12 @@ function ofFlight(i){
 const FLNAME = id => /thermal/.test(id) ? "Heattech top" : /legs/.test(id) ? "Leggings" : /glove/.test(id) ? "Gloves" : /tee/.test(id) ? "T-shirt" : /socks/.test(id) ? "Socks" : (x => x[0].toUpperCase() + x.slice(1))(OWN[ofWho].short[id] || WEAR[id][0]);
 function ofPair(i, o){
   const ids = Object.keys(WHO).filter(k => OWN[k]), other = ids.find(k => k !== ofWho); if (!OWN[ofWho] || !other) return "";
-  const p = dress(i, ofO(i, other), other), m = ofMatch(o, ofWho, p, other), L = LOOKS[i][other].mix;
+  const p = dress(i, ofO(i, other), other), m = ofMatch(o, ofWho, p, other), L = LOOKS[i][other].mix, firsts = ofCur() === LOOKS[i][ofWho].mix[0] && ofO(i, other) === L[0]; // the reason is about the two number ones
   const best = L.map((x, k) => [ofMatch(o, ofWho, dress(i, x, other), other), k]).sort((a, b) => b[0].n - a[0].n || a[1] - b[1])[0];
   const col = (k, x) => { const t = mainTop(x, k), j = x.flat ? null : x.top[x.top.length - 1], im = (id, w, c) => '<img class="' + c + '" src="' + pic(id) + '" alt="' + esc(WEAR[id][0]) + '" style="width:' + (WSIZE[id][2] * w).toFixed(0) + '%">';
     return '<button type="button" data-w="' + k + '"><span>' + (j ? im(j, .62, "j") : "") + im(t, .55, "t") + "</span>" + im(x.b, .66, "b") + im(x.s, .95, "s") + "<b>" + WHO[k] + "</b></button>"; };
   return '<h3>Together in photos</h3><div class="of-fam">' + ids.map(k => col(k, k === ofWho ? o : p)).join("") + '</div><div class="of-match' + (m.ok ? "" : " no") + '"><b>' + (m.ok ? "✓ Matched" : "Not matched yet") + "</b>" + (m.ok ? m.c.map(c => '<span><i style="background:' + FAM[c][0] + '"></i>' + c + "</span>").join("") : best[0].ok ? "" : "<span>No shared colour, so this one stands out. Pick number 1 to match.</span>") + "</div>" +
+    (firsts && LOOKS[i].her.pair ? '<p class="of-note">' + esc(LOOKS[i].her.pair) + "</p>" : "") +
     (!m.ok && best[0].ok ? '<button type="button" class="of-wear" data-pair="' + best[1] + '">Match it with ' + WHO[other] + "'s " + esc(L[best[1]].n) + "</button>" : "");
 }
 const ofIsOn = (i, P) => { const s = ofSaved(ofWho)[i]; return ofSel === "own" ? ownOk(s, ofWho) && s.slice(+!i).join() === ofOwn.slice(+!i).join() : ofSel == null || (ownOk(s, ofWho) ? false : (P.mix[s] ? +s : 0) === ofSel); };
