@@ -83,7 +83,7 @@ const LOOKS = [
   col:[["#6b6e73","Ash grey",65],["#e6dfd1","Snow",28],["#2c2928","Black",7]],
   trick:"Trousers should just touch the shoe. No fabric piling up at the ankle.",
   feel:[["09:00","Narita",1],["14:15","Oshino Hakkai",1],["16:00","Lake Yamanaka",-1],["19:00","Gotemba outlets",-2]],
-  tips:["At EXPASA (12:30): put the Heattech top and leggings on underneath, and change into the boots.","The udon shop has tatami seats, so shoes come off. Wear good socks.","Driver: take the thick jacket off before driving and leave it on the back seat."],
+  tips:["At EXPASA (12:30): put the Heattech top and leggings on underneath. Shanelle also changes into the boots.","The udon shop has tatami seats, so shoes come off. Wear good socks.","Driver: take the thick jacket off before driving and leave it on the back seat."],
   dad:{top:["h-thermal","d-navy","d-padded"],b:"h-charcoal",s:"boots-black",a:["gloves-black"]}, mum:{top:["r-thermal","m-oat","m-down"],b:"m-navy",s:"boots-black",a:["gloves-black"]}},
  {t:"Fuji at 8 AM", idea:"The coldest day, so dress like the mountain: snow white on top, ice blue in the middle, navy at the bottom.",
   col:[["#ebe4d6","Snow white",45],["#2f3e5b","Navy denim",40],["#a9bfd2","Ice blue",15]],
@@ -136,7 +136,7 @@ const LOOKS = [
 ];
 
 // ---- Him: his own clothes. Every day: first an outfit from his own photos (y:1), then new mixes of the same pieces.
-// y:2 and y:3 are photo outfits with one piece changed (jeans, jacket). The first one is the pick for the day. pl: the places it suits, see PLACES
+// pick: he chose it himself, so it goes first. y:2 and y:3 are photo outfits with one piece changed (jeans, jacket). The first one is the pick for the day. pl: the places it suits, see PLACES
 const T0 = "h-thermal", TE = "h-tee", XB = ["gloves-black"], XF = [], X0 = []; // accessories: gloves only, and none on the flight days (XF, and X0 for Day 0)
 const HIM = [
  {idea:"T-shirt, soft hoodie and jeans. Comfortable for the flight, and in KL the T-shirt is enough. No jacket.",
@@ -144,18 +144,18 @@ const HIM = [
    {n:"Cardigan + blue jeans", pl:"plane", top:[TE,"a-cardi"], flat:1, b:"a-blue", s:"a-runner", a:X0, why:"The quickest to take on and off, and the collar keeps it tidy at the airport."},
    {n:"Half-zip + black jeans", pl:"plane", top:[TE,"a-half"], flat:1, b:"a-bjean", s:"a-runner", a:X0, why:"The warmest one if you always feel cold on planes."},
    {n:"Henley + black jeans", pl:"plane", top:[TE,"a-henley"], flat:1, b:"a-bjean", s:"a-runner", a:X0, why:"Open buttons over the white T-shirt. The lightest of the four."}]},
- // Day 1 is always the Day 0 outfit with the same number, plus the jacket, Heattech, gloves and boots
- {idea:"The same clothes as the flight. Just add the black leather jacket, the thin vest, the Heattech and the boots.",
+ // Day 1 is always the Day 0 outfit with the same number, plus the jacket, vest, Heattech and gloves (he keeps the white shoes on)
+ {idea:"The same clothes as the flight. Just add the black leather jacket, the thin vest and the Heattech. The white shoes stay on.",
   trick:"Pull the hood out over the leather collar. It keeps your neck warm by the lake, and the grey breaks up the black.",
-  mix:[{n:"Leather + hoodie", pl:"snow", top:[TE,"a-hood","a-vest","a-leather"], b:"a-blue", s:"a-boot", a:XB, why:"Leather blocks the wind but isn't warm by itself, so the thin vest goes underneath. Turn the jeans up if there's snow."},
-   {n:"Leather + cardigan", pl:"snow shrine", top:[TE,"a-cardi","a-vest","a-leather"], b:"a-blue", s:"a-boot", a:XB, why:"Lay the cardigan collar flat over the leather one. By the lake, close everything up to the neck."},
-   {n:"Leather + half-zip", pl:"snow sea", top:[TE,"a-half","a-vest","a-leather"], b:"a-bjean", s:"a-boot", a:XB, why:"The warmest of the four. The half-zip closes right up to the chin."},
-   {n:"Leather + henley", pl:"snow", top:[TE,"a-henley","a-vest","a-leather"], b:"a-bjean", s:"a-boot", a:XB, why:"The lightest one, so keep the jacket closed by the lake."}]},
- {idea:"One dark, clean shape against the snow and the red pagoda.",
+  mix:[{n:"Leather + hoodie", pick:1, pl:"snow", top:[TE,"a-hood","a-vest","a-leather"], b:"a-blue", s:"a-runner", a:XB, why:"Leather blocks the wind but isn't warm by itself, so the thin vest goes underneath. Turn the jeans up if there's snow."},
+   {n:"Leather + cardigan", pl:"snow shrine", top:[TE,"a-cardi","a-vest","a-leather"], b:"a-blue", s:"a-runner", a:XB, why:"Lay the cardigan collar flat over the leather one. By the lake, close everything up to the neck."},
+   {n:"Leather + half-zip", pl:"snow sea", top:[TE,"a-half","a-vest","a-leather"], b:"a-bjean", s:"a-runner", a:XB, why:"The warmest of the four. The half-zip closes right up to the chin."},
+   {n:"Leather + henley", pl:"snow", top:[TE,"a-henley","a-vest","a-leather"], b:"a-bjean", s:"a-runner", a:XB, why:"The lightest one, so keep the jacket closed by the lake."}]},
+ {idea:"Dark brown, pale grey and blue. Quiet colours against the snow, so the red pagoda stands out.",
   trick:"Close the jacket and turn the corduroy collar up for the photo. A short jacket with wide jeans makes your legs look longer.",
-  mix:[{n:"Brown + black zip", y:2, pl:"snow shrine", top:[T0,"a-zip","a-vest","a-brown"], b:"a-bjean", s:"a-boot", a:XB, why:"Your photo outfit with the black jeans, which are safer in the snow. The jacket is short, so getting in and out of the car is easy."},
-   {n:"Brown + half-zip", pl:"snow shrine", top:[T0,"a-half","a-vest","a-brown"], b:"a-trouser", s:"a-boot", a:XB, why:"The warmest of the three. Pick this one if the morning is very cold, and keep the trousers off the wet snow."},
-   {n:"Brown + light knit", pl:"snow sea", top:[T0,"a-knit","a-vest","a-brown"], b:"a-blue", s:"a-boot", a:XB, why:"The softest one for a long day in the car. Turn the corduroy collar up, because this neck is open, and turn the jeans up if there's snow."}]},
+  mix:[{n:"Brown + light knit", pick:1, pl:"snow sea", top:[T0,"a-knit","a-vest","a-brown"], b:"a-blue", s:"a-boot", a:XB, why:"Soft and warm for a long day in the car. Turn the corduroy collar up, because this neck is open, and turn the jeans up if there's snow."},
+   {n:"Brown + black zip", y:2, pl:"snow shrine", top:[T0,"a-zip","a-vest","a-brown"], b:"a-bjean", s:"a-boot", a:XB, why:"Your photo outfit with the black jeans, which are safer in the snow. The jacket is short, so getting in and out of the car is easy."},
+   {n:"Brown + half-zip", pl:"snow shrine", top:[T0,"a-half","a-vest","a-brown"], b:"a-trouser", s:"a-boot", a:XB, why:"The warmest of the three. Pick this one if the morning is very cold, and keep the trousers off the wet snow."}]},
  {idea:"Earth brown and denim by the sea. Warm colours look good against grey water.",
   trick:"Leave the cardigan open so the white T-shirt shows. Turn the corduroy collar up on the beach.",
   mix:[{n:"Brown + cardigan", y:2, pl:"sea shrine walk", top:[TE,"a-cardi","a-brown"], b:"a-light", s:"a-runner", a:XB, why:"Your photo outfit with the lightest jeans: dark on top, pale like the sea below. Turn the hems up on the sand."},
@@ -169,9 +169,10 @@ const HIM = [
    {n:"Coat + black zip", pl:"night smart", top:[TE,"a-zip","a-coat"], b:"a-bjean", s:"a-boot", a:XB, why:"Black from head to toe, with one white line down the middle."},
    {n:"Leather + cardigan", pl:"walk night", top:[TE,"a-cardi","a-leather"], b:"a-bjean", s:"a-runner", a:XB, why:"Softer, and the white shoes are kinder on a long walking day."},
    {n:"Leather + henley", pl:"night walk", top:[TE,"a-henley","a-leather"], b:"a-bjean", s:"a-boot", a:XB, why:"The idea of the day in one outfit: all black, with a thin white line at the neck and the waist. It's light, so take the thin vest for the evening."}]},
- {idea:"Black and pale grey next to her cream, white and black. Clean and smart for Ginza.",
-  trick:"Let a finger of grey show under the jacket. Black, then grey, then pale blue: three clear steps.",
-  mix:[{n:"Leather + light knit", y:2, pl:"smart walk", top:[T0,"a-knit","a-leather"], b:"a-light", s:"a-boot", a:XB, why:"Your photo outfit with the lightest jeans. The pale jeans stop the black from looking heavy. Turn the hems up at Tsukiji, because the market floor is wet."},
+ {idea:"Black leather, denim blue and dark brown next to her cream and black. Clean and smart for Ginza.",
+  trick:"Leave the shirt untucked, because it's cropped. Open the top two buttons, so the white T-shirt shows.",
+  mix:[{n:"Leather + denim shirt", pick:1, pl:"smart walk", top:[TE,"a-denim","a-leather"], b:"a-trouser", s:"a-boot", a:XB, why:"Black, blue and dark brown, clean enough for Ginza. It's a light one, so take the thin vest for the early morning at Tsukiji. Keep the trouser hems off the wet market floor."},
+   {n:"Leather + light knit", y:2, pl:"smart walk", top:[T0,"a-knit","a-leather"], b:"a-light", s:"a-boot", a:XB, why:"Your photo outfit with the lightest jeans. The pale jeans stop the black from looking heavy. Turn the hems up at Tsukiji, because the market floor is wet."},
    {n:"Knit over denim shirt", pl:"smart shrine", top:[TE,"a-denim","a-knit","a-coat"], b:"a-trouser", s:"a-boot", a:XB, why:"Only the blue collar shows above the grey knit. Three layers under the long coat, so it's the warmest and smartest one for Ginza."},
    {n:"Brown + light knit", pl:"walk shrine smart", top:[T0,"a-knit","a-brown"], b:"a-trouser", s:"a-runner", a:XB, why:"Smart trousers with white shoes: relaxed and tidy at the same time."},
    {n:"Leather + black jeans", pl:"walk smart", top:[T0,"a-knit","a-leather"], b:"a-bjean", s:"a-runner", a:XB, why:"The safe one for the wet market floor: dark jeans, with white shoes to lift it."}]},
@@ -333,7 +334,8 @@ function mixSay(i, m, who){
   a.push(w >= need ? "Warm enough for this day" + (heat(i, m, who) ? " with the Heattech on." : ", even without Heattech.") : w >= need - 1 ? "A bit light, even with the Heattech. " + (him ? "Add the thin vest underneath." : j === "w-fur" || j === "w-check" ? "Add the white roll-neck or a cardigan underneath." : "The fur or the check jacket is warmer.") : "Too light for this day. Keep it for a mild one.");
   if (him && i < 4 && j === "a-coat") a.push("The long coat is awkward in the car today. The brown jacket is easier.");
   if (him){
-    if (cold && m.s === "a-runner") a.push((i === 1 ? "Oshino Hakkai" : "The pagoda steps") + " can be icy, so change to the boots.");
+    if (i === 2 && m.s === "a-runner") a.push("The pagoda steps can be icy, so change to the boots.");
+    else if (i === 1 && m.s === "a-runner") a.push("Walk slowly at Oshino Hakkai if the ground is icy.");
     else if (cold && m.b === "a-light") a.push("Pale denim marks easily in snow. The black jeans are safer.");
     else if (cold && m.b === "a-blue") a.push("These jeans are long, so turn them up if there's snow.");
     else if (c === "a-denim" && m.b === "a-blue") a.push("Two blues that almost match look like a mistake. The black jeans or brown trousers work better.");
@@ -406,6 +408,10 @@ if (localStorage.getItem("gjo-order") === "9"){ // 28 Dec 2026: the long coat le
   const s = ofSaved("him"), to = {6:[1, 2, 3, 4, 0], 7:[1, 2, 3, 4], 9:[0, 1, 2, ["a-coat","a-half","a-blue","a-runner"]]};
   for (const d in to) if (s[d] != null && !Array.isArray(s[d])) s[d] = to[d][s[d]] ?? 0;
   localStorage.setItem("gjo-wear", JSON.stringify(s)); localStorage.setItem("gjo-order", "10");
+}
+if (localStorage.getItem("gjo-order") === "10"){ // 28 Dec 2026: he picked his outfits for Days 1, 2 and 5
+  const s = ofSaved("him"); delete s[2]; delete s[5]; if (Array.isArray(s[1])) s[1][3] = "a-runner";
+  localStorage.setItem("gjo-wear", JSON.stringify(s)); localStorage.setItem("gjo-order", "11");
 }
 function ofO(i, who){
   const L = LOOKS[i][who]; if (!L.mix) return L;
@@ -480,7 +486,7 @@ function drawOutfitCard(d){
     '<span class="ofc-t"><small>What to wear</small><b>' + esc(L.t) + "</b><span>" + (o.heat ? "<strong>" + FIRE[o.heat] + " Heattech top" + (o.heat > 1 ? " + leggings" : "") + "</strong>" : "No Heattech") + "<br>Feels like " + f[0] + " to " + f[1] + " °C</span>" + '<em>' + col.map(c => '<i style="background:' + c[0] + '"></i>').join("") + "</em></span><u>›</u></a>" +
     (adv && adv.a.length ? '<div class="ofc-a">' + esc(adv.a[0]) + "</div>" : "");
 }
-const ofFrom = (m, who) => m.y > 1 ? (m.y > 2 ? "His photo, new jacket" : who === "him" ? "His photo, new jeans" : "Her photo, new jacket") : m.y ? "From " + OWN[who].his + " photos" : "New mix";
+const ofFrom = (m, who) => m.pick ? "Adrian's pick" : m.y > 1 ? (m.y > 2 ? "His photo, new jacket" : who === "him" ? "His photo, new jeans" : "Her photo, new jacket") : m.y ? "From " + OWN[who].his + " photos" : "New mix";
 // ---- All combinations: every mix on one page, by weather or by place ----
 const ofTabs = () => '<nav class="of-tabs" aria-label="Outfits"><a href="#outfits-' + ofDay + '"' + (ofAll ? "" : ' aria-current="page"') + '>Day by day</a><a href="#outfits-all"' + (ofAll ? ' aria-current="page"' : "") + ">All combinations</a></nav>";
 function drawAll(v){
@@ -543,10 +549,10 @@ function ofMatch(a, wa, b, wb){
 // Days 0 and 1: what you fly in, and the few things that go on top of it
 function ofFlight(i){
   if (i > 1 || !OWN[ofWho]) return "";
-  const r = LOOKS[i][ofWho].mix.indexOf(ofCur()), pick = d => dress(d, d === i ? ofCur() : r >= 0 ? LOOKS[d][ofWho].mix[r] : mixOf(ofWho, d ? (ofWho === "him" ? "a-leather" : "w-check") : ofFour(ofCur())[0], ofFour(ofCur())[1], ofCur().b, d ? (ofWho === "him" ? "a-boot" : "w-boot") : (ofWho === "him" ? "a-runner" : "w-run"), LOOKS[d][ofWho].a), ofWho), fly = pick(0), cold = pick(1);
+  const r = LOOKS[i][ofWho].mix.indexOf(ofCur()), pick = d => dress(d, d === i ? ofCur() : r >= 0 ? LOOKS[d][ofWho].mix[r] : mixOf(ofWho, d ? (ofWho === "him" ? "a-leather" : "w-check") : ofFour(ofCur())[0], ofFour(ofCur())[1], ofCur().b, d ? (ofWho === "him" ? "a-runner" : "w-boot") : (ofWho === "him" ? "a-runner" : "w-run"), LOOKS[d][ofWho].a), ofWho), fly = pick(0), cold = pick(1);
   const row = (t, sub, ids) => '<div><p><b>' + t + "</b><small>" + sub + '</small></p><div class="of-fl">' + ids.map(id => '<span><i><img src="' + pic(id) + '" alt="">' + (isHot(id) ? "<em>🔥</em>" : "") + "</i>" + esc(FLNAME(id)) + "</span>").join("") + "</div></div>";
-  const wear = [...fly.top, fly.b, fly.s], add = [cold.top[cold.top.length - 1], ...cold.top.filter(id => id === "a-vest"), ...cold.top.filter(isHot), ...(cold.legs ? [cold.legs] : []), ...cold.a.filter(id => /glove/.test(id))];
-  return '<h3>From the flight to Day 1</h3><div class="of-hand">' + row("Wear on the flight", "It all stays on for Day 1, except the shoes", wear) + row("+ Hand carry, only this", "Goes on top on Day 1", add) + row("+ Top of the suitcase", "Change before Oshino Hakkai", [cold.s, cold.a[cold.a.length - 1]]) + "</div>";
+  const same = fly.s === cold.s, wear = [...fly.top, fly.b, fly.s], add = [cold.top[cold.top.length - 1], ...cold.top.filter(id => id === "a-vest"), ...cold.top.filter(isHot), ...(cold.legs ? [cold.legs] : []), ...cold.a.filter(id => /glove/.test(id))];
+  return '<h3>From the flight to Day 1</h3><div class="of-hand">' + row("Wear on the flight", same ? "It all stays on for Day 1" : "It all stays on for Day 1, except the shoes", wear) + row("+ Hand carry, only this", "Goes on top on Day 1", add) + (same ? "" : row("+ Top of the suitcase", "Change before Oshino Hakkai", [cold.s, cold.a[cold.a.length - 1]])) + "</div>";
 }
 const FLNAME = id => /thermal/.test(id) ? "Heattech top" : /legs/.test(id) ? "Leggings" : /glove/.test(id) ? "Gloves" : /tee/.test(id) ? "T-shirt" : /socks/.test(id) ? "Socks" : (x => x[0].toUpperCase() + x.slice(1))(OWN[ofWho].short[id] || WEAR[id][0]);
 function ofPair(i, o){
@@ -627,7 +633,7 @@ function ofSave(){
   const s = ofSaved(ofWho); if (ofSel === "own") s[ofDay] = ofOwn.slice(); else if (ofSel) s[ofDay] = ofSel; else delete s[ofDay];
   if (ofDay < 2){ // Day 1 is the flight outfit plus warm things, so both days change together
     const v = s[ofDay], d = 1 - ofDay;
-    if (v == null) delete s[d]; else s[d] = Array.isArray(v) ? [d ? (ofWho === "him" ? "a-leather" : "w-check") : v[0], v[1], v[2], d ? (ofWho === "him" ? "a-boot" : "w-boot") : (ofWho === "him" ? "a-runner" : "w-run")] : v;
+    if (v == null) delete s[d]; else s[d] = Array.isArray(v) ? [d ? (ofWho === "him" ? "a-leather" : "w-check") : v[0], v[1], v[2], d ? (ofWho === "him" ? "a-runner" : "w-boot") : (ofWho === "him" ? "a-runner" : "w-run")] : v;
   }
   localStorage.setItem(wearKey(ofWho), JSON.stringify(s)); drawOutfits(); if (typeof current === "number" && DAYS[current]) drawOutfitCard(DAYS[current]);
 }
