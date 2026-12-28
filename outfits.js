@@ -158,7 +158,7 @@ const HIM = [
    {n:"Brown + half-zip", pl:"snow shrine", top:[T0,"a-half","a-vest","a-brown"], b:"a-trouser", s:"a-boot", a:XB, why:"The warmest of the three. Pick this one if the morning is very cold, and keep the trousers off the wet snow."}]},
  {idea:"Earth brown and denim by the sea. Warm colours look good against grey water.",
   trick:"Leave the cardigan open and undo the top two buttons of the henley. Turn the corduroy collar up on the beach.",
-  mix:[{n:"Cardigan over henley", pick:1, pl:"sea shrine walk", top:["a-henley","a-cardi","a-brown"], b:"a-light", s:"a-runner", a:XB, why:"Black, dark grey and brown on top, and pale like the sea below. Turn the hems up on the sand."},
+  mix:[{n:"Cardigan over henley", pick:1, pl:"sea shrine walk", top:["a-henley","a-cardi","a-brown"], b:"a-light", s:"a-boot", a:XB, why:"The black boots repeat the black henley, so it stays at four colours. They're also better than white shoes on wet sand. Turn the hems up on the beach."},
    {n:"Brown + cardigan", y:2, pl:"sea shrine walk", top:[TE,"a-cardi","a-brown"], b:"a-light", s:"a-runner", a:XB, why:"Your photo outfit with the lightest jeans: dark on top, pale like the sea below. Turn the hems up on the sand."},
    {n:"Brown + denim shirt", pl:"sea walk", top:[TE,"a-denim","a-brown"], b:"a-bjean", s:"a-runner", a:XB, why:"She wears her denim jacket as the middle layer today, so this is the matching one. Leave the top buttons open over the white T-shirt."},
    {n:"Brown + polo", pl:"sea shrine", top:[T0,"a-polo","a-brown"], b:"a-blue", s:"a-boot", a:XB, why:"Taupe, dark brown and washed blue. Add the thin vest if it's windy."},
