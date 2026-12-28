@@ -46,7 +46,7 @@ const WEAR = {
   "w-boot":["Dark brown ankle boots","Square toe, low heel","Shoes"],
   "w-glove":["Beige gloves","For the lakes, the beach and the evenings","Extras"],
   "w-cboot":["Cream ankle boots","Square toe. For dry days only","Shoes"],
-  "h-btee":["Black T-shirt","The underlayer for the all-black day","Tops"],
+  "h-btee":["Black T-shirt","The underlayer when white is one colour too many","Tops"],
   "h-vthermal":["V-neck Heattech top (beige)","Stays hidden when the henley is open","Base layer"],
   "h-tee":["White T-shirt","The normal underlayer. Thick cotton looks best","Tops"],
   "h-thermal":["Extra Warm Heattech top","Goes on first, against the skin","Base layer"],
@@ -159,8 +159,8 @@ const HIM = [
    {n:"Brown + light knit", pl:"snow sea", top:[T0,"a-knit","a-vest","a-brown"], b:"a-blue", s:"a-boot", a:XB, why:"Soft and warm for a long day in the car. Turn the corduroy collar up, because this neck is open, and turn the jeans up if there's snow."},
    {n:"Brown + half-zip", pl:"snow shrine", top:[T0,"a-half","a-vest","a-brown"], b:"a-trouser", s:"a-boot", a:XB, why:"The warmest of the three. Pick this one if the morning is very cold, and keep the trousers off the wet snow."}]},
  {idea:"Earth brown and denim by the sea. Warm colours look good against grey water.",
-  trick:"Leave the cardigan open and undo the top two buttons of the henley. Turn the corduroy collar up on the beach.",
-  mix:[{n:"Cardigan over henley", pick:1, pl:"sea shrine walk", top:["a-henley","a-cardi","a-brown"], b:"a-light", s:"a-boot", a:XB, why:"The black boots repeat the black henley, so it stays at four colours. They're also better than white shoes on wet sand. Turn the hems up on the beach."},
+  trick:"Leave the top two buttons of the cardigan open, so the black T-shirt shows at the neck. Turn the corduroy collar up on the beach.",
+  mix:[{n:"Cardigan + black tee", pick:1, pl:"sea shrine walk", top:["h-btee","a-cardi","a-brown"], b:"a-light", s:"a-boot", a:XB, why:"The black boots repeat the black T-shirt, so it stays at four colours. They're also better than white shoes on wet sand. Turn the hems up on the beach."},
    {n:"Brown + cardigan", y:2, pl:"sea shrine walk", top:[TE,"a-cardi","a-brown"], b:"a-light", s:"a-runner", a:XB, why:"Your photo outfit with the lightest jeans: dark on top, pale like the sea below. Turn the hems up on the sand."},
    {n:"Brown + denim shirt", pl:"sea walk", top:[TE,"a-denim","a-brown"], b:"a-bjean", s:"a-runner", a:XB, why:"She wears her denim jacket as the middle layer today, so this is the matching one. Leave the top buttons open over the white T-shirt."},
    {n:"Brown + polo", pl:"sea shrine", top:[T0,"a-polo","a-brown"], b:"a-blue", s:"a-boot", a:XB, why:"Taupe, dark brown and washed blue. Add the thin vest if it's windy."},
@@ -302,7 +302,7 @@ const mainTop = (o, who) => o.top.slice().reverse().find(id => OWN[who].closet.T
 const warmth = (m, who) => { const W = OWN[who].warm, top = mainTop(m, who); return (m.flat ? 0 : W[m.top[m.top.length - 1]]) + W[top] + (m.top.includes("a-vest") ? 1 : 0) + (top !== "a-denim" && m.top.includes("a-denim") ? 1 : 0) + (top !== "a-henley" && m.top.includes("a-henley") ? .5 : 0) + (top === "a-zip" && m.top.includes("a-knit") ? 1.5 : 0) + (top !== "w-roll" && m.top.includes("w-roll") ? 1 : 0); };
 const ALLMIX = {};
 for (const who in OWN) ALLMIX[who] = LOOKS.flatMap((L, i) => L[who].mix.map((m, k) => {
-  const S = OWN[who].short, top = mainTop(m, who), j = m.flat ? null : m.top[m.top.length - 1], w = warmth(m, who), T = S[top] + (top !== "a-denim" && m.top.includes("a-denim") ? " over denim shirt" : top !== "a-henley" && m.top.includes("a-henley") ? " over henley" : top === "a-zip" && m.top.includes("a-knit") ? " over light knit" : "");
+  const S = OWN[who].short, top = mainTop(m, who), j = m.flat ? null : m.top[m.top.length - 1], w = warmth(m, who), T = S[top] + (top !== "a-denim" && m.top.includes("a-denim") ? " over denim shirt" : top !== "a-henley" && m.top.includes("a-henley") ? " over henley" : top === "a-zip" && m.top.includes("a-knit") ? " over light knit" : m.top.includes("h-btee") ? " over black T-shirt" : "");
   return {i, k, m, name: j ? S[j] + " + " + T : T[0].toUpperCase() + T.slice(1) + " + white T-shirt", sub: S[m.b] + ", " + S[m.s], we: !j ? "plane" : w >= 5 ? "cold" : w > 3.5 ? "city" : "mild", pl: m.pl.split(" ")};
 }));
 // ---- Extra Warm Heattech: 0 = skip it, 1 = top, 2 = top and leggings ----
@@ -438,6 +438,10 @@ if (localStorage.getItem("gjo-order") === "14"){ // 28 Dec 2026: the light knit 
 if (localStorage.getItem("gjo-order") === "15"){ // 28 Dec 2026: the henley moves to Day 4 and the half-zip to Day 8
   const s = ofSaved("him"); delete s[4]; delete s[8];
   localStorage.setItem("gjo-wear", JSON.stringify(s)); localStorage.setItem("gjo-order", "16");
+}
+if (localStorage.getItem("gjo-order") === "16"){ // 28 Dec 2026: the black T-shirt replaces the henley on Day 3
+  const s = ofSaved("him"); delete s[3];
+  localStorage.setItem("gjo-wear", JSON.stringify(s)); localStorage.setItem("gjo-order", "17");
 }
 function ofO(i, who){
   const L = LOOKS[i][who]; if (!L.mix) return L;
