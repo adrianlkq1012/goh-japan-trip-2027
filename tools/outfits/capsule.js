@@ -1,7 +1,7 @@
 // id: [garment, options]. Colours are the whole trip's palette, chosen to mix with each other.
 window.CAPSULE={
 // him
-'h-tee':['tee',{col:'#f4f2ed',seed:5}],'h-thermal':['folded',{col:'#45474b',seed:51}],'h-legs':['leggings',{col:'#45474b',seed:53}],
+'h-tee':['tee',{col:'#f4f2ed',seed:5}],'h-btee':['tee',{col:'#29292b',seed:121}],'h-thermal':['folded',{col:'#45474b',seed:51}],'h-legs':['leggings',{col:'#45474b',seed:53}],
 'h-charcoal':['trouser',{col:'#53555a',fab:'melange',pleat:1,seed:41}],
 'boots-black':['boot',{col:'#2c2928',seed:64}],
 
