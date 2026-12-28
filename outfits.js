@@ -152,10 +152,10 @@ const HIM = [
    {n:"Leather + half-zip", pl:"snow sea", top:[TE,"a-half","a-vest","a-leather"], b:"a-bjean", s:"a-boot", a:XB, why:"The warmest of the four. The half-zip closes right up to the chin."},
    {n:"Leather + henley", pl:"snow", top:[TE,"a-henley","a-vest","a-leather"], b:"a-bjean", s:"a-boot", a:XB, why:"The lightest one, so keep the jacket closed by the lake."}]},
  {idea:"One dark, clean shape against the snow and the red pagoda.",
-  trick:"Keep the coat buttoned for the photo too. One long dark line looks best next to the pagoda.",
-  mix:[{n:"Coat + black zip", y:1, pl:"snow smart", top:[T0,"a-zip","a-vest","a-coat"], b:"a-trouser", s:"a-boot", a:XB, why:"Your photo outfit, with the thin vest hidden underneath. Keep the trousers off the wet snow."},
-   {n:"Coat + half-zip", pl:"snow shrine", top:[T0,"a-half","a-vest","a-coat"], b:"a-bjean", s:"a-boot", a:XB, why:"The warmest mix you have. Pick this one if the morning is very cold."},
-   {n:"Brown + light knit", pl:"snow sea", top:[T0,"a-knit","a-vest","a-brown"], b:"a-blue", s:"a-boot", a:XB, why:"A short jacket is easier on the steps and in the car. Turn the corduroy collar up, because this neck is open, and turn the jeans up if there's snow."}]},
+  trick:"Close the jacket and turn the corduroy collar up for the photo. A short jacket with wide jeans makes your legs look longer.",
+  mix:[{n:"Brown + black zip", y:2, pl:"snow shrine", top:[T0,"a-zip","a-vest","a-brown"], b:"a-bjean", s:"a-boot", a:XB, why:"Your photo outfit with the black jeans, which are safer in the snow. The jacket is short, so getting in and out of the car is easy."},
+   {n:"Brown + half-zip", pl:"snow shrine", top:[T0,"a-half","a-vest","a-brown"], b:"a-trouser", s:"a-boot", a:XB, why:"The warmest of the three. Pick this one if the morning is very cold, and keep the trousers off the wet snow."},
+   {n:"Brown + light knit", pl:"snow sea", top:[T0,"a-knit","a-vest","a-brown"], b:"a-blue", s:"a-boot", a:XB, why:"The softest one for a long day in the car. Turn the corduroy collar up, because this neck is open, and turn the jeans up if there's snow."}]},
  {idea:"Earth brown and denim by the sea. Warm colours look good against grey water.",
   trick:"Leave the cardigan open so the white T-shirt shows. Turn the corduroy collar up on the beach.",
   mix:[{n:"Brown + cardigan", y:2, pl:"sea shrine walk", top:[TE,"a-cardi","a-brown"], b:"a-light", s:"a-runner", a:XB, why:"Your photo outfit with the lightest jeans: dark on top, pale like the sea below. Turn the hems up on the sand."},
@@ -180,7 +180,8 @@ const HIM = [
   mix:[{n:"Leather + polo", y:1, pl:"smart", top:[T0,"a-polo","a-leather"], b:"a-trouser", s:"a-boot", a:XB, why:"Black leather over two browns. The polo is light, so take the thin vest for the evening."},
    {n:"Coat + polo", pl:"smart", top:[T0,"a-polo","a-coat"], b:"a-trouser", s:"a-boot", a:XB, why:"Your two smartest pieces together. Warmer too, so pick this one on a cold day."},
    {n:"Coat + light knit", pl:"walk smart", top:[T0,"a-knit","a-coat"], b:"a-blue", s:"a-runner", a:XB, why:"The lightest colours you own under one dark coat, with easy shoes for a day in the shops."},
-   {n:"Henley + brown trousers", pl:"smart", top:[TE,"a-henley","a-coat"], b:"a-trouser", s:"a-boot", a:XB, why:"The long coat over the black henley. Open the top two buttons, so a little white shows between the blacks."}]},
+   {n:"Henley + brown trousers", pl:"smart", top:[TE,"a-henley","a-coat"], b:"a-trouser", s:"a-boot", a:XB, why:"The long coat over the black henley. Open the top two buttons, so a little white shows between the blacks."},
+   {n:"Coat + black zip", y:1, pl:"smart", top:[TE,"a-zip","a-coat"], b:"a-trouser", s:"a-boot", a:XB, why:"Your photo outfit. No driving today, so the long coat is easy to wear."}]},
  {idea:"Black and grey, quiet on purpose. Shinjuku brings the rest of the colour.",
   mix:[{n:"Leather + cardigan", y:1, pl:"walk", top:[TE,"a-cardi","a-leather"], b:"a-blue", s:"a-runner", a:XB, why:"The collar makes it a bit smarter for Isetan in the morning. Take the thin vest for the night."},
    {n:"Leather + hoodie", pl:"walk night", top:[TE,"a-hood","a-leather"], b:"a-bjean", s:"a-runner", a:XB, why:"The one for neon photos: the leather catches the lights."},
@@ -214,7 +215,7 @@ const HER = [
   mix:[{n:"Check + brown polo", y:1, pl:"snow", top:[TW,"w-polo","w-check"], b:"w-bjean", s:"w-boot", a:XG, why:"Your photo outfit, with boots because Oshino Hakkai can be icy. Turn the jeans up if there's snow."},
    {n:"Check + grey cardigan", pl:"snow", top:[TW,"w-grey","w-check"], b:"w-indigo", s:"w-boot", a:XG, why:"Button the cardigan right up by the lake."},
    {n:"Fur + brown shirt", pl:"snow", top:[TW,"w-brown","w-fur"], b:"w-black", s:"w-boot", a:XG, why:"Brown on brown, and very warm. The fur takes the most space in the hand carry."}]},
- {idea:"Your warmest jacket for the coldest morning. Dark brown next to his long black coat, with the snow behind you.",
+ {idea:"Your warmest jacket for the coldest morning. Dark brown fur next to his dark brown jacket, with the snow behind you.",
   trick:"Keep the fur closed on the steps, then open it at the top so the gold buttons show in the photo.",
   mix:[{n:"Fur + grey cardigan", y:1, pl:"snow", top:[T1,"w-grey","w-fur"], b:"w-indigo", s:"w-boot", a:XG, why:"Button the cardigan right up. On a very cold morning, add the white roll-neck underneath."},
    {n:"Fur + white roll-neck", pl:"snow smart", top:[T1,WR,"w-fur"], b:"w-black", s:"w-boot", a:XG, why:"White next to the face is bright in photos, and these trousers stay off the wet steps."},
@@ -329,6 +330,7 @@ function mixSay(i, m, who){
   if (i === 0) return "Fine for the plane. In KL, the T-shirt is enough.";
   if (i === LOOKS.length - 1) return (w >= need ? "Warm enough on the way to the airport." : "A bit light for the morning in Tokyo, but fine on the plane.") + (him ? " Wear a white T-shirt underneath for KL." : neck ? " Keep a T-shirt in the carry-on for KL." : " Take the roll-neck off before landing in KL.");
   a.push(w >= need ? "Warm enough for this day" + (heat(i, m, who) ? " with the Heattech on." : ", even without Heattech.") : w >= need - 1 ? "A bit light, even with the Heattech. " + (him ? "Add the thin vest underneath." : j === "w-fur" || j === "w-check" ? "Add the white roll-neck or a cardigan underneath." : "The fur or the check jacket is warmer.") : "Too light for this day. Keep it for a mild one.");
+  if (him && i < 4 && j === "a-coat") a.push("The long coat is awkward in the car today. The brown jacket is easier.");
   if (him){
     if (cold && m.s === "a-runner") a.push((i === 1 ? "Oshino Hakkai" : "The pagoda steps") + " can be icy, so change to the boots.");
     else if (cold && m.b === "a-light") a.push("Pale denim marks easily in snow. The black jeans are safer.");
@@ -394,6 +396,10 @@ if (localStorage.getItem("gjo-order") === "7"){ // 28 Dec 2026: the heavy leathe
   const s = ofSaved("him"), to = [0, 0, 1, 2], own = (d, from) => { if (Array.isArray(s[d]) && s[d][0] === from) s[d] = ["a-leather", ...s[d].slice(1)]; };
   own(1, "a-brown"); own(9, "a-coat"); if (s[9] != null && !Array.isArray(s[9])) s[9] = to[s[9]] ?? 0;
   localStorage.setItem("gjo-wear", JSON.stringify(s)); localStorage.setItem("gjo-order", "8");
+}
+if (localStorage.getItem("gjo-order") === "8"){ // 28 Dec 2026: no long coat for him on the driving days, so own mixes for Days 2 and 3 get the brown jacket
+  const s = ofSaved("him"); for (const d of [2, 3]) if (Array.isArray(s[d]) && s[d][0] === "a-coat") s[d] = ["a-brown", ...s[d].slice(1)];
+  localStorage.setItem("gjo-wear", JSON.stringify(s)); localStorage.setItem("gjo-order", "9");
 }
 function ofO(i, who){
   const L = LOOKS[i][who]; if (!L.mix) return L;
@@ -566,7 +572,7 @@ let ofPast = [], ofPastAt = "", ofSeen = new Set(), ofPics = {};
 const ofMine = () => ofSel === "own" && ofOwn ? ofOwn : ofFour(ofCur()); // the four pieces on the table now
 const ofBack = () => ofPastAt === ofDay + ofWho ? ofPast : [];
 const ofOther = () => Object.keys(WHO).find(k => OWN[k] && k !== ofWho);
-const OF_BAD = /feel tight|too light|bit light|busy|change to the|marks easily|gets lost|almost match/i;
+const OF_BAD = /feel tight|awkward in the car|too light|bit light|busy|change to the|marks easily|gets lost|almost match/i;
 function ofMixer(i, r, o, say){
   const on = ofIsOn(i, LOOKS[i][ofWho]), four = ofFour(r), txt = mixSay(i, r, ofWho), w = ofOther(), m = w && ofMatch(o, ofWho, dress(i, ofO(i, w), w), w);
   const tick = (ok, t) => '<span class="' + (ok ? "ok" : "no") + '">' + (ok ? "✓ " : "! ") + t + "</span>", light = /(too|a bit) light/i.exec(txt), warn = OF_BAD.test(txt) && !light;
