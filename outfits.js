@@ -175,17 +175,18 @@ const HIM = [
    {n:"Knit over denim shirt", pl:"smart shrine", top:[TE,"a-denim","a-knit","a-coat"], b:"a-trouser", s:"a-boot", a:XB, why:"Only the blue collar shows above the grey knit. Three layers under the long coat, so it's the warmest and smartest one for Ginza."},
    {n:"Brown + light knit", pl:"walk shrine smart", top:[T0,"a-knit","a-brown"], b:"a-trouser", s:"a-runner", a:XB, why:"Smart trousers with white shoes: relaxed and tidy at the same time."},
    {n:"Leather + black jeans", pl:"walk smart", top:[T0,"a-knit","a-leather"], b:"a-bjean", s:"a-runner", a:XB, why:"The safe one for the wet market floor: dark jeans, with white shoes to lift it."}]},
- {idea:"Taupe and dark brown, to go with her brown checks and cream.",
-  trick:"Button the polo to the top and leave the jacket open. Three colours, no logos, nothing else needed.",
-  mix:[{n:"Leather + polo", y:1, pl:"smart", top:[T0,"a-polo","a-leather"], b:"a-trouser", s:"a-boot", a:XB, why:"Black leather over two browns. The polo is light, so take the thin vest for the evening."},
-   {n:"Coat + polo", pl:"smart", top:[T0,"a-polo","a-coat"], b:"a-trouser", s:"a-boot", a:XB, why:"Your two smartest pieces together. Warmer too, so pick this one on a cold day."},
+ {idea:"Black and dark brown, to go with her brown checks and cream.",
+  trick:"Leave the coat open and the zip halfway down, so a little white T-shirt shows. Three colours, no logos, nothing else needed.",
+  mix:[{n:"Coat + black zip", y:1, pl:"smart", top:[TE,"a-zip","a-coat"], b:"a-trouser", s:"a-boot", a:XB, why:"Your photo outfit, and warm enough for the queue outside. No driving today, so the long coat is easy. Hang it away from the table at the sukiyaki dinner, because wool holds the smell."},
+   {n:"Leather + polo", y:1, pl:"smart", top:[T0,"a-polo","a-leather"], b:"a-trouser", s:"a-boot", a:XB, why:"Black leather over two browns. The polo is light, so take the thin vest for the evening."},
+   {n:"Coat + polo", pl:"smart", top:[T0,"a-polo","a-coat"], b:"a-trouser", s:"a-boot", a:XB, why:"Your two smartest pieces together. Button the polo right to the top."},
    {n:"Coat + light knit", pl:"walk smart", top:[T0,"a-knit","a-coat"], b:"a-blue", s:"a-runner", a:XB, why:"The lightest colours you own under one dark coat, with easy shoes for a day in the shops."},
-   {n:"Henley + brown trousers", pl:"smart", top:[TE,"a-henley","a-coat"], b:"a-trouser", s:"a-boot", a:XB, why:"The long coat over the black henley. Open the top two buttons, so a little white shows between the blacks."},
-   {n:"Coat + black zip", y:1, pl:"smart", top:[TE,"a-zip","a-coat"], b:"a-trouser", s:"a-boot", a:XB, why:"Your photo outfit. No driving today, so the long coat is easy to wear."}]},
- {idea:"Black and grey, quiet on purpose. Shinjuku brings the rest of the colour.",
-  mix:[{n:"Leather + cardigan", y:1, pl:"walk", top:[TE,"a-cardi","a-leather"], b:"a-blue", s:"a-runner", a:XB, why:"The collar makes it a bit smarter for Isetan in the morning. Take the thin vest for the night."},
+   {n:"Henley + brown trousers", pl:"smart", top:[TE,"a-henley","a-coat"], b:"a-trouser", s:"a-boot", a:XB, why:"The long coat over the black henley. Open the top two buttons, so a little white shows between the blacks."}]},
+ {idea:"A long black coat and blue jeans, quiet on purpose. Shinjuku brings the rest of the colour.",
+  mix:[{n:"Coat + half-zip", y:1, pl:"walk night", top:[T0,"a-half","a-coat"], b:"a-blue", s:"a-runner", a:XB, why:"Your photo outfit. The warmest one for the cold evening, with soft shoes for the longest walking day."},
+   {n:"Leather + cardigan", y:1, pl:"walk", top:[TE,"a-cardi","a-leather"], b:"a-blue", s:"a-runner", a:XB, why:"The collar makes it a bit smarter for Isetan in the morning. Take the thin vest for the night."},
    {n:"Leather + hoodie", pl:"walk night", top:[TE,"a-hood","a-leather"], b:"a-bjean", s:"a-runner", a:XB, why:"The one for neon photos: the leather catches the lights."},
-   {n:"Coat + denim shirt", pl:"walk night", top:[TE,"a-denim","a-coat"], b:"a-bjean", s:"a-runner", a:XB, why:"The warmest of the four. The shirt is your one blue thing, between the white T-shirt and the long black coat."},
+   {n:"Coat + denim shirt", pl:"walk night", top:[TE,"a-denim","a-coat"], b:"a-bjean", s:"a-runner", a:XB, why:"A warm one for the evening. The shirt is your one blue thing, between the white T-shirt and the long black coat."},
    {n:"Leather + henley", pl:"walk night", top:[TE,"a-henley","a-leather"], b:"a-light", s:"a-runner", a:XB, why:"All black on top and the lightest jeans below, so you stand out under the signs. It's light, so take the thin vest for the night."}]},
  {idea:"Quiet browns and black. The gate is already bright red, so calm colours look best in front of it.",
   trick:"Keep the jacket open so the lighter polo shows. It stops the browns from blending into one.",
@@ -197,7 +198,7 @@ const HIM = [
   mix:[{n:"Leather + half-zip", y:3, pl:"plane walk", top:[TE,"a-half","a-leather"], b:"a-blue", s:"a-runner", a:XF, why:"Your photo outfit with the leather jacket. Soft shoes for the flight. The boots and the long coat go in the suitcase."},
    {n:"Leather + hoodie", pl:"plane", top:[TE,"a-hood","a-leather"], b:"a-bjean", s:"a-boot", a:XF, why:"The hood makes a good pillow on the flight, and wearing the boots frees more space in the suitcase."},
    {n:"Leather + denim shirt", pl:"plane walk", top:[TE,"a-denim","a-leather"], b:"a-bjean", s:"a-runner", a:XF, why:"The easy one, and the shirt works open over the T-shirt in KL."},
-   {n:"Coat + half-zip", y:1, pl:"plane walk", top:[TE,"a-half","a-coat"], b:"a-blue", s:"a-runner", a:XF, why:"Only if the long coat turns out heavier than the leather jacket, or the suitcase won't close. The coat takes more space."}]}
+   {n:"Coat + hoodie", pl:"plane walk", top:[TE,"a-hood","a-coat"], b:"a-blue", s:"a-runner", a:XF, why:"Only if the long coat turns out heavier than the leather jacket, or the suitcase won't close. The coat takes more space."}]}
 ];
 HIM.forEach((h, i) => { LOOKS[i].him = {...h.mix[0], idea: h.idea, trick: h.trick, mix: h.mix}; });
 
@@ -400,6 +401,11 @@ if (localStorage.getItem("gjo-order") === "7"){ // 28 Dec 2026: the heavy leathe
 if (localStorage.getItem("gjo-order") === "8"){ // 28 Dec 2026: no long coat for him on the driving days, so own mixes for Days 2 and 3 get the brown jacket
   const s = ofSaved("him"); for (const d of [2, 3]) if (Array.isArray(s[d]) && s[d][0] === "a-coat") s[d] = ["a-brown", ...s[d].slice(1)];
   localStorage.setItem("gjo-wear", JSON.stringify(s)); localStorage.setItem("gjo-order", "9");
+}
+if (localStorage.getItem("gjo-order") === "9"){ // 28 Dec 2026: the long coat leads Days 6 and 7, so the numbers of the other mixes moved
+  const s = ofSaved("him"), to = {6:[1, 2, 3, 4, 0], 7:[1, 2, 3, 4], 9:[0, 1, 2, ["a-coat","a-half","a-blue","a-runner"]]};
+  for (const d in to) if (s[d] != null && !Array.isArray(s[d])) s[d] = to[d][s[d]] ?? 0;
+  localStorage.setItem("gjo-wear", JSON.stringify(s)); localStorage.setItem("gjo-order", "10");
 }
 function ofO(i, who){
   const L = LOOKS[i][who]; if (!L.mix) return L;
