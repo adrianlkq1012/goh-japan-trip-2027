@@ -28,7 +28,7 @@ const WEAR = {
   "w-fur":["Dark brown fur jacket","Short, with a big soft collar. The warmest one","Jackets"],
   "w-belt":["Cream belted jacket","Tied at the waist, with a flared hem","Jackets"],
   "w-tweed":["Black tweed jacket","No collar, gold buttons. A light one, for days indoors","Jackets"],
-  "w-djk":["Denim jacket","Short, black corduroy collar, two pockets. On its own, or zipped up under the long coat","Jackets"],
+  "w-djk":["Denim jacket","Thin and short, with a black corduroy collar. The middle layer: over a roll-neck or shirt, and under the long coat, the check jacket or the fur","Tops"],
   "w-roll":["White roll-neck","The normal underlayer, thin enough for every shirt and cardigan","Tops"],
   "w-broll":["Black roll-neck","Ribbed. Worn on its own under a jacket","Tops"],
   "w-grey":["Dark grey cardigan","Round neck, small gold buttons. Buttoned up, it works as a sweater","Tops"],
@@ -159,7 +159,7 @@ const HIM = [
  {idea:"Earth brown and denim by the sea. Warm colours look good against grey water.",
   trick:"Leave the cardigan open so the white T-shirt shows. Turn the corduroy collar up on the beach.",
   mix:[{n:"Brown + cardigan", y:2, pl:"sea shrine walk", top:[TE,"a-cardi","a-brown"], b:"a-light", s:"a-runner", a:XB, why:"Your photo outfit with the lightest jeans: dark on top, pale like the sea below. Turn the hems up on the sand."},
-   {n:"Brown + denim shirt", pl:"sea walk", top:[TE,"a-denim","a-brown"], b:"a-bjean", s:"a-runner", a:XB, why:"She wears her denim jacket today, so you both have denim on top. Leave the top buttons open over the white T-shirt."},
+   {n:"Brown + denim shirt", pl:"sea walk", top:[TE,"a-denim","a-brown"], b:"a-bjean", s:"a-runner", a:XB, why:"She wears her denim jacket as the middle layer today, so this is the matching one. Leave the top buttons open over the white T-shirt."},
    {n:"Brown + polo", pl:"sea shrine", top:[T0,"a-polo","a-brown"], b:"a-blue", s:"a-boot", a:XB, why:"Taupe, dark brown and washed blue. Add the thin vest if it's windy."},
    {n:"Brown + henley", pl:"sea walk", top:[TE,"a-henley","a-brown"], b:"a-blue", s:"a-boot", a:XB, why:"The brown jacket is longer than the henley, so the white shows at the neck and just above the jeans."}]},
  {idea:"All black for the first day in Tokyo, in different fabrics: leather or wool, soft knit and faded denim.",
@@ -220,8 +220,8 @@ const HER = [
    {n:"Check + red cardigan", pl:"snow sea", top:[T1,WR,"w-red","w-check"], b:"w-indigo", s:"w-boot", a:XG, why:"A little red at the neck, to go with the pagoda behind you."}]},
  {idea:"Taupe, denim and cream by the sea. He's in brown, so you both stay in the same warm colours.",
   trick:"Leave the coat open and zip the denim jacket halfway, so the black corduroy collar and the white roll-neck both show.",
-  mix:[{n:"Coat over denim jacket", y:2, pl:"sea shrine walk", top:[T1,WR,"w-djk","w-coat"], b:"w-cream", s:"w-run", a:XG, why:"Your photo outfit, with the denim jacket in place of the shirt. Two jackets keep the sea wind out. In the car and at lunch, take the coat off. Keep the cream trousers off the wet sand."},
-   {n:"Denim jacket + grey cardigan", pl:"sea walk", top:[T1,WR,"w-grey","w-djk"], b:"w-black", s:"w-run", a:XG, why:"Easier to move in on the Enoshima stairs. Sand and spray don't show on black trousers."},
+  mix:[{n:"Coat over denim jacket", y:2, pl:"sea shrine walk", top:[T1,WR,"w-djk","w-coat"], b:"w-cream", s:"w-run", a:XG, why:"Your photo outfit, with the denim jacket in place of the shirt. It keeps the sea wind out under the coat. In the car and at lunch, take the coat off. Keep the cream trousers off the wet sand."},
+   {n:"Check over denim jacket", pl:"sea walk", top:[T1,WR,"w-djk","w-check"], b:"w-black", s:"w-run", a:XG, why:"The warmer one for a windy day. Fold one corduroy collar down flat, so the two don't fight. Sand and spray don't show on black trousers."},
    {n:"Coat + blue shirt", pl:"sea shrine", top:[T1,WR,"w-blue","w-coat"], b:"w-cream", s:"w-run", a:XG, why:"Pale blue and cream, the lightest colours of the trip. For a sunny day without much wind."}]},
  {idea:"Grey and black next to his all black. Your coat is the lighter one, so you stand out at night.",
   trick:"Keep the coat open. The small gold buttons are the only shine you need.",
@@ -246,7 +246,7 @@ const HER = [
    {n:"Coat + blue shirt", pl:"walk", top:[T1,WR,"w-blue","w-coat"], b:"w-black", s:"w-run", a:XG, why:"Here the shirt is the one blue thing. Everything else stays quiet."},
    {n:"Check + black roll-neck", pl:"walk night", top:[T1,"w-broll","w-check"], b:"w-bjean", s:"w-run", a:XG, why:"A warm one for the night view and Kabukicho."},
    {n:"Fur + white shirt", y:1, pl:"night smart", top:[T1,WR,"w-white","w-fur"], b:"w-bjean", s:"w-cboot", a:XG, why:"The dressiest of the four. This is the longest walking day, so only if the cream boots are comfortable."},
-   {n:"Denim jacket + black roll-neck", pl:"walk night", top:[T1,"w-broll","w-djk"], b:"w-black", s:"w-run", a:XG, why:"All black, with the jacket as your one blue thing. It's light for the evening, so save it for a mild day."}]},
+   {n:"Fur over denim jacket", pl:"walk night", top:[T1,"w-broll","w-djk","w-fur"], b:"w-black", s:"w-run", a:XG, why:"A warm one for the night view. The denim is your one blue thing, between the black roll-neck and the dark fur. Take the fur off in the shops."}]},
  {idea:"Cream and brown next to his browns. Nothing red, so you both stand out from the red gate.",
   trick:"Leave the jacket open at the neck, so the brown collar and the white roll-neck both show.",
   mix:[{n:"Belted + brown shirt", y:1, pl:"shrine smart", top:[T1,WR,"w-brown","w-belt"], b:"w-bjean", s:"w-boot", a:XG, why:"Good for the gate photo in the morning and smart enough for the farewell dinner."},
@@ -256,7 +256,7 @@ const HER = [
   trick:"Take the roll-neck off before landing. The blue shirt is all you need in KL.",
   mix:[{n:"Coat + blue shirt", y:1, pl:"plane walk", top:[WR,"w-blue","w-coat"], b:"w-indigo", s:"w-run", a:XF, why:"Soft shoes for the flight. Wearing the coat leaves more room for shopping."},
    {n:"Fur + blue shirt", pl:"plane", top:[WR,"w-blue","w-fur"], b:"w-bjean", s:"w-boot", a:XF, why:"The fur and the boots are the two bulkiest things you have, so wear them if the suitcase is full."},
-   {n:"Denim jacket + white shirt", pl:"plane walk", top:[WR,"w-white","w-djk"], b:"w-black", s:"w-run", a:XF, why:"The easy one: the white shirt works on its own in KL. Pack the long coat if there's space in the suitcase."},
+   {n:"Coat over denim jacket", pl:"plane walk", top:["w-white","w-djk","w-coat"], b:"w-black", s:"w-run", a:XF, why:"Three thin layers you can take off one by one. The white shirt is all you need in KL."},
    {n:"Coat + grey cardigan", y:1, pl:"plane walk", top:[WR,"w-grey","w-coat"], b:"w-bjean", s:"w-run", a:XF, why:"The softest one for the flight. Carry a T-shirt for KL."}]}
 ];
 HER.forEach((h, i) => { LOOKS[i].her = {...h.mix[0], idea: h.idea, trick: h.trick, mix: h.mix}; });
@@ -269,10 +269,10 @@ const OWN = {
     short:{"a-coat":"Coat","a-brown":"Brown jacket","a-leather":"Leather jacket","a-half":"half-zip","a-hood":"hoodie","a-knit":"light knit","a-cardi":"cardigan","a-polo":"polo","a-zip":"black zip","a-henley":"henley","a-denim":"denim shirt","a-blue":"Blue jeans","a-light":"Light jeans","a-bjean":"Black jeans","a-trouser":"Brown trousers","a-boot":"boots","a-runner":"white shoes"},
     prep:["Try the lightest jeans with the white shoes and with the boots. The hem should just touch the shoe, because pale hems get dirty fast.","The washed blue jeans are long over the white shoes. If the back touches the floor, shorten them by 2 to 3 cm.","Check the soles of the black boots. If they're smooth, bring slip-on ice grips for Chureito.","The three jackets have no thick winter padding that we can see, so get the thin down vest before the flight. It fits under all of them.","For the henley, the white T-shirt should be only 2 to 3 cm longer. A thin white line looks planned, a wide one looks untucked."]},
   her: {his:"her", n:22, add:["r-tee"], cold:"wear the fur or the check jacket, and gloves", mild:"one layer less is fine",
-    closet:{Jacket:["w-coat","w-check","w-fur","w-belt","w-tweed","w-djk"], Top:["w-grey","w-red","w-polo","w-brown","w-white","w-blue","w-roll","w-broll"], Bottom:["w-bjean","w-indigo","w-black","w-wide","w-cream"], Shoes:["w-run","w-boot","w-cboot"]},
-    warm:{"w-coat":2,"w-check":3,"w-fur":3.5,"w-belt":1.5,"w-tweed":1,"w-djk":1.5,"w-grey":1.5,"w-red":1.5,"w-polo":1.5,"w-brown":1,"w-white":.5,"w-blue":.5,"w-roll":1.5,"w-broll":1.5},
-    short:{"w-coat":"Long coat","w-check":"Check jacket","w-fur":"Fur jacket","w-belt":"Belted jacket","w-tweed":"Tweed jacket","w-djk":"Denim jacket","w-grey":"grey cardigan","w-red":"red cardigan","w-polo":"brown polo","w-brown":"brown shirt","w-white":"white shirt","w-blue":"blue shirt","w-roll":"white roll-neck","w-broll":"black roll-neck","w-bjean":"Blue jeans","w-indigo":"Dark indigo jeans","w-black":"Black trousers","w-wide":"Wide black trousers","w-cream":"Cream trousers","w-run":"beige running shoes","w-boot":"brown boots","w-cboot":"cream boots"},
-    prep:["Take the shop tags off the long coat and the check jacket.","Wash the dark indigo jeans once or twice. New indigo can rub off on beige shoes and light car seats.","Check the soles of the brown boots. If they're smooth, bring slip-on ice grips for Chureito.","The coat, the belted jacket, the tweed jacket and the denim jacket look light, so wear the Heattech under them every day.","The white roll-neck is in almost every outfit. Bring two, or plan to wash it at the hotel."]}
+    closet:{Jacket:["w-coat","w-check","w-fur","w-belt","w-tweed"], Top:["w-grey","w-red","w-polo","w-brown","w-djk","w-white","w-blue","w-roll","w-broll"], Bottom:["w-bjean","w-indigo","w-black","w-wide","w-cream"], Shoes:["w-run","w-boot","w-cboot"]},
+    warm:{"w-coat":2,"w-check":3,"w-fur":3.5,"w-belt":1.5,"w-tweed":1,"w-grey":1.5,"w-red":1.5,"w-polo":1.5,"w-brown":1,"w-djk":1,"w-white":.5,"w-blue":.5,"w-roll":1.5,"w-broll":1.5},
+    short:{"w-coat":"Long coat","w-check":"Check jacket","w-fur":"Fur jacket","w-belt":"Belted jacket","w-tweed":"Tweed jacket","w-djk":"denim jacket","w-grey":"grey cardigan","w-red":"red cardigan","w-polo":"brown polo","w-brown":"brown shirt","w-white":"white shirt","w-blue":"blue shirt","w-roll":"white roll-neck","w-broll":"black roll-neck","w-bjean":"Blue jeans","w-indigo":"Dark indigo jeans","w-black":"Black trousers","w-wide":"Wide black trousers","w-cream":"Cream trousers","w-run":"beige running shoes","w-boot":"brown boots","w-cboot":"cream boots"},
+    prep:["Take the shop tags off the long coat and the check jacket.","Wash the dark indigo jeans once or twice. New indigo can rub off on beige shoes and light car seats.","Check the soles of the brown boots. If they're smooth, bring slip-on ice grips for Chureito.","The coat, the belted jacket and the tweed jacket look light, so wear the Heattech under them every day.","The white roll-neck is in almost every outfit. Bring two, or plan to wash it at the hotel."]}
 };
 // All combinations: [heading, what it's for]. Weather comes from how warm the clothes are, places are chosen by hand (day-mix: places)
 const WEATHER = {
@@ -290,12 +290,10 @@ const PLACES = {
   plane:["Flights","KL to Narita and back. Something light underneath for KL.","Flights"]};
 // The piece people see under the jacket: the outermost top that is not a vest
 const mainTop = (o, who) => o.top.slice().reverse().find(id => OWN[who].closet.Top.includes(id));
-// ...unless the denim jacket is worn under the coat: then that is the piece people see
-const showTop = (o, who) => o.top.slice(0, -1).includes("w-djk") ? "w-djk" : mainTop(o, who);
-const warmth = (m, who) => { const W = OWN[who].warm, top = showTop(m, who); return (m.flat ? 0 : W[m.top[m.top.length - 1]]) + W[top] + (m.top.includes("a-vest") ? 1 : 0) + (top !== "a-denim" && m.top.includes("a-denim") ? 1 : 0) + (top !== "w-roll" && m.top.includes("w-roll") ? 1 : 0); };
+const warmth = (m, who) => { const W = OWN[who].warm, top = mainTop(m, who); return (m.flat ? 0 : W[m.top[m.top.length - 1]]) + W[top] + (m.top.includes("a-vest") ? 1 : 0) + (top !== "a-denim" && m.top.includes("a-denim") ? 1 : 0) + (top !== "w-roll" && m.top.includes("w-roll") ? 1 : 0); };
 const ALLMIX = {};
 for (const who in OWN) ALLMIX[who] = LOOKS.flatMap((L, i) => L[who].mix.map((m, k) => {
-  const S = OWN[who].short, top = showTop(m, who), j = m.flat ? null : m.top[m.top.length - 1], w = warmth(m, who), T = (top === "w-djk" ? "denim jacket" : S[top]) + (top !== "a-denim" && m.top.includes("a-denim") ? " over denim shirt" : "");
+  const S = OWN[who].short, top = mainTop(m, who), j = m.flat ? null : m.top[m.top.length - 1], w = warmth(m, who), T = S[top] + (top !== "a-denim" && m.top.includes("a-denim") ? " over denim shirt" : "");
   return {i, k, m, name: j ? S[j] + " + " + T : T[0].toUpperCase() + T.slice(1) + " + white T-shirt", sub: S[m.b] + ", " + S[m.s], we: !j ? "plane" : w >= 5 ? "cold" : w > 3.5 ? "city" : "mild", pl: m.pl.split(" ")};
 }));
 // ---- Extra Warm Heattech: 0 = skip it, 1 = top, 2 = top and leggings ----
@@ -347,7 +345,8 @@ function mixSay(i, m, who){
     else if (cold && m.b === "w-cream") a.push("Cream marks easily in snow. The dark jeans or black trousers are safer.");
     else if (cold && /bjean|wide/.test(m.b)) a.push("This pair is long, so turn the hems up if there's snow.");
     else if (i === 8 && c === "w-red") a.push("Red gets lost in front of the red gate. Any other top works better today.");
-    else if (j === "w-djk" && /bjean|indigo/.test(m.b)) a.push("Two blue denims that almost match look like a mistake. Cream or black trousers work better.");
+    else if (c === "w-djk" && (j === "w-belt" || j === "w-tweed")) a.push("Both are short jackets, so together they can feel tight. The long coat, the check jacket or the fur has more room.");
+    else if (c === "w-djk" && /bjean|indigo/.test(m.b)) a.push("Two blue denims that almost match look like a mistake. Cream or black trousers work better.");
     else if (i === 5 && /bjean|wide/.test(m.b)) a.push("Turn the hems up at Tsukiji, because the market floor is wet.");
     else if (m.b === "w-indigo" && m.s !== "w-boot") a.push("Wash the dark jeans once first. New indigo can rub off on light shoes.");
   }
@@ -385,6 +384,10 @@ if (localStorage.getItem("gjo-order") === "4"){ // 28 Dec 2026: the washed black
 if (localStorage.getItem("gjo-order") === "5"){ // 28 Dec 2026: her denim shirt became a denim jacket. Own mixes with the shirt get the light blue one
   const s = ofSaved("her"); for (const d in s) if (Array.isArray(s[d])) s[d] = s[d].map(x => x === "w-denim" ? "w-blue" : x);
   localStorage.setItem("gjo-wear-her", JSON.stringify(s)); localStorage.setItem("gjo-order", "6");
+}
+if (localStorage.getItem("gjo-order") === "6"){ // 28 Dec 2026: her denim jacket is a middle layer, so own mixes that had it on the outside get the long coat over it
+  const s = ofSaved("her"); for (const d in s) if (Array.isArray(s[d]) && s[d][0] === "w-djk") s[d] = ["w-coat", "w-djk", ...s[d].slice(2)];
+  localStorage.setItem("gjo-wear-her", JSON.stringify(s)); localStorage.setItem("gjo-order", "7");
 }
 function ofO(i, who){
   const L = LOOKS[i][who]; if (!L.mix) return L;
@@ -510,12 +513,12 @@ const ofAdd = id => OWN[ofWho]?.add.includes(id) ? '<em class="of-add">To add</e
 const OWNCOL = {"a-coat":["#262629","Black"],"a-brown":["#40312b","Dark brown"],"a-leather":["#28282b","Black"],"a-half":["#23252f","Ink"],"a-hood":["#c3c5c7","Light grey"],"a-knit":["#c9c9c8","Light grey"],"a-cardi":["#5c5e63","Dark grey"],"a-polo":["#a78d74","Taupe"],"a-zip":["#29292c","Black"],"a-henley":["#262628","Black"],"a-denim":["#608ab5","Denim blue"],"a-light":["#a9c2d4","Icy blue"],"a-blue":["#4f7394","Washed blue"],"a-bjean":["#2b2b2e","Black"],"a-trouser":["#352c29","Dark brown"],
   "w-coat":["#857a6b","Taupe"],"w-check":["#8d7f68","Brown check"],"w-fur":["#33241f","Dark brown"],"w-belt":["#dccdb3","Cream"],"w-tweed":["#232325","Black"],"w-roll":["#eee9e0","White"],"w-broll":["#262628","Black"],"w-grey":["#505255","Dark grey"],"w-red":["#a4141f","Red"],"w-polo":["#3a2a24","Dark brown"],"w-brown":["#3d2a23","Dark brown"],"w-djk":["#303a62","Dark denim"],"w-white":["#f4f3f0","White"],"w-blue":["#8fb3dd","Light blue"],"w-bjean":["#33577d","Blue"],"w-indigo":["#1f293b","Dark indigo"],"w-black":["#232325","Black"],"w-wide":["#2b2a2c","Black"],"w-cream":["#dccfb4","Cream"]};
 const ofOwnCol = (o, who) => { const m = new Map(); // same colour twice becomes one bar
-  [[o.flat ? null : o.top[o.top.length - 1], 45], [o.b, 35], [showTop(o, who), o.flat ? 65 : 20]].forEach(([id, n]) => { if (!id) return; const [c, name] = OWNCOL[id], x = m.get(name); x ? x[2] += n : m.set(name, [c, name, n]); }); return [...m.values()]; };
+  [[o.flat ? null : o.top[o.top.length - 1], 45], [o.b, 35], [mainTop(o, who), o.flat ? 65 : 20]].forEach(([id, n]) => { if (!id) return; const [c, name] = OWNCOL[id], x = m.get(name); x ? x[2] += n : m.set(name, [c, name, n]); }); return [...m.values()]; };
 // ---- Do the two outfits go together? They match when a jacket, top or bottom of one shares a colour with the other's.
 const FAM = {Black:["#28282a",/a-(coat|leather|half|zip|henley|bjean|boot)|w-(tweed|broll|black|wide)/], Grey:["#85878b",/a-(hood|knit|cardi)|w-grey/], Brown:["#4a342b",/a-(brown|trouser)|w-(check|fur|polo|brown|boot)/], "Taupe and cream":["#cbb99b",/a-polo|w-(coat|belt|cream|run|cboot)/], "Denim blue":["#3f5f82",/a-(denim|light|blue)|w-(djk|blue|bjean|indigo)/], White:["#f4f2ed",/h-tee|a-(runner|knit)|w-(roll|white)/]};
 const famOf = id => Object.keys(FAM).filter(k => FAM[k][1].test(id));
 function ofMatch(a, wa, b, wb){
-  const main = (o, w) => new Set([o.flat ? null : o.top[o.top.length - 1], showTop(o, w), o.b].filter(Boolean).flatMap(famOf)), all = o => new Set([...o.top, o.s, o.b].flatMap(famOf));
+  const main = (o, w) => new Set([o.flat ? null : o.top[o.top.length - 1], mainTop(o, w), o.b].filter(Boolean).flatMap(famOf)), all = o => new Set([...o.top, o.s, o.b].flatMap(famOf));
   const A = main(a, wa), B = main(b, wb), AA = all(a), BB = all(b), big = [...A].filter(x => B.has(x)), rest = Object.keys(FAM).filter(x => !big.includes(x) && AA.has(x) && BB.has(x));
   return {ok: big.length > 0, n: big.length * 3 + rest.length, c: [...big, ...rest]};
 }
@@ -532,7 +535,7 @@ function ofPair(i, o){
   const ids = Object.keys(WHO).filter(k => OWN[k]), other = ids.find(k => k !== ofWho); if (!OWN[ofWho] || !other) return "";
   const p = dress(i, ofO(i, other), other), m = ofMatch(o, ofWho, p, other), L = LOOKS[i][other].mix;
   const best = L.map((x, k) => [ofMatch(o, ofWho, dress(i, x, other), other), k]).sort((a, b) => b[0].n - a[0].n || a[1] - b[1])[0];
-  const col = (k, x) => { const t = showTop(x, k), j = x.flat ? null : x.top[x.top.length - 1], im = (id, w, c) => '<img class="' + c + '" src="' + pic(id) + '" alt="' + esc(WEAR[id][0]) + '" style="width:' + (WSIZE[id][2] * w).toFixed(0) + '%">';
+  const col = (k, x) => { const t = mainTop(x, k), j = x.flat ? null : x.top[x.top.length - 1], im = (id, w, c) => '<img class="' + c + '" src="' + pic(id) + '" alt="' + esc(WEAR[id][0]) + '" style="width:' + (WSIZE[id][2] * w).toFixed(0) + '%">';
     return '<button type="button" data-w="' + k + '"><span>' + (j ? im(j, .62, "j") : "") + im(t, .55, "t") + "</span>" + im(x.b, .66, "b") + im(x.s, .95, "s") + "<b>" + WHO[k] + "</b></button>"; };
   return '<h3>Together in photos</h3><div class="of-fam">' + ids.map(k => col(k, k === ofWho ? o : p)).join("") + '</div><div class="of-match' + (m.ok ? "" : " no") + '"><b>' + (m.ok ? "✓ Matched" : "Not matched yet") + "</b>" + (m.ok ? m.c.map(c => '<span><i style="background:' + FAM[c][0] + '"></i>' + c + "</span>").join("") : best[0].ok ? "" : "<span>No shared colour, so this one stands out. Pick number 1 to match.</span>") + "</div>" +
     (!m.ok && best[0].ok ? '<button type="button" class="of-wear" data-pair="' + best[1] + '">Match it with ' + WHO[other] + "'s " + esc(L[best[1]].n) + "</button>" : "");
@@ -557,7 +560,7 @@ let ofPast = [], ofPastAt = "", ofSeen = new Set(), ofPics = {};
 const ofMine = () => ofSel === "own" && ofOwn ? ofOwn : ofFour(ofCur()); // the four pieces on the table now
 const ofBack = () => ofPastAt === ofDay + ofWho ? ofPast : [];
 const ofOther = () => Object.keys(WHO).find(k => OWN[k] && k !== ofWho);
-const OF_BAD = /too light|bit light|busy|change to the|marks easily|gets lost|almost match/i;
+const OF_BAD = /feel tight|too light|bit light|busy|change to the|marks easily|gets lost|almost match/i;
 function ofMixer(i, r, o, say){
   const on = ofIsOn(i, LOOKS[i][ofWho]), four = ofFour(r), txt = mixSay(i, r, ofWho), w = ofOther(), m = w && ofMatch(o, ofWho, dress(i, ofO(i, w), w), w);
   const tick = (ok, t) => '<span class="' + (ok ? "ok" : "no") + '">' + (ok ? "✓ " : "! ") + t + "</span>", light = /(too|a bit) light/i.exec(txt), warn = OF_BAD.test(txt) && !light;
