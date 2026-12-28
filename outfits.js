@@ -185,9 +185,10 @@ const HIM = [
    {n:"Coat + polo", pl:"smart", top:[T0,"a-polo","a-coat"], b:"a-trouser", s:"a-boot", a:XB, why:"Your two smartest pieces together. Button the polo right to the top."},
    {n:"Coat + light knit", pl:"walk smart", top:[T0,"a-knit","a-coat"], b:"a-blue", s:"a-runner", a:XB, why:"The lightest colours you own under one dark coat, with easy shoes for a day in the shops."},
    {n:"Henley + brown trousers", pl:"smart", top:[TE,"a-henley","a-coat"], b:"a-trouser", s:"a-boot", a:XB, why:"The long coat over the black henley. Open the top two buttons, so a little white shows between the blacks."}]},
- {idea:"Black coat, black zip and dark brown trousers, quiet on purpose. Shinjuku brings the rest of the colour.",
-  trick:"Leave the coat open and the zip halfway down, so a little white T-shirt shows under the signs.",
-  mix:[{n:"Coat + black zip", pick:1, pl:"night smart", top:[TE,"a-zip","a-coat"], b:"a-trouser", s:"a-boot", a:XB, why:"Your photo outfit, and warm enough for the cold evening. This is the longest walking day, so change to the white shoes if the boots aren't comfortable all day."},
+ {idea:"Black coat, black zip, a little pale grey and dark brown trousers, quiet on purpose. Shinjuku brings the rest of the colour.",
+  trick:"Leave the coat open and the zip halfway down, so the pale grey knit shows under the signs.",
+  mix:[{n:"Coat + zip over knit", pick:1, pl:"night smart", top:[TE,"a-knit","a-zip","a-coat"], b:"a-trouser", s:"a-boot", a:XB, why:"Warm enough without Heattech, even for Kabukicho at night. Shinjuku is in and out of heated shops, so open the coat and the zip as soon as you go in. This is the longest walking day, so change to the white shoes if the boots get sore."},
+   {n:"Coat + black zip", y:1, pl:"night smart", top:[TE,"a-zip","a-coat"], b:"a-trouser", s:"a-boot", a:XB, why:"Your photo outfit, without the knit. Pick this one if it's a mild day."},
    {n:"Leather + cardigan", y:1, pl:"walk", top:[TE,"a-cardi","a-leather"], b:"a-blue", s:"a-runner", a:XB, why:"The collar makes it a bit smarter for Isetan in the morning. Take the thin vest for the night."},
    {n:"Leather + hoodie", pl:"walk night", top:[TE,"a-hood","a-leather"], b:"a-bjean", s:"a-runner", a:XB, why:"The one for neon photos: the leather catches the lights."},
    {n:"Coat + denim shirt", pl:"walk night", top:[TE,"a-denim","a-coat"], b:"a-bjean", s:"a-runner", a:XB, why:"A warm one for the evening. The shirt is your one blue thing, between the white T-shirt and the long black coat."},
@@ -259,7 +260,7 @@ const HER = [
    {n:"Belted + white shirt", pl:"smart", top:[T1,WR,"w-white","w-belt"], b:"w-cream", s:"w-cboot", a:XG, why:"Cream from head to toe. Beautiful against the glass, but light, so only on a mild, dry day."},
    {n:"Fur + white roll-neck", pl:"smart", top:[T1,WR,"w-fur"], b:"w-cream", s:"w-cboot", a:XG, why:"Dark fur over all cream. The warmest one for the queue."}]},
  {idea:"Brown checks, a black roll-neck and cream trousers.",
-  pair:"Black tops on both, and Shanelle's brown checks go with Adrian's brown trousers. Her cream trousers are the one light thing, so you both show up at night.",
+  pair:"Black tops on both, and Shanelle's brown checks go with Adrian's brown trousers. His pale grey knit and her cream trousers are the light parts, so you both show up at night.",
   trick:"Tuck the roll-neck in and leave the jacket open, so the black and the cream meet at the waist.",
   mix:[{n:"Check + black roll-neck", fit:1, pl:"smart walk night", top:[T1,"w-broll","w-check"], b:"w-cream", s:"w-run", a:XG, why:"The padded jacket is good for the cold evening in Kabukicho, with soft shoes for the longest walking day."},
    {n:"Check + white shirt", y:1, pl:"smart walk shrine", top:[T1,WR,"w-white","w-check"], b:"w-cream", s:"w-run", a:XG, why:"The padded jacket is good for the cold evening in Kabukicho, with soft shoes for the longest walking day."},
@@ -459,6 +460,10 @@ if (localStorage.getItem("gjo-order") === "16"){ // 28 Dec 2026: the black T-shi
 if (localStorage.getItem("gjo-order") === "17"){ // 28 Dec 2026: her outfits were matched again to his final ones, so the numbers moved. Her own mixes stay
   const s = ofSaved("her"); for (const d in s) if (!Array.isArray(s[d])) delete s[d];
   localStorage.setItem("gjo-wear-her", JSON.stringify(s)); localStorage.setItem("gjo-order", "18");
+}
+if (localStorage.getItem("gjo-order") === "18"){ // 28 Dec 2026: the light knit goes under the black zip on Day 7
+  const s = ofSaved("him"); delete s[7];
+  localStorage.setItem("gjo-wear", JSON.stringify(s)); localStorage.setItem("gjo-order", "19");
 }
 function ofO(i, who){
   const L = LOOKS[i][who]; if (!L.mix) return L;
