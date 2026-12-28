@@ -16,12 +16,15 @@ T.zipjk=o=>{const g=block2({w:270,len:590,sh:228,nk:80,nd:56,out:190,cuff:108,sl
   const stitch=a=>o.leather||o.plain?null:a.map(d=>[d,[6,3],1.5]);
   const F1=(flip)=>({d:flip?mir(fr):fr,fab:f,col:c,edge:26,puff:14,lift:8,spec:sp,folds:flip?mf(ff):ff,fade:fd,seams:(o.leather?[...seam,hs]:[hs]).map(d=>flip?mir(d):d),stitch:stitch([hs.replace(/M(\S+) (\S+)/,(_,a,b)=>`M${a} ${+b-6}`)].map(d=>flip?mir(d):d)),stitchCol:st});
   return{seed:o.seed||81,panels:[
-   {d:`M${X(g.nk+2)} ${y-22} Q450 ${y-46} ${R(g.nk+2)} ${y-22} L${R(46)} ${y+76} L${X(46)} ${y+76} Z`,fab:o.leather?'nylon':f,col:sh(c,.6),edge:6,puff:2,lift:0,wr:.3},
+   {d:`M${X(g.nk+2)} ${y-22} Q450 ${y-46} ${R(g.nk+2)} ${y-22} L${R(46)} ${y+76} L${X(46)} ${y+76} Z`,fab:o.leather?'nylon':f,col:o.lin||sh(c,.6),edge:6,puff:2,lift:0,wr:.3},
    ...sl,...(o.leather?g.cuffs(30,{fab:f,col:sh(c,.98),edge:9,puff:7,lift:3,wr:.4,spec:sp}):g.cuffs(56,{fab:f,col:sh(c,.95),edge:9,puff:7,lift:3,wr:.4})),
    ...(o.leather?[{d:line(both([sz]),13),fab:f,col:sh(c,.7),edge:4,puff:2,lift:1,wr:0,spec:.1},{d:line(both([sz]),5.5),fab:'metal',col:z,edge:2,puff:3,lift:1,wr:0,spec:.4},{d:line(both([`M${cx+34} ${g.oy-128} L${cx+30} ${g.oy-98}`]),9,'round'),fab:'metal',col:z,edge:3,puff:4,lift:3,wr:0,spec:.6}]:[]),
-   ...(!o.leather&&!o.plain?[{d:dots([[g.ox+26,g.oy-22],[900-g.ox-26,g.oy-22]],8),fab:'metal',col:'#6f6a66',edge:4,puff:4,lift:3,wr:0}]:[]),
+   ...(!o.leather&&!o.plain&&!o.patch?[{d:dots([[g.ox+26,g.oy-22],[900-g.ox-26,g.oy-22]],8),fab:'metal',col:'#6f6a66',edge:4,puff:4,lift:3,wr:0}]:[]),
    F1(false),F1(true),
-   {d:line(both([pk]),o.leather?11:17),fab:f,col:sh(c,.94),edge:5,puff:6,lift:4,wr:.2,spec:sp},{d:line(both([pk]),2.6),fab:f,col:sh(c,.4),edge:2,puff:0,lift:0,wr:0,spec:0},
+   ...(o.patch?[false,true].flatMap(m=>{const a=y+232,b=y+398,M=d=>m?mir(d):d;return[ // two rounded patch pockets with rivets
+     {d:M(`M${X(208)} ${a+2} L${X(56)} ${a} L${X(56)} ${b-34} Q${X(57)} ${b} ${X(88)} ${b} L${X(178)} ${b+1} Q${X(209)} ${b} ${X(209)} ${b-34} Z`),fab:f,col:sh(c,1.03),edge:6,puff:5,lift:4,wr:.4,stitch:[[M(`M${X(203)} ${a+16} L${X(61)} ${a+14}`),[6,3],1.5],[M(`M${X(202)} ${a+22} L${X(202)} ${b-34} Q${X(201)} ${b-7} ${X(176)} ${b-7} L${X(90)} ${b-8} Q${X(64)} ${b-7} ${X(63)} ${b-36} L${X(63)} ${a+20}`),[6,3],1.5]],stitchCol:st},
+     {d:dots([[m?900-X(200):X(200),a+8],[m?900-X(64):X(64),a+7]],5.5),fab:'metal',col:'#c9c7c2',edge:3,puff:4,lift:3,wr:0,spec:.5}]}):[]),
+   ...(o.patch?[]:[{d:line(both([pk]),o.leather?11:17),fab:f,col:sh(c,.94),edge:5,puff:6,lift:4,wr:.2,spec:sp},{d:line(both([pk]),2.6),fab:f,col:sh(c,.4),edge:2,puff:0,lift:0,wr:0,spec:0}]),
    ...(o.chest?[{d:`M${R(72)} ${y+176} L${R(196)} ${y+158} L${R(199)} ${y+184} L${R(75)} ${y+203} Z`,fab:f,col:sh(c,.93),edge:5,puff:5,lift:3,wr:.2,stitch:[[`M${R(77)} ${y+180} L${R(192)} ${y+163}`,[5,3],1.3],[`M${R(79)} ${y+198} L${R(194)} ${y+181}`,[5,3],1.3]],stitchCol:st},{d:line(`M${R(84)} ${y+188} L${R(188)} ${y+173}`,5),fab:'metal',col:z,edge:2,puff:2,lift:1,wr:0,spec:.4},{d:line(`M${R(84)} ${y+188} L${R(86)} ${y+206}`,7,'round'),fab:'metal',col:z,edge:3,puff:4,lift:3,wr:0,spec:.5}]:[]),
    {d:`M${X(12)} ${y+66} L${R(12)} ${y+66} L${R(12)} ${H+9} L${X(12)} ${H+9} Z`,fab:f,col:sh(c,.78),edge:4,puff:3,lift:3,wr:.2,spec:sp},
    {d:line(`M450 ${y+66} L450 ${H+6}`,7),fab:'metal',col:z,edge:3,puff:3,lift:1,wr:0,spec:.45},
