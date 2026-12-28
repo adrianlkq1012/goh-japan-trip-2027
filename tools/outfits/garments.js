@@ -68,6 +68,7 @@ T.shirt=o=>{const g=block({nk:78,nd:58,len:690,cuff:92,hc:-26,w:252,...o}),c=o.c
   ...(o.pocket?[{d:`M${R(72)} ${y+190} L${R(168)} ${y+190} L${R(168)} ${y+286} L${R(120)} ${y+306} L${R(72)} ${y+286} Z`,fab:f,col:sh(c,.99),col2:c2,edge:5,puff:3,lift:2,wr:.3,stitch:[[`M${R(76)} ${y+200} L${R(164)} ${y+200}`,[5,3],1.3]]}]:[]),
   {d:leaf,fab:f,col:sh(c,1),col2:c2,edge:9,puff:7,lift:5,wr:.3,ang:-38,stitch:[[`M${X(12)} ${y+70} L${X(58)} ${y+116} L${X(g.nk+31)} ${y+38}`,[5,3],1.3]]},
   {d:mir(leaf),fab:f,col:sh(c,1),col2:c2,edge:9,puff:7,lift:5,wr:.3,ang:38,stitch:[[mir(`M${X(12)} ${y+70} L${X(58)} ${y+116} L${X(g.nk+31)} ${y+38}`),[5,3],1.3]]},
+  ...(o.bd?[{d:dots([[X(56),y+106],[R(56),y+106]],6),fab:'rubber',col:bt,edge:3,puff:3,lift:3,wr:0}]:[]), // button-down collar
   {d:dots(b,8),fab:'rubber',col:bt,edge:3,puff:3,lift:3,wr:0},{d:dots(b.flatMap(([a,q])=>[[a-2.4,q],[a+2.4,q]]),1.3),fab:'rubber',col:sh(bt,.5),edge:1,puff:0,lift:0,wr:0}]}};
 // Knit polo
 T.polo=o=>{const g=block({nk:76,nd:52,...o}),c=o.col,f=o.fab||'fine',y=g.y,b=Array.from({length:o.nb||3},(_,i)=>[450,y+88+i*46]);

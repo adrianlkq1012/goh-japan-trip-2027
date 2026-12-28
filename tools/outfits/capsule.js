@@ -27,6 +27,7 @@ window.CAPSULE={
 'a-bjean':['trouser',{col:'#2b2b2e',fab:'denim',hem:114,mid:130,hip:226,wash:.45,thread:'#3c3c40',seed:114}],'a-trouser':['trouser',{col:'#352c29',pleat:1,hem:108,mid:130,hip:230,seed:115}],
 'a-runner':['slotrun',{col:'#fbfaf7',sole:'#f3f1ea',black:'#232326',lace:'#f6f5f1',seed:116}],
 'a-henley':['henley',{col:'#262628',len:552,seed:118}],
+'a-light':['trouser',{col:'#a9c2d4',fab:'denim',hem:120,mid:133,hip:226,wash:.55,thread:'#7596b0',seed:119}],'a-denim':['shirt',{col:'#608ab5',fab:'denim',btn:'#f1efe9',straight:1,hc:4,w:266,sh:228,len:560,nb:6,bs:76,pocket:1,bd:1,seed:120}],
 // her own clothes, drawn from what she really owns
 'w-coat':['mac',{col:'#857a6b',seed:201}],'w-check':['quiltjk',{col:'#d2c8b0',col2:'#33404d',col3:'#6f5030',ccol:'#35251e',seed:202}],'w-fur':['furjk',{col:'#33241f',seed:203}],'w-belt':['belted',{col:'#dccdb3',seed:204}],'w-tweed':['tweed',{col:'#232325',seed:205}],
 'w-roll':['high',{col:'#eee9e0',fab:'rib',n:72,w:212,sh:190,len:560,sl:540,seed:206}],'w-broll':['high',{col:'#262628',fab:'rib',n:72,w:212,sh:190,len:560,sl:540,seed:207}],
