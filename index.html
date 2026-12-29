@@ -107,6 +107,13 @@ body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system
 .timing small{display:block;font-size:11.5px;margin-top:2px;font-variant-numeric:tabular-nums}
 .bk{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;background:#dc2626;color:#fff;margin:3px 0 0 4px;font-weight:700}
 .bk.ok{background:#16a34a}
+.shr{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;margin:3px 0 0 4px;font-weight:700;white-space:nowrap;background:#fee2e2;color:#b91c1c}
+.shr.ok{background:#dcfce7;color:#15803d}
+.shr.mix{background:var(--blue-bg);color:var(--muted)}
+.shr.mix i{font-style:normal;margin-left:5px;color:#b91c1c}
+.shr.mix i.ok{color:#15803d}
+.food h5 .shr{margin:0 0 0 6px;vertical-align:1px}
+@media (prefers-color-scheme: dark){.shr{background:#450a0a;color:#fca5a5}.shr.ok{background:#052e16;color:#86efac}.shr.mix i{color:#fca5a5}.shr.mix i.ok{color:#86efac}}
 .food div.book{background:#dc2626;color:#fff;border-radius:8px;padding:6px 8px;margin:2px 0 4px;border-top:0}
 .food div.book b{color:#fff}
 .food div.book.ok{background:#16a34a}
@@ -458,7 +465,7 @@ html,body{height:100%}
   </section>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-<script src="outfits.js?v=31"></script>
+<script src="outfits.js?v=32"></script>
 <script>
 // ---- Settings ---------------------------------------------------------------
 const SHEET = "1tFVoOYXnMDHfdTJf_jX84IN6nFCpTD9oTy3zd9AFtBw"; // "Goh Japan Trip 2027 · Website data" (view-only data, no bookings)
@@ -473,9 +480,14 @@ const TZ = d => d.Day === "0" ? "+08:00" : "+09:00"; // Day 0 is in Malaysia, th
 
 // ---- Helpers ----------------------------------------------------------------
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+// Sharing: a Food line "Sharing: Yes · why" or "Sharing: No · why", one per place (one under each "Option X" heading)
+const shareList = f => { let o = ""; const r = []; String(f || "").split("\n").forEach(l => { const h = /^Option ([A-Z])\b/.exec(l), m = /^Sharing:\s*(Yes|No)\b/.exec(l); if (h) o = h[1]; else if (m) r.push({o, ok: m[1] === "Yes"}); }); return r; };
+const sharePill = ok => '<span class="shr' + (ok ? " ok" : "") + '">' + (ok ? "✓" : "✗") + " Sharing</span>";
+const shareTag = f => { const r = shareList(f); return !r.length ? "" : r.every(x => x.ok === r[0].ok) ? sharePill(r[0].ok) : '<span class="shr mix">Sharing' + r.map(x => '<i class="' + (x.ok ? "ok" : "") + '">' + x.o + " " + (x.ok ? "✓" : "✗") + "</i>").join("") + "</span>"; };
 function foodBox(f){
   if (!f) return "";
-  const rows = f.split("\n").filter(Boolean).map(l => { if (/^Option [A-Z]\b/.test(l)) return "<h5>" + esc(l) + "</h5>";
+  const shares = shareList(f);
+  const rows = f.split("\n").filter(Boolean).map(l => { if (/^Option [A-Z]\b/.test(l)){ const sh = shares.find(x => x.o === l[7]); return "<h5>" + esc(l) + (sh ? sharePill(sh.ok) : "") + "</h5>"; }
     const bk = /^(Book|Booked):\s*(.*)$/.exec(l);
     if (bk) return '<div class="book' + (bk[1] === "Booked" ? " ok" : "") + '"><b>' + (bk[1] === "Booked" ? "✅ Booked" : "📅 Book") + "</b><span>" + esc(ampm(bk[2])) + "</span></div>"; const i = l.indexOf(":"); return i > 0 && i < 16 ? "<div><b>" + esc(l.slice(0, i)) + "</b><span>" + esc(ampm(l.slice(i + 1).trim())) + "</span></div>" : "<div><b></b><span>" + esc(ampm(l)) + "</span></div>"; });
   return '<div class="food"><h4>🍽 Food info</h4>' + rows.join("") + "</div>";
@@ -725,7 +737,7 @@ function drawWeather(d){
 const DCOL = ["#64748b","#ea580c","#0891b2","#2563eb","#db2777","#7c3aed","#059669","#d97706","#dc2626","#475569"];
 const dcol = d => DCOL[(+d.Day) % DCOL.length];
 // Little picture for each kind of stop
-const TAGI = [[/breakfast/i,"🥐"],[/lunch|dinner|supper|food/i,"🍽️"],[/snack|tea|cafe|café|dessert|sweet/i,"🍡"],[/hotel/i,"🏨"],[/shop|souvenir|outlet/i,"🛍️"],[/photo|view|sunset|deck/i,"📸"],[/shrine|temple/i,"⛩️"],[/park/i,"🅿️"],[/flight|airport/i,"✈️"],[/stroll|walk|street/i,"🚶"],[/bag|pick|drop|car/i,"🚗"],[/garden|lake|nature/i,"🌳"]];
+const TAGI = [[/night walk/i,"✨"],[/breakfast/i,"🥐"],[/lunch|dinner|supper|food/i,"🍽️"],[/snack|tea|cafe|café|dessert|sweet/i,"🍡"],[/hotel/i,"🏨"],[/shop|souvenir|outlet/i,"🛍️"],[/photo|view|sunset|deck/i,"📸"],[/shrine|temple/i,"⛩️"],[/park/i,"🅿️"],[/flight|airport/i,"✈️"],[/stroll|walk|street/i,"🚶"],[/bag|pick|drop|car/i,"🚗"],[/garden|lake|nature/i,"🌳"]];
 const tagIcon = s => (TAGI.find(([r]) => r.test(s.Tag || "")) || [, "📍"])[1];
 // Precomputed road/footpath lines (tools/make-routes.mjs → routes.json)
 let ROUTES = {};
@@ -889,7 +901,7 @@ function show(i, initial){
   });
   markNow();
 }
-const pillsFor = s => (s.Tag ? '<span class="tag">' + tagIcon(s) + " " + esc(s.Tag) + "</span>" : "") + (stayMin(s) > 0 ? '<span class="stay">⏱ ' + dur(stayMin(s)) + "</span>" : "") + costTag(s) + (bookState(s) === "book" ? '<span class="bk">📅 Book ahead</span>' : bookState(s) === "booked" ? '<span class="bk ok">✅ Booked</span>' : "");
+const pillsFor = s => (s.Tag ? '<span class="tag">' + tagIcon(s) + " " + esc(s.Tag) + "</span>" : "") + (stayMin(s) > 0 ? '<span class="stay">⏱ ' + dur(stayMin(s)) + "</span>" : "") + costTag(s) + shareTag(s.Food) + (bookState(s) === "book" ? '<span class="bk">📅 Book ahead</span>' : bookState(s) === "booked" ? '<span class="bk ok">✅ Booked</span>' : "");
 function drawCover(d){
   const c = document.getElementById("cover");
   // Days tab "Cover" column = the day's highlight photo, optionally "file|top" (or any CSS position) to choose the framing.
@@ -1051,7 +1063,7 @@ function drawAlts(){
     its.forEach(({a, i}) => {
       const imgs = photos(a.Photo), credits = (a["Photo credit"] || "").split("|").map(x => x.trim()).filter(Boolean);
       h += '<div class="stop alt-it" id="alt' + i + '"><button class="row" data-alto="' + i + '">' + (imgs[0] ? '<img class="thumb" loading="lazy" src="' + esc(imgs[0]) + '" alt="">' : '<div class="ph">📍</div>') +
-        '<div style="flex:1;min-width:0"><div class="name">' + esc(a.Place) + "</div>" + (a.For ? '<span class="alt-was">Instead of: ' + esc(a.For) + "</span>" : "") + (a.Tag ? '<span class="tag">' + esc(a.Tag) + "</span>" : "") + '</div><div class="chev">⌄</div></button>' +
+        '<div style="flex:1;min-width:0"><div class="name">' + esc(a.Place) + "</div>" + (a.For ? '<span class="alt-was">Instead of: ' + esc(a.For) + "</span>" : "") + (a.Tag ? '<span class="tag">' + esc(a.Tag) + "</span>" : "") + shareTag(a.Food) + '</div><div class="chev">⌄</div></button>' +
         '<div class="more">' + gallery(imgs, [], a.Place) + '<div class="body">' + (a.Note ? "<p>" + esc(ampm(a.Note)) + "</p>" : "") + foodBox(a.Food) + '<div class="btns">' +
         '<a class="btn go" target="_blank" rel="noopener" href="' + dir(a, "transit") + '">🧭 From where I am</a>' +
         '<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + a.lat + "," + a.lng + '">📍 Open in Google Maps</a>' +

@@ -114,7 +114,7 @@ const LOOKS = [
  {t:"Stone and earth", idea:"Cream on cream, one shade apart. Azabudai Hills is all pale stone and glass, so the clothes match the buildings.",
   col:[["#ebe4d6","Cream",60],["#cfc2a8","Oat",25],["#3b271d","Dark brown",15]],
   trick:"Keep the two creams clearly different, one white and one sandy. Too close looks like a mistake.",
-  feel:[["10:30","Ark Hills queue",1],["13:00","Azabudai Hills",4],["17:40","Keyakizaka",2],["20:35","Heading back",-1]],
+  feel:[["10:30","Ark Hills queue",1],["13:00","Azabudai Hills",4],["17:30","Keyakizaka lights",2],["20:35","Heading back",-1]],
   tips:["Light trousers and sukiyaki: ask for a paper apron at dinner.","We queue outside from 10:30, so keep the coat closed until lunch.","The shops inside are heated, so wear something that still looks good with the coat off."],
   dad:{top:["h-thermal","d-halfzip","d-coat"],b:"d-cord",s:"d-shoe",a:["gloves-black"]}, mum:{top:["r-thermal","m-rose","m-coat"],b:"h-charcoal",s:"m-shoe",a:["gloves-black"]}},
  {t:"Under the signs", idea:"Grey and black from head to toe, then one piece in strong blue. Shinjuku brings the rest of the colour.",
