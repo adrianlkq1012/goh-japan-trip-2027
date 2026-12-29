@@ -1057,7 +1057,7 @@ document.getElementById("fit").onclick = () => { closeCard(); fitDay(true); };
 // holds "Label: value" lines shown as the green booking details box. The family can tick
 // items here: TICK_URL is a small script in that sheet, and the family code is checked
 // there, never here. Empty TICK_URL = the boxes can only be read.
-const TICK_URL = "";
+const TICK_URL = "https://script.google.com/macros/s/AKfycbw-K9BcQwTtFcn1LiXQA9Rrb5qAbPsxRVgBjJVPQKOZ9Pm6H2jSUxf5Svz55Cmx8-J4bQ/exec";
 const ckKey = c => c.Day + "|" + c.Item;
 const ckNew = new Map(JSON.parse(localStorage.getItem("gjx-cknew") || "[]").filter(x => Date.now() - x[1].at < 18e4)); // what this phone just saved, used until Google's copy has caught up
 const ckGot = c => ({time: (/^Time booked:\s*(\d\d:\d\d)/m.exec(c.Booking || "") || [])[1] || "", pax: (/^Pax:\s*(\d+)/m.exec(c.Booking || "") || [])[1] || ""});
