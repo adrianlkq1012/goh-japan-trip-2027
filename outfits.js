@@ -287,10 +287,11 @@ const HER = [
    {n:"Belted + black roll-neck", y:1, pl:"shrine smart walk", top:[T1,"w-broll","w-belt"], b:"w-bjean", s:"w-run", a:XG, why:"Good for the gate photo in the morning, with soft shoes for Asakusa and Ginza, and smart enough for the farewell dinner."},
    {n:"Coat + grey cardigan", pl:"shrine smart", top:[T1,WR,"w-grey","w-coat"], b:"w-cream", s:"w-boot", a:XG, why:"Calm greys and cream in front of the red. Warmer than the belted jacket."},
    {n:"Check + brown polo", pl:"shrine smart", top:[T1,"w-polo","w-check"], b:"w-wide", s:"w-boot", a:XG, why:"Brown checks, a dark brown polo and dark trousers. A warm one for a cold morning."}]},
- {idea:"Light blue stripes, blue jeans and the check jacket. Easy layers that come off one by one.",
-  pair:"Black T-shirts and blue jeans on both of you, his pale and hers darker. Adrian is dark on top, so Shanelle's light blue stripes are the bright part.",
-  trick:"Leave the jacket open so the stripes show, and open the collar so a little of the black T-shirt shows too.",
-  mix:[{n:"Check + striped sweater", pick:1, pl:"plane walk", top:[TW,"w-stripe","w-check"], b:"w-bjean", s:"w-run", a:XF, why:"The dark lines on the sweater go with the black T-shirt. Take the sweater off before landing, because the T-shirt is all you need in KL. Wear the jacket to the airport to save space in the suitcase."},
+ {idea:"Light blue stripes, blue jeans and the long taupe coat. Easy layers that come off one by one.",
+  pair:"Black T-shirts and blue jeans on both of you, his pale and hers darker. Adrian is dark on top, so Shanelle's taupe coat and light blue stripes are the bright part.",
+  trick:"Leave the coat open so the stripes show, and open the collar so a little of the black T-shirt shows too.",
+  mix:[{n:"Coat + striped sweater", pick:1, pl:"plane walk", top:[TW,"w-stripe","w-coat"], b:"w-bjean", s:"w-run", a:XF, why:"The dark lines on the sweater go with the black T-shirt. Take the sweater off before landing, because the T-shirt is all you need in KL. The coat is long, so wearing it saves the most space in the suitcase."},
+   {n:"Check + striped sweater", pl:"plane walk", top:[TW,"w-stripe","w-check"], b:"w-bjean", s:"w-run", a:XF, why:"The dark lines on the sweater go with the black T-shirt. Padded, so it's the warmer one. Take the sweater off before landing, because the T-shirt is all you need in KL."},
    {n:"Coat + grey cardigan", pl:"plane walk", top:[TW,"w-grey","w-coat"], b:"w-bjean", s:"w-run", a:XF, why:"The softest one for the flight. The black T-shirt is all you need in KL."},
    {n:"Coat + blue shirt", y:1, pl:"plane walk", top:[WR,"w-blue","w-coat"], b:"w-indigo", s:"w-run", a:XF, why:"Soft shoes for the flight. Wearing the coat leaves more room for shopping."},
    {n:"Fur + blue shirt", pl:"plane", top:[WR,"w-blue","w-fur"], b:"w-bjean", s:"w-boot", a:XF, why:"The fur and the boots are the two bulkiest things you have, so wear them if the suitcase is full."},
@@ -488,6 +489,10 @@ if (localStorage.getItem("gjo-order") === "18"){ // 28 Dec 2026: the light knit 
 if (localStorage.getItem("gjo-order") === "19"){ // 29 Dec 2026: new number ones for her on Days 0, 1, 3, 7 and 9. Her own mixes stay
   const s = ofSaved("her"); for (const d of [0, 1, 3, 7, 9]) if (!Array.isArray(s[d])) delete s[d];
   localStorage.setItem("gjo-wear-her", JSON.stringify(s)); localStorage.setItem("gjo-order", "20");
+}
+if (localStorage.getItem("gjo-order") === "20"){ // 30 Dec 2026: the long coat replaces the check jacket on her Day 9. Her own mix stays
+  const s = ofSaved("her"); if (!Array.isArray(s[9])) delete s[9];
+  localStorage.setItem("gjo-wear-her", JSON.stringify(s)); localStorage.setItem("gjo-order", "21");
 }
 function ofO(i, who){
   const L = LOOKS[i][who]; if (!L.mix) return L;
