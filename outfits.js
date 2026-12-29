@@ -2,7 +2,7 @@
 // "Him" and "Her" use their real clothes (ids starting a- and w-). Dad and Mum are ideas until we know what they own.
 // The pictures in wear/ are drawn by tools/outfits/, never photos.
 // [width px, height px, real width in cm]
-const WSIZE = {"h-vthermal":[199,243,30.7],"h-btee":[379,365,81],"h-thermal":[199,243,30.7],"d-halfzip":[448,407,95.7],"d-shoe":[231,297,22.9],"m-oat":[440,355,94],"gloves-black":[220,290,22.9],"r-thermal":[199,243,30.7],"d-coat":[423,465,90.4],"d-roll":[448,415,95.7],"m-rose":[436,355,93.2],"m-roll":[438,408,93.6],"h-charcoal":[245,522,52.4],"boots-black":[295,330,29.5],"d-padded":[454,400,97],"d-navy":[448,362,95.7],"m-coat":[413,486,88.2],"m-navy":[251,522,53.6],"h-tee":[379,365,81],"r-tee":[379,328,81],"d-shirt":[448,400,95.7],"d-cord":[248,522,53],"m-down":[436,380,93.2],"m-shoe":[231,297,22.9],"a-leather":[457,369,97.6],"a-zip":[446,369,95.3],"a-half":[457,407,97.6],"a-blue":[282,522,60.3],"a-runner":[330,230,32.7],"a-brown":[459,368,98.1],"a-knit":[459,355,98.1],"a-hood":[452,451,96.6],"a-light":[285,522,60.9],"a-denim":[463,368,98.9],"a-cardi":[450,378,96.2],"a-boot":[295,330,29.5],"a-bjean":[276,522,59],"a-coat":[434,576,92.7],"a-polo":[452,366,96.6],"a-vest":[275,321,58.8],"a-trouser":[269,522,57.5],"a-henley":[442,352,94.4],"w-coat":[424,565,90.6],"w-tweed":[429,346,91.7],"w-white":[450,368,96.2],"w-red":[436,355,93.2],"w-black":[249,525,53.2],"w-boot":[268,287,29.8],"w-check":[457,365,97.6],"w-roll":[423,379,90.4],"w-djk":[448,369,95.7],"w-polo":[427,366,91.2],"w-wide":[331,545,70.7],"w-cboot":[268,287,29.8],"w-fur":[472,379,100.9],"w-broll":[423,379,90.4],"w-brown":[448,368,95.7],"w-bjean":[307,538,65.6],"w-cream":[276,519,59],"w-belt":[424,389,90.6],"w-blue":[450,368,96.2],"w-grey":[419,339,89.5],"w-indigo":[265,519,56.6],"w-run":[321,202,31.8],"h-legs":[191,466,40.8],"r-legs":[185,446,39.5],"w-glove":[220,290,22.9],"socks-white":[228,245,25.8],"socks-dark":[228,245,25.8]};
+const WSIZE = {"h-vthermal":[199,243,30.7],"h-btee":[379,365,81],"h-oxford":[461,368,98.5],"h-thermal":[199,243,30.7],"d-halfzip":[448,407,95.7],"d-shoe":[231,297,22.9],"m-oat":[440,355,94],"gloves-black":[220,290,22.9],"r-thermal":[199,243,30.7],"d-coat":[423,465,90.4],"d-roll":[448,415,95.7],"m-rose":[436,355,93.2],"m-roll":[438,408,93.6],"h-charcoal":[245,522,52.4],"boots-black":[295,330,29.5],"d-padded":[454,400,97],"d-navy":[448,362,95.7],"m-coat":[413,486,88.2],"m-navy":[251,522,53.6],"h-tee":[379,365,81],"r-tee":[379,328,81],"d-shirt":[448,400,95.7],"d-cord":[248,522,53],"m-down":[436,380,93.2],"m-shoe":[231,297,22.9],"a-leather":[457,369,97.6],"a-zip":[446,369,95.3],"a-half":[457,407,97.6],"a-blue":[282,522,60.3],"a-runner":[330,230,32.7],"a-brown":[459,368,98.1],"a-knit":[459,355,98.1],"a-hood":[452,451,96.6],"a-light":[285,522,60.9],"a-denim":[463,368,98.9],"a-cardi":[450,378,96.2],"a-boot":[295,330,29.5],"a-bjean":[276,522,59],"a-coat":[434,576,92.7],"a-polo":[452,366,96.6],"a-vest":[275,321,58.8],"a-trouser":[269,522,57.5],"a-henley":[442,352,94.4],"w-coat":[424,565,90.6],"w-tweed":[429,346,91.7],"w-white":[450,368,96.2],"w-red":[436,355,93.2],"w-black":[249,525,53.2],"w-boot":[268,287,29.8],"w-check":[457,365,97.6],"w-roll":[423,379,90.4],"w-djk":[448,369,95.7],"w-polo":[427,366,91.2],"w-wide":[331,545,70.7],"w-cboot":[268,287,29.8],"w-fur":[472,379,100.9],"w-broll":[423,379,90.4],"w-brown":[448,368,95.7],"w-bjean":[307,538,65.6],"w-cream":[276,519,59],"w-belt":[424,389,90.6],"w-blue":[450,368,96.2],"w-grey":[419,339,89.5],"w-indigo":[265,519,56.6],"w-run":[321,202,31.8],"h-legs":[191,466,40.8],"r-legs":[185,446,39.5],"w-glove":[220,290,22.9],"socks-white":[228,245,25.8],"socks-dark":[228,245,25.8]};
 // id: [name, why we pack it, group]
 const WEAR = {
   "a-coat":["Long black coat","Double-breasted, below the knee. Buttoned up, it covers the most","Jackets"],
@@ -46,6 +46,7 @@ const WEAR = {
   "w-boot":["Dark brown ankle boots","Square toe, low heel","Shoes"],
   "w-glove":["Beige gloves","For the lakes, the beach and the evenings","Extras"],
   "w-cboot":["Cream ankle boots","Square toe. For dry days only","Shoes"],
+  "h-oxford":["White Oxford shirt","Button-down collar. It shows above the half-zip and dresses it up for dinner","Tops"],
   "h-btee":["Black T-shirt","The underlayer when white is one colour too many","Tops"],
   "h-vthermal":["V-neck Heattech top (beige)","Stays hidden when the henley is open","Base layer"],
   "h-tee":["White T-shirt","The normal underlayer. Thick cotton looks best","Tops"],
@@ -131,7 +132,7 @@ const LOOKS = [
   dad:{top:["d-shirt","d-navy","d-coat"],b:"h-charcoal",s:"d-shoe",a:["gloves-black"]}, mum:{top:["r-thermal","m-roll","m-coat"],b:"m-navy",s:"m-shoe",a:[]}},
  {t:"Soft landing", idea:"Easy layers that come off one by one, because KL is still 26 °C at midnight.",
   col:[["#34466a","Denim",50],["#53555a","Dark layers",35],["#f4f2ed","White",15]],
-  trick:"Start with the white T-shirt. It has to look good on its own when we land.",
+  trick:"Start with the T-shirt. It has to look good on its own when we land.",
   feel:[["11:00","Akasaka",2],["12:30","Narita",2],["23:40","KLIA",30]],
   tips:["Wear the heaviest jacket and shoes, and save the space in the suitcase.","Slip-on shoes and no belt make security quicker.","Heattech goes in the suitcase today."],
   dad:{top:["d-shirt","d-navy","d-padded"],b:"d-cord",s:"d-shoe",a:[]}, mum:{top:["r-tee","m-rose","m-down"],b:"m-navy",s:"m-shoe",a:[]}}
@@ -194,14 +195,14 @@ const HIM = [
    {n:"Coat + denim shirt", pl:"walk night", top:[TE,"a-denim","a-coat"], b:"a-bjean", s:"a-runner", a:XB, why:"A warm one for the evening. The shirt is your one blue thing, between the white T-shirt and the long black coat."},
    {n:"Leather + henley", pl:"walk night", top:[TE,"a-henley","a-leather"], b:"a-light", s:"a-runner", a:XB, why:"All black on top and the lightest jeans below, so you stand out under the signs. It's light, so take the thin vest for the night."}]},
  {idea:"Black on top, the lightest jeans and white sneakers. The gate is already bright red, so simple colours look best in front of it.",
-  trick:"Leave the coat open and pull the zip down a little, so the white T-shirt shows at the neck.",
-  mix:[{n:"Coat + half-zip", pick:1, pl:"shrine smart walk", top:[TE,"a-half","a-coat"], b:"a-light", s:"a-runner", a:XB, why:"Soft shoes for Asakusa and Ginza, and the long coat keeps it smart enough for the farewell dinner. Pale jeans show every mark, so be careful with the street food."},
+  trick:"Leave the coat open and pull the zip down a little, so the white collar shows. Keep the collar points inside the half-zip.",
+  mix:[{n:"Half-zip + white Oxford", pick:1, pl:"shrine smart walk", top:["h-oxford","a-half","a-coat"], b:"a-light", s:"a-runner", a:XB, why:"The white collar makes it smart enough for the farewell dinner, and the soft shoes are good for Asakusa and Ginza. Pale jeans show every mark, so be careful with the street food."},
    {n:"Brown + polo", y:1, pl:"shrine smart", top:[T0,"a-polo","a-brown"], b:"a-trouser", s:"a-boot", a:XB, why:"Three browns in a row, and smart enough for the farewell dinner."},
    {n:"Coat + cardigan", pl:"smart shrine", top:[TE,"a-cardi","a-coat"], b:"a-trouser", s:"a-boot", a:XB, why:"The collar makes the cardigan look like a shirt, so it suits the farewell dinner."},
    {n:"Brown + denim shirt", pl:"shrine smart", top:[TE,"a-denim","a-brown"], b:"a-trouser", s:"a-boot", a:XB, why:"Blue between two browns. Buttoned up, the shirt is smart enough for the farewell dinner."},
    {n:"Henley + brown trousers", pl:"shrine smart", top:[TE,"a-henley","a-brown"], b:"a-trouser", s:"a-boot", a:XB, why:"Black between two browns. Open the top two buttons, so the white T-shirt shows at the neck."}]},
- {idea:"The heavy leather jacket goes on you, not in the suitcase. Underneath, just a white T-shirt for KL.",
-  mix:[{n:"Leather + light knit", pick:1, pl:"plane walk", top:[TE,"a-knit","a-leather"], b:"a-blue", s:"a-runner", a:XF, why:"The knit is soft for the flight. Take it off before landing, because the white T-shirt is all you need in KL. The boots and the long coat go in the suitcase."},
+ {idea:"The heavy leather jacket goes on you, not in the suitcase. Underneath, just a T-shirt for KL.",
+  mix:[{n:"Hoodie + black tee", pick:1, pl:"plane walk", top:["h-btee","a-hood","a-leather"], b:"a-light", s:"a-runner", a:XF, why:"The hoodie is soft for the flight, and the hood makes a good pillow. Take it off before landing, because the black T-shirt is all you need in KL. The boots and the long coat go in the suitcase."},
    {n:"Leather + half-zip", y:3, pl:"plane walk", top:[TE,"a-half","a-leather"], b:"a-blue", s:"a-runner", a:XF, why:"Your photo outfit with the leather jacket. Soft shoes for the flight. The boots and the long coat go in the suitcase."},
    {n:"Leather + hoodie", pl:"plane", top:[TE,"a-hood","a-leather"], b:"a-bjean", s:"a-boot", a:XF, why:"The hood makes a good pillow on the flight, and wearing the boots frees more space in the suitcase."},
    {n:"Leather + denim shirt", pl:"plane walk", top:[TE,"a-denim","a-leather"], b:"a-bjean", s:"a-runner", a:XF, why:"The easy one, and the shirt works open over the T-shirt in KL."},
@@ -268,14 +269,14 @@ const HER = [
    {n:"Fur + white shirt", y:1, pl:"night smart", top:[T1,WR,"w-white","w-fur"], b:"w-bjean", s:"w-cboot", a:XG, why:"The dressiest of the four. This is the longest walking day, so only if the cream boots are comfortable."},
    {n:"Fur over denim jacket", pl:"walk night", top:[T1,"w-broll","w-djk","w-fur"], b:"w-black", s:"w-run", a:XG, why:"A warm one for the night view. The denim is your one blue thing, between the black roll-neck and the dark fur. Take the fur off in the shops."}]},
  {idea:"A long coat over pale blue and black. Nothing red, so you both stand out from the gate.",
-  pair:"Two long coats, and the same pale blue the other way round: Adrian's jeans, Shanelle's shirt. He's black on top, she's black below.",
+  pair:"Two long coats with a shirt collar showing on both, his white and hers pale blue. That same pale blue is in Adrian's jeans, and black is on his top half and her trousers.",
   trick:"Leave the coat open, so the pale blue shows. It's the colour that ties you together.",
   mix:[{n:"Coat + blue shirt", fit:1, pl:"shrine smart walk", top:[T1,WR,"w-blue","w-coat"], b:"w-black", s:"w-run", a:XG, why:"Soft shoes for Asakusa and Ginza, and the long coat is smart enough for the farewell dinner. Black trousers don't show street food."},
    {n:"Belted + black roll-neck", y:1, pl:"shrine smart walk", top:[T1,"w-broll","w-belt"], b:"w-bjean", s:"w-run", a:XG, why:"Good for the gate photo in the morning, with soft shoes for Asakusa and Ginza, and smart enough for the farewell dinner."},
    {n:"Coat + grey cardigan", pl:"shrine smart", top:[T1,WR,"w-grey","w-coat"], b:"w-cream", s:"w-boot", a:XG, why:"Calm greys and cream in front of the red. Warmer than the belted jacket."},
    {n:"Check + brown polo", pl:"shrine smart", top:[T1,"w-polo","w-check"], b:"w-wide", s:"w-boot", a:XG, why:"Brown checks, a dark brown polo and dark trousers. A warm one for a cold morning."}]},
  {idea:"The flight outfit again, now with the long coat. Easy layers that come off one by one.",
-  pair:"Grey knits, blue jeans and white T-shirts on both, almost the way you flew in.",
+  pair:"Soft grey on top and blue jeans on both of you. His jeans are pale and hers are darker, and his black leather stands out next to her taupe coat.",
   trick:"Wear the coat on the plane, so there's more room in the suitcase for shopping.",
   mix:[{n:"Coat + grey cardigan", fit:1, pl:"plane walk", top:[TW,"w-grey","w-coat"], b:"w-bjean", s:"w-run", a:XF, why:"The softest one for the flight. Take the cardigan off before landing, because the T-shirt is all you need in KL."},
    {n:"Coat + blue shirt", y:1, pl:"plane walk", top:[WR,"w-blue","w-coat"], b:"w-indigo", s:"w-run", a:XF, why:"Soft shoes for the flight. Wearing the coat leaves more room for shopping."},
@@ -286,7 +287,7 @@ HER.forEach((h, i) => { LOOKS[i].her = {...h.mix[0], idea: h.idea, trick: h.tric
 
 // What each person owns. closet: everything that can be swapped in "Mix your own"; add: things that were not in the photos
 const OWN = {
-  him: {his:"his", n:18, add:["a-vest"], cold:"wear the thin vest and gloves", mild:"no need for the vest",
+  him: {his:"his", n:18, all:20, add:["a-vest"], cold:"wear the thin vest and gloves", mild:"no need for the vest",
     closet:{Jacket:["a-coat","a-brown","a-leather"], Top:["a-half","a-hood","a-knit","a-cardi","a-denim","a-polo","a-zip","a-henley"], Bottom:["a-light","a-blue","a-bjean","a-trouser"], Shoes:["a-boot","a-runner"]},
     warm:{"a-coat":4,"a-brown":3,"a-leather":2,"a-half":2.5,"a-hood":2,"a-knit":2,"a-cardi":1.5,"a-zip":1.5,"a-polo":1,"a-denim":1,"a-henley":1},
     short:{"a-coat":"Coat","a-brown":"Brown jacket","a-leather":"Leather jacket","a-half":"half-zip","a-hood":"hoodie","a-knit":"light knit","a-cardi":"cardigan","a-polo":"polo","a-zip":"black zip","a-henley":"henley","a-denim":"denim shirt","a-blue":"Blue jeans","a-light":"Light jeans","a-bjean":"Black jeans","a-trouser":"Brown trousers","a-boot":"boots","a-runner":"white shoes"},
@@ -316,7 +317,7 @@ const mainTop = (o, who) => o.top.slice().reverse().find(id => OWN[who].closet.T
 const warmth = (m, who) => { const W = OWN[who].warm, top = mainTop(m, who); return (m.flat ? 0 : W[m.top[m.top.length - 1]]) + W[top] + (m.top.includes("a-vest") ? 1 : 0) + (top !== "a-denim" && m.top.includes("a-denim") ? 1 : 0) + (top !== "a-henley" && m.top.includes("a-henley") ? .5 : 0) + (top === "a-zip" && m.top.includes("a-knit") ? 1.5 : 0) + (top !== "w-roll" && m.top.includes("w-roll") ? 1 : 0); };
 const ALLMIX = {};
 for (const who in OWN) ALLMIX[who] = LOOKS.flatMap((L, i) => L[who].mix.map((m, k) => {
-  const S = OWN[who].short, top = mainTop(m, who), j = m.flat ? null : m.top[m.top.length - 1], w = warmth(m, who), T = S[top] + (top !== "a-denim" && m.top.includes("a-denim") ? " over denim shirt" : top !== "a-henley" && m.top.includes("a-henley") ? " over henley" : top === "a-zip" && m.top.includes("a-knit") ? " over light knit" : m.top.includes("h-btee") ? " over black T-shirt" : "");
+  const S = OWN[who].short, top = mainTop(m, who), j = m.flat ? null : m.top[m.top.length - 1], w = warmth(m, who), T = S[top] + (top !== "a-denim" && m.top.includes("a-denim") ? " over denim shirt" : top !== "a-henley" && m.top.includes("a-henley") ? " over henley" : top === "a-zip" && m.top.includes("a-knit") ? " over light knit" : m.top.includes("h-btee") ? " over black T-shirt" : m.top.includes("h-oxford") ? " over white Oxford" : "");
   return {i, k, m, name: j ? S[j] + " + " + T : T[0].toUpperCase() + T.slice(1) + " + white T-shirt", sub: S[m.b] + ", " + S[m.s], we: !j ? "plane" : w >= 5 ? "cold" : w > 3.5 ? "city" : "mild", pl: m.pl.split(" ")};
 }));
 // ---- Extra Warm Heattech: 0 = skip it, 1 = top, 2 = top and leggings ----
@@ -335,7 +336,7 @@ function heat(i, o, who){
 function dress(i, o, who){
   const h = heat(i, o, who), hers = who === "her" || who === "mum", top = o.top.filter(id => !/thermal/.test(id)), v = o.top.includes("h-vthermal");
   if (i === 1 && OWN[who]){ const t = who === "him" ? TE : TW, c = mainTop(o, who); while (top[0] !== c) top.shift(); top.unshift(t); } // the T-shirt from the flight stays on
-  if (h) top.unshift(hers ? "r-thermal" : v ? "h-vthermal" : "h-thermal"); else if (who === "him" && !/tee/.test(top[0])) top.unshift("h-tee");
+  if (h) top.unshift(hers ? "r-thermal" : v ? "h-vthermal" : "h-thermal"); else if (who === "him" && !/tee|oxford/.test(top[0])) top.unshift("h-tee");
   return {...o, top, a: [...o.a, /boots?\b/.test(o.s) && o.s !== "w-cboot" ? "socks-dark" : "socks-white"], legs: h > 1 ? (hers ? "r-legs" : "h-legs") : null, heat: h};
 }
 const FIRE = ["", "🔥", "🔥🔥"];
@@ -478,7 +479,7 @@ function flatLay(o){
   const h = id => WSIZE[id][1] / WSIZE[id][0] * WSIZE[id][2], out = [];
   const put = (id, x, y, k = 1, r = 0, z = 1, role = "") => out.push({id, x, y, w: WSIZE[id][2] * k, h: h(id) * k, r, z, role});
   // The Heattech always lies on the right, so the fire mark is in the same place every day
-  const hot = o.top.find(id => /thermal/.test(id)), tops = o.top.filter(id => id !== hot), jacket = o.flat ? null : tops.pop(); const under = tops.length > 1 && /tee|w-roll/.test(tops[0]), base = under ? tops[0] : null, mids = under ? tops.slice(1) : tops;
+  const hot = o.top.find(id => /thermal/.test(id)), tops = o.top.filter(id => id !== hot), jacket = o.flat ? null : tops.pop(); const under = tops.length > 1 && /tee|oxford|w-roll/.test(tops[0]), base = under ? tops[0] : null, mids = under ? tops.slice(1) : tops;
   const long = jacket && h(jacket) > 90;
   let H = 200, right = 130;
   if (jacket){
@@ -487,7 +488,7 @@ function flatLay(o){
     else if (mids.length === 2){ put(mids[0], 99, 0, .96, -1, 1, "under"); put(mids[1], 106, 15, .96, 2, 2, "mid"); }
     else put(mids[0], Math.min(102, 200 - WSIZE[mids[0]][2]), 6, 1, 2, 2, "mid");
     const showBase = !!base, px = long ? 75 : 66;
-    const big = long && base === "w-roll"; // next to the long coat, with the shoes below it
+    const big = long && /w-roll|oxford/.test(base); // next to the long coat, with the shoes below it
     if (big) put(base, 1, 123, .64, -2, 1, "base");
     else if (showBase) put(base, long ? 2 : 3, long ? 124 : 88, long ? .5 : .74, -2, 1, "base");
     put(o.b, px, long ? Math.max(90, h(jacket) - 20) : 84, 1, 1, 2, "bottom");
@@ -562,7 +563,7 @@ function drawOutfits(){
   const lay = [...o.top.filter(isHot), ...(o.legs ? [o.legs] : []), ...o.top.filter(id => !isHot(id))].map(id => [id, isHot(id) ? "🔥" : ofNum(o, id)]), rest = [o.b, o.s, ...o.a].map(id => [id, 0]);
   const li = ([id, n]) => '<button type="button" class="of-li" data-id="' + id + '">' + (n ? (n === "🔥" ? '<i class="fi">' : "<i>") + n + "</i>" : '<i class="no"></i>') + "<span><b>" + esc(WEAR[id][0]) + "</b>" + (WEAR[id][1] ? "<small>" + esc(WEAR[id][1]) + "</small>" : "") + "</span>" + ofAdd(id) + "</button>";
   const col = P.mix ? ofOwnCol(o, ofWho) : L.col, trick = !P.mix || r === P.mix[0] ? P.trick || L.trick : "";
-  v.innerHTML = '<div class="ck-top"><a class="ck-back" href="#">‹ Back to the plan</a></div><h1>Outfits</h1>' + ofTabs() + '<p class="ck-sub">' + (P.mix ? WHO[ofWho] + "'s looks use " + OWN[ofWho].his + " own clothes: " + OWN[ofWho].n + " pieces, mixed a different way each day." : "One look a day, all from one small suitcase.") + " 🔥 is the Extra Warm Heattech." + "</p>" +
+  v.innerHTML = '<div class="ck-top"><a class="ck-back" href="#">‹ Back to the plan</a></div><h1>Outfits</h1>' + ofTabs() + '<p class="ck-sub">' + (P.mix ? WHO[ofWho] + "'s looks use " + OWN[ofWho].his + " own clothes: " + (OWN[ofWho].all || OWN[ofWho].n) + " pieces, mixed a different way each day." : "One look a day, all from one small suitcase.") + " 🔥 is the Extra Warm Heattech." + "</p>" +
     '<div class="of-days">' + DAYS.slice(0, LOOKS.length).map((x, k) => '<button type="button" data-d="' + k + '" class="' + (k === i ? "on" : "") + '" style="--dc:' + dcol(x) + '"><b>Day ' + x.Day + "</b>" + esc(fmtDate(x.Date).replace(/,? .*$/, "")) + (h => h ? " " + FIRE[h] : "")(heat(k, ofO(k, ofWho), ofWho)) + "</button>").join("") + "</div>" +
     '<div class="of-who" role="group" aria-label="Whose outfit">' + Object.entries(WHO).map(([k, n]) => '<button type="button" data-w="' + k + '" aria-pressed="' + (k === ofWho) + '">' + n + "</button>").join("") + "</div>" +
     '<div class="of-head"><small>Day ' + d.Day + " · " + esc(d.Title) + "</small><h2>" + esc(L.t) + "</h2><p>" + esc(P.idea || L.idea) + "</p></div>" + ofMixes(i, P, r) +
@@ -591,7 +592,7 @@ const OWNCOL = {"a-coat":["#262629","Black"],"a-brown":["#40312b","Dark brown"],
 const ofOwnCol = (o, who) => { const m = new Map(); // same colour twice becomes one bar
   [[o.flat ? null : o.top[o.top.length - 1], 45], [o.b, 35], [mainTop(o, who), o.flat ? 65 : 20]].forEach(([id, n]) => { if (!id) return; const [c, name] = OWNCOL[id], x = m.get(name); x ? x[2] += n : m.set(name, [c, name, n]); }); return [...m.values()]; };
 // ---- Do the two outfits go together? They match when a jacket, top or bottom of one shares a colour with the other's.
-const FAM = {Black:["#28282a",/h-btee|a-(coat|leather|half|zip|henley|bjean|boot)|w-(tweed|broll|black|wide)/], Grey:["#85878b",/a-(hood|knit|cardi)|w-grey/], Brown:["#4a342b",/a-(brown|trouser)|w-(check|fur|polo|brown|boot)/], "Taupe and cream":["#cbb99b",/a-polo|w-(coat|belt|cream|run|cboot)/], "Denim blue":["#3f5f82",/a-(denim|light|blue)|w-(djk|blue|bjean|indigo)/], White:["#f4f2ed",/h-tee|a-(runner|knit)|w-(roll|white)/]};
+const FAM = {Black:["#28282a",/h-btee|a-(coat|leather|half|zip|henley|bjean|boot)|w-(tweed|broll|black|wide)/], Grey:["#85878b",/a-(hood|knit|cardi)|w-grey/], Brown:["#4a342b",/a-(brown|trouser)|w-(check|fur|polo|brown|boot)/], "Taupe and cream":["#cbb99b",/a-polo|w-(coat|belt|cream|run|cboot)/], "Denim blue":["#3f5f82",/a-(denim|light|blue)|w-(djk|blue|bjean|indigo)/], White:["#f4f2ed",/h-(tee|oxford)|a-(runner|knit)|w-(roll|white)/]};
 const famOf = id => Object.keys(FAM).filter(k => FAM[k][1].test(id));
 function ofMatch(a, wa, b, wb){
   const main = (o, w) => new Set([o.flat ? null : o.top[o.top.length - 1], mainTop(o, w), o.b].filter(Boolean).flatMap(famOf)), all = o => new Set([...o.top, o.s, o.b].flatMap(famOf));
@@ -606,7 +607,7 @@ function ofFlight(i){
   const same = fly.s === cold.s, wear = [...fly.top, fly.b, fly.s], add = [cold.top[cold.top.length - 1], ...cold.top.filter(id => id === "a-vest"), ...cold.top.filter(isHot), ...(cold.legs ? [cold.legs] : []), ...cold.a.filter(id => /glove/.test(id))];
   return '<h3>From the flight to Day 1</h3><div class="of-hand">' + row("Wear on the flight", same ? "It all stays on for Day 1" : "It all stays on for Day 1, except the shoes", wear) + row("+ Hand carry, only this", "Goes on top on Day 1", add) + (same ? "" : row("+ Top of the suitcase", "Change before Oshino Hakkai", [cold.s, cold.a[cold.a.length - 1]])) + "</div>";
 }
-const FLNAME = id => /thermal/.test(id) ? "Heattech top" : /legs/.test(id) ? "Leggings" : /glove/.test(id) ? "Gloves" : /tee/.test(id) ? "T-shirt" : /socks/.test(id) ? "Socks" : (x => x[0].toUpperCase() + x.slice(1))(OWN[ofWho].short[id] || WEAR[id][0]);
+const FLNAME = id => /thermal/.test(id) ? "Heattech top" : /legs/.test(id) ? "Leggings" : /glove/.test(id) ? "Gloves" : /tee/.test(id) ? "T-shirt" : /oxford/.test(id) ? "Oxford shirt" : /socks/.test(id) ? "Socks" : (x => x[0].toUpperCase() + x.slice(1))(OWN[ofWho].short[id] || WEAR[id][0]);
 function ofPair(i, o){
   const ids = Object.keys(WHO).filter(k => OWN[k]), other = ids.find(k => k !== ofWho); if (!OWN[ofWho] || !other) return "";
   const p = dress(i, ofO(i, other), other), m = ofMatch(o, ofWho, p, other), L = LOOKS[i][other].mix, firsts = ofCur() === LOOKS[i][ofWho].mix[0] && ofO(i, other) === L[0]; // the reason is about the two number ones
