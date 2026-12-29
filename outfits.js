@@ -561,8 +561,8 @@ function ofFeels(i){ const v = LOOKS[i].feel.map(x => x[2]).filter(x => x != nul
 function drawOutfitCard(d){
   const box = document.getElementById("ofcard"), i = +d.Day, L = LOOKS[i]; if (!box) return; if (!L){ box.innerHTML = ""; return; }
   const o = dress(i, ofO(i, ofWho), ofWho), f = ofFeels(i), adv = ofAdvice(i), col = L[ofWho].mix ? ofOwnCol(o, ofWho) : L.col;
-  const th = [o.top[o.top.length - 1], o.top[o.top.length - 2], o.b, o.s];
-  box.innerHTML = '<a class="ofc" href="#outfits-' + i + '"><span class="ofc-p">' + th.map((id, k) => '<img src="' + pic(id) + '" alt="" style="width:' + (WSIZE[id][2] * (k === 3 ? 1.1 : .56)).toFixed(0) + 'px">').join("") + "</span>" +
+  const pk = peeks(o, ofWho).reverse(), th = [[o.flat ? null : o.top[o.top.length - 1], "j", .56], [mainTop(o, ofWho), "t", .52], [pk[0], "u", .42], [pk[1], "v", .42], [o.b, "b", .56]].filter(x => x[0]); // jacket, middle layer, what peeks out under it, trousers
+  box.innerHTML = '<a class="ofc" href="#outfits-' + i + '"><span class="ofc-p' + (o.flat ? " flat" : "") + '">' + th.map(([id, c, w]) => '<img class="' + c + '" src="' + pic(id) + '" alt="' + esc(WEAR[id][0]) + '" style="width:' + (WSIZE[id][2] * w).toFixed(0) + 'px">').join("") + "</span>" +
     '<span class="ofc-t"><small>What to wear</small><b>' + esc(L.t) + "</b><span>" + (o.heat ? "<strong>" + FIRE[o.heat] + " Heattech top" + (o.heat > 1 ? " + leggings" : "") + "</strong>" : "No Heattech") + "<br>Feels like " + f[0] + " to " + f[1] + " °C</span>" + '<em>' + col.map(c => '<i style="background:' + c[0] + '"></i>').join("") + "</em></span><u>›</u></a>" +
     (adv && adv.a.length ? '<div class="ofc-a">' + esc(adv.a[0]) + "</div>" : "");
 }
