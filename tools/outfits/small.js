@@ -81,9 +81,22 @@ T.hobo=o=>{const c=o.col,q=d=>d.replace(/(-?[\d.]+) (-?[\d.]+)/g,(_,a,b)=>(30+a*
   {d:q('M352 660 C380 646 402 660 404 676 C440 684 492 706 498 730 C496 756 460 752 430 734 C400 716 380 700 366 694 C350 690 344 672 352 660 Z'),fab:f,col:sh(c,1.05),edge:14,puff:12,lift:8,wr:.8},
   {d:q('M30 572 C60 546 104 546 112 576 L130 640 C124 676 80 700 40 690 C32 660 26 610 30 572 Z'),fab:f,col:sh(c,1.05),edge:22,puff:18,lift:9,wr:1.2,folds:[[q('M50 580 C70 620 80 650 70 690'),12,-6,6]]},
   {d:q('M1340 584 C1360 556 1400 544 1416 552 C1450 580 1474 620 1478 660 C1440 640 1390 640 1364 646 C1350 630 1338 606 1340 584 Z'),fab:f,col:sh(c,1.05),edge:22,puff:18,lift:9,wr:1.2,folds:[[q('M1376 570 C1410 590 1440 620 1460 650'),12,-6,6]]}]}};
-// Rings lying on the table: one gold band, then two silver ones. Shown larger than real, or nobody would see them
+// Rings lying on the table: one gold band, or two silver ones. Shown larger than real, or nobody would see them
 T.rings=o=>{const ring=(x,y,r,w,col)=>({d:z=>{z.beginPath();z.lineWidth=w;z.ellipse(x,y,r,r*.94,0,0,7);z.stroke()},fab:'metal',col,edge:w/2,puff:w*.55,lift:12,wr:0,spec:.75});
-  return{seed:241,u:o.u||32,sc:.24,panels:[ring(200,560,128,40,o.gold||'#d9a441'),ring(520,470,122,30,o.silver||'#c3c6ca'),ring(700,630,122,38,o.silver||'#c3c6ca')]}};
+  return{seed:241,u:o.u||32,sc:.24,panels:o.gold?[ring(450,560,128,40,'#d9a441')]:[ring(360,480,122,30,'#c3c6ca'),ring(540,640,122,38,'#c3c6ca')]}};
+// Steel chronograph: black bezel, silver dial with three black counters, black strap. No name or logo on it
+T.watch=o=>{const cx=450,cy=550,dot=(x,y,r)=>z=>{z.beginPath();z.arc(x,y,r,0,7);z.fill()},ring=(r,w,dash)=>z=>{z.beginPath();z.lineWidth=w;if(dash)z.setLineDash(dash);z.arc(cx,cy,r,0,7);z.stroke();z.setLineDash([])},
+  ray=(a,r1,r2,w)=>z=>{const t=a*Math.PI/180;z.lineWidth=w;z.lineCap='butt';z.beginPath();z.moveTo(cx+Math.sin(t)*r1,cy-Math.cos(t)*r1);z.lineTo(cx+Math.sin(t)*r2,cy-Math.cos(t)*r2);z.stroke()},
+  all=l=>z=>l.forEach(f=>f(z)),st='#c4c7cb',sub=[[368,582],[532,582],[450,656]],M=(d,c,e,p,l,x={})=>({d,fab:'metal',col:c||st,edge:e||6,puff:p||6,lift:l??4,wr:0,...x}),R=(d,c,e,p,l,x={})=>({d,fab:'rubber',col:c,edge:e||6,puff:p||5,lift:l??4,wr:0,...x});
+  return{seed:243,u:o.u||34,sc:.3,panels:[
+  R('M356 400 L366 118 Q450 100 534 118 L544 400 Z','#29292c',26,16,10,{folds:[['M398 124 L394 390',10,5,5],['M502 124 L506 390',10,5,5]],spec:.12}),R('M356 700 L366 982 Q450 1000 534 982 L544 700 Z','#29292c',26,16,10,{folds:[['M398 976 L394 710',10,5,5],['M502 976 L506 710',10,5,5]],spec:.12}),
+  M(['M640 520 L692 526 L692 574 L640 580 Z','M606 424 L648 396 L668 424 L628 456 Z','M606 676 L648 704 L668 676 L628 644 Z'],'#b4b7bb',8,9,8),
+  M(['M318 392 L352 356 L382 356 L382 460 L300 480 Z','M582 392 L548 356 L518 356 L518 460 L600 480 Z','M318 708 L352 744 L382 744 L382 640 L300 620 Z','M582 708 L548 744 L518 744 L518 640 L600 620 Z'],st,12,13,8),
+  M(dot(cx,cy,212),st,16,16,10),R(dot(cx,cy,199),'#202124',12,10,3,{spec:.5}),R(ring(179,13,[3.4,20.03]),'#e6e6e3',1,0,0,{spec:0}),
+  M(dot(cx,cy,158),'#e4e4e2',4,2,0),R(dot(cx,cy,152),'#cfcfcb',6,1,0,{spec:.12}),
+  M(all([0,30,60,90,120,150,180,210,240,270,300,330].map(a=>ray(a,118,143,8))),'#77797d',2,3,2),
+  ...sub.flatMap(([x,y])=>[M(dot(x,y,45),'#dcdcda',4,3,2),R(dot(x,y,40),'#222327',5,-2,0,{spec:.2}),R(z=>{z.lineWidth=4;z.beginPath();z.moveTo(x,y);z.lineTo(x+4,y-28);z.stroke()},'#efefec',1,1,0)]),
+  R(all([ray(302,-10,84,17),ray(56,-10,128,14)]),'#5d6064',4,5,4),R(all([ray(302,22,78,8),ray(56,22,122,6)]),'#f6f6f3',2,2,0,{spec:0}),M(dot(cx,cy,12),'#a9acb0',5,6,3)]}};
 // Thin chain necklace, laid in a loop with the clasp at the top
 T.neck=o=>{const p='M430 190 C230 260 150 470 210 690 C260 860 370 930 450 930 C530 930 640 860 690 690 C750 470 670 260 470 190';
   const chain=(w,dash,off,k)=>({d:z=>{z.lineWidth=w;z.lineCap='round';z.setLineDash(dash);z.lineDashOffset=off;z.stroke(new Path2D(p));z.setLineDash([])},fab:'metal',col:sh(o.col,k),edge:w/2,puff:w*.6,lift:9,wr:0,spec:.8});

@@ -2,7 +2,7 @@
 // "Him" and "Her" use their real clothes (ids starting a- and w-). Dad and Mum are ideas until we know what they own.
 // The pictures in wear/ are drawn by tools/outfits/, never photos.
 // [width px, height px, real width in cm]
-const WSIZE = {"x-bag":[368,340,56.8],"x-rings":[199,111,17.3],"x-neck":[150,213,12.3],"h-vthermal":[199,243,30.7],"h-btee":[379,365,81],"h-oxford":[461,368,98.5],"h-soxford":[465,379,99.4],"h-thermal":[199,243,30.7],"d-halfzip":[448,407,95.7],"d-shoe":[231,297,22.9],"m-oat":[440,355,94],"gloves-black":[220,290,22.9],"r-thermal":[199,243,30.7],"d-coat":[423,465,90.4],"d-roll":[448,415,95.7],"m-rose":[436,355,93.2],"m-roll":[438,408,93.6],"h-charcoal":[245,522,52.4],"boots-black":[295,330,29.5],"d-padded":[454,400,97],"d-navy":[448,362,95.7],"m-coat":[413,486,88.2],"m-navy":[251,522,53.6],"h-tee":[379,365,81],"r-tee":[379,328,81],"d-shirt":[448,400,95.7],"d-cord":[248,522,53],"m-down":[436,380,93.2],"m-shoe":[231,297,22.9],"a-leather":[457,369,97.6],"a-zip":[446,369,95.3],"a-half":[457,407,97.6],"a-blue":[282,522,60.3],"a-runner":[330,230,32.7],"a-brown":[459,368,98.1],"a-knit":[459,355,98.1],"a-hood":[452,451,96.6],"a-light":[285,522,60.9],"a-denim":[463,368,98.9],"a-cardi":[450,378,96.2],"a-boot":[295,330,29.5],"a-bjean":[276,522,59],"a-coat":[434,576,92.7],"a-polo":[452,366,96.6],"a-vest":[275,321,58.8],"a-trouser":[269,522,57.5],"a-henley":[442,352,94.4],"w-coat":[424,565,90.6],"w-tweed":[429,346,91.7],"w-white":[450,368,96.2],"w-red":[436,355,93.2],"w-black":[249,525,53.2],"w-boot":[268,287,29.8],"w-check":[457,365,97.6],"w-roll":[423,379,90.4],"w-djk":[448,369,95.7],"w-polo":[427,366,91.2],"w-wide":[331,545,70.7],"w-cboot":[268,287,29.8],"w-fur":[472,379,100.9],"w-broll":[423,379,90.4],"w-brown":[448,368,95.7],"w-bjean":[307,538,65.6],"w-cream":[276,519,59],"w-belt":[424,389,90.6],"w-blue":[450,368,96.2],"w-grey":[419,339,89.5],"w-indigo":[265,519,56.6],"w-run":[321,202,31.8],"h-legs":[191,466,40.8],"r-legs":[185,446,39.5],"w-glove":[220,290,22.9],"socks-white":[228,245,25.8],"socks-dark":[228,245,25.8]};
+const WSIZE = {"x-watch":[148,277,12.1],"x-bag":[368,340,56.8],"x-gold":[81,77,7],"x-silver":[120,111,10.4],"x-neck":[150,213,12.3],"h-vthermal":[199,243,30.7],"h-btee":[379,365,81],"h-oxford":[461,368,98.5],"h-soxford":[465,379,99.4],"h-thermal":[199,243,30.7],"d-halfzip":[448,407,95.7],"d-shoe":[231,297,22.9],"m-oat":[440,355,94],"gloves-black":[220,290,22.9],"r-thermal":[199,243,30.7],"d-coat":[423,465,90.4],"d-roll":[448,415,95.7],"m-rose":[436,355,93.2],"m-roll":[438,408,93.6],"h-charcoal":[245,522,52.4],"boots-black":[295,330,29.5],"d-padded":[454,400,97],"d-navy":[448,362,95.7],"m-coat":[413,486,88.2],"m-navy":[251,522,53.6],"h-tee":[379,365,81],"r-tee":[379,328,81],"d-shirt":[448,400,95.7],"d-cord":[248,522,53],"m-down":[436,380,93.2],"m-shoe":[231,297,22.9],"a-leather":[457,369,97.6],"a-zip":[446,369,95.3],"a-half":[457,407,97.6],"a-blue":[282,522,60.3],"a-runner":[330,230,32.7],"a-brown":[459,368,98.1],"a-knit":[459,355,98.1],"a-hood":[452,451,96.6],"a-light":[285,522,60.9],"a-denim":[463,368,98.9],"a-cardi":[450,378,96.2],"a-boot":[295,330,29.5],"a-bjean":[276,522,59],"a-coat":[434,576,92.7],"a-polo":[452,366,96.6],"a-vest":[275,321,58.8],"a-trouser":[269,522,57.5],"a-henley":[442,352,94.4],"w-coat":[424,565,90.6],"w-tweed":[429,346,91.7],"w-white":[450,368,96.2],"w-red":[436,355,93.2],"w-black":[249,525,53.2],"w-boot":[268,287,29.8],"w-check":[457,365,97.6],"w-roll":[423,379,90.4],"w-djk":[448,369,95.7],"w-polo":[427,366,91.2],"w-wide":[331,545,70.7],"w-cboot":[268,287,29.8],"w-fur":[472,379,100.9],"w-broll":[423,379,90.4],"w-brown":[448,368,95.7],"w-bjean":[307,538,65.6],"w-cream":[276,519,59],"w-belt":[424,389,90.6],"w-blue":[450,368,96.2],"w-grey":[419,339,89.5],"w-indigo":[265,519,56.6],"w-run":[321,202,31.8],"h-legs":[191,466,40.8],"r-legs":[185,446,39.5],"w-glove":[220,290,22.9],"socks-white":[228,245,25.8],"socks-dark":[228,245,25.8]};
 // id: [name, why we pack it, group]
 const WEAR = {
   "a-coat":["Long black coat","Double-breasted, below the knee. Buttoned up, it covers the most","Jackets"],
@@ -58,7 +58,9 @@ const WEAR = {
   "socks-white":["White socks","With the light shoes. Shoes come off at some restaurants, so they show","Extras"],
   "socks-dark":["Dark socks","With the boots. Thick ones for the Fuji days","Extras"],
   "x-bag":["Black leather bag","Every day. Soft leather, so keep it dry in the snow","Extras"],
-  "x-rings":["Rings: one gold, two silver","Gold engagement ring on the left hand, two silver on the right. Pull the gloves off slowly, cold fingers get thinner","Extras"],
+  "x-watch":["Watch","Black strap, silver dial. On the wrist every day","Extras"],
+  "x-gold":["Gold engagement ring","Left hand, every day. Pull the gloves off slowly, cold fingers get thinner","Extras"],
+  "x-silver":["Two silver rings","Right hand. Not on the flight days: carry them in the bag","Extras"],
   "x-neck":["Thin silver necklace","Under an open collar, or on top of the T-shirt or knit","Extras"],
   "gloves-black":["Black gloves","Touch-screen tips, for the photos","Extras"],
   "r-thermal":["Extra Warm Heattech top","Goes on first, against the skin","Base layer"],
@@ -341,7 +343,8 @@ function dress(i, o, who){
   const h = heat(i, o, who), hers = who === "her" || who === "mum", top = o.top.filter(id => !/thermal/.test(id)), v = o.top.includes("h-vthermal");
   if (i === 1 && OWN[who]){ const t = who === "him" ? TE : TW, c = mainTop(o, who); while (top[0] !== c) top.shift(); top.unshift(t); } // the T-shirt from the flight stays on
   if (h) top.unshift(hers ? "r-thermal" : v ? "h-vthermal" : "h-thermal"); else if (who === "him" && !/tee|oxford/.test(top[0])) top.unshift("h-tee");
-  return {...o, top, a: [...o.a, ...(who === "him" ? ["x-bag", "x-rings", ...(o.neck || neckShows(top) ? ["x-neck"] : [])] : []), /boots?\b/.test(o.s) && o.s !== "w-cboot" ? "socks-dark" : "socks-white"], legs: h > 1 ? (hers ? "r-legs" : "h-legs") : null, heat: h};
+  return {...o, top, a: [...o.a, ...(who === "him" ? ["x-bag", "x-watch", "x-gold", ...(i > 1 && i < LOOKS.length - 1 ? ["x-silver"] : []), // only the gold ring on the flight days
+     ...(o.neck || neckShows(top) ? ["x-neck"] : [])] : []), /boots?\b/.test(o.s) && o.s !== "w-cboot" ? "socks-dark" : "socks-white"], legs: h > 1 ? (hers ? "r-legs" : "h-legs") : null, heat: h};
 }
 const FIRE = ["", "🔥", "🔥🔥"];
 function heatSay(i, o, who){
@@ -510,14 +513,16 @@ function flatLay(o){
   let x = right, y = Math.max(jacket ? (long ? 94 : 91) : 88, jacket && mids.length === 1 ? h(mids[0]) : 0);
   if (o.legs){ put(o.legs, x, y, .86, 2, 2, "legs"); x += WSIZE[o.legs][2] * .86 + 1; }
   if (o.a.includes("x-bag")){ // his bag, rings and necklace: rows on the right, with the bag in the middle
-    const has = q => o.a.find(id => q.test(id)), gl = has(/glove/), so = has(/socks/), ne = has(/neck/), R = 199;
+    const has = q => o.a.find(id => q.test(id)), gl = has(/glove/), so = has(/socks/), ne = has(/neck/), R = 199, two = o.a.includes("x-silver");
+    const rings = (X, Y, w) => { put("x-gold", X, Y + (two ? w * .1 : 0), w * (two ? .42 : 1) / WSIZE["x-gold"][2], 0, 3, "extra"); if (two) put("x-silver", X + w * .42, Y, w * .58 / WSIZE["x-silver"][2], 0, 3, "extra"); };
+    const row = (ids, y0, L = x, R2 = R) => { const sum = ids.reduce((a, b) => a + b[1], 0), k = Math.min(1, (R2 - L) / sum), gap = (R2 - L - sum * k) / (ids.length + 1); let X = L + gap, m = 0;
+      ids.forEach(([id, w], i) => { if (id === "rings"){ rings(X, y0 + 2, w * k); X += w * k + gap; return; } const q = w * k / WSIZE[id][2]; put(id, X, y0, q, id === "x-bag" ? -2 : [3, -4, 4, 3][i], 3, id === hot ? "hot" : "extra"); X += w * k + gap; m = Math.max(m, h(id) * q); }); return y0 + m; };
     if (o.legs){
       put(hot, Math.min(x - 1, 164), y, 1.12, 3, 3, "hot"); if (gl) put(gl, Math.min(x + 3, 171), y + 41, 1.15, -4, 3, "extra");
-      put("x-bag", right - 3, y + 84, 46 / WSIZE["x-bag"][2], -2, 3, "extra"); put(so, 173, y + 77, .95, 4, 3, "extra"); put("x-rings", ne ? 170 : 174, y + (ne ? 109 : 106), (ne ? 18 : 23) / WSIZE["x-rings"][2], 0, 3, "extra"); if (ne) put(ne, 187.5, y + 103, .9, 3, 3, "extra");
+      put("x-bag", right - 3, y + 84, 46 / WSIZE["x-bag"][2], -2, 3, "extra"); put(so, 173, y + 77, .95, 4, 3, "extra"); // the jewellery goes under the shoes, because the right side is full
+      const sh = out.find(p => p.role === "shoes"); row([["x-watch", 13], ["rings", two ? 25 : 12], ne && [ne, 15]].filter(Boolean), sh.y + sh.h + 3, 4, 64);
     } else {
-      const row = (ids, y0) => { const w = ids.map(([id, w]) => w), sum = w.reduce((a, b) => a + b, 0), k = Math.min(1, (R - x) / sum), gap = (R - x - sum * k) / (ids.length + 1); let X = x + gap, m = 0;
-        ids.forEach(([id, w], i) => { const q = w * k / WSIZE[id][2], H1 = h(id) * q; put(id, X, y0, q, id === "x-bag" ? -2 : [3, -4, 4][i], 3, id === hot ? "hot" : "extra"); X += w * k + gap; m = Math.max(m, H1); }); return y0 + m; };
-      const A = [hot && [hot, 34.4], gl && [gl, hot ? 27 : 29], !hot && [so, 28], !hot && !gl && ["x-rings", 25]].filter(Boolean), C = [hot && [so, 23], (hot || gl) && ["x-rings", 25], ne && [ne, 15]].filter(Boolean);
+      const A = [hot && [hot, 34.4], gl && [gl, hot ? 27 : 29], !hot && [so, 28], !hot && !gl && ["rings", two ? 25 : 11], !hot && !gl && ["x-watch", 13]].filter(Boolean), C = [hot && [so, 21], (hot || gl) && ["x-watch", 12], (hot || gl) && ["rings", two ? 23 : 11], ne && [ne, 15]].filter(Boolean);
       y = row(A, y + (hot || gl ? 0 : 7)); y = row([["x-bag", C.length ? 53 : 60]], y + (C.length ? 0 : 3)); if (C.length) row(C, y - 1);
     }
     H = Math.max(...out.map(p => p.y + p.h)) + 3; return {H, list: out};
@@ -626,7 +631,7 @@ function ofFlight(i){
   const same = fly.s === cold.s, wear = [...fly.top, fly.b, fly.s, ...fly.a.filter(id => /^x-/.test(id))], add = [cold.top[cold.top.length - 1], ...cold.top.filter(id => id === "a-vest"), ...cold.top.filter(isHot), ...(cold.legs ? [cold.legs] : []), ...cold.a.filter(id => /glove/.test(id))];
   return '<h3>From the flight to Day 1</h3><div class="of-hand">' + row("Wear on the flight", same ? "It all stays on for Day 1" : "It all stays on for Day 1, except the shoes", wear) + row("+ Hand carry, only this", "Goes on top on Day 1", add) + (same ? "" : row("+ Top of the suitcase", "Change before Oshino Hakkai", [cold.s, cold.a[cold.a.length - 1]])) + "</div>";
 }
-const FLNAME = id => /thermal/.test(id) ? "Heattech top" : /legs/.test(id) ? "Leggings" : /glove/.test(id) ? "Gloves" : id === "x-bag" ? "Bag" : id === "x-rings" ? "Rings" : id === "x-neck" ? "Necklace" : /tee/.test(id) ? "T-shirt" : /oxford/.test(id) ? "Oxford shirt" : /socks/.test(id) ? "Socks" : (x => x[0].toUpperCase() + x.slice(1))(OWN[ofWho].short[id] || WEAR[id][0]);
+const FLNAME = id => /thermal/.test(id) ? "Heattech top" : /legs/.test(id) ? "Leggings" : /glove/.test(id) ? "Gloves" : id === "x-bag" ? "Bag" : id === "x-watch" ? "Watch" : id === "x-gold" ? "Gold ring" : id === "x-silver" ? "Silver rings" : id === "x-neck" ? "Necklace" : /tee/.test(id) ? "T-shirt" : /oxford/.test(id) ? "Oxford shirt" : /socks/.test(id) ? "Socks" : (x => x[0].toUpperCase() + x.slice(1))(OWN[ofWho].short[id] || WEAR[id][0]);
 function ofPair(i, o){
   const ids = Object.keys(WHO).filter(k => OWN[k]), other = ids.find(k => k !== ofWho); if (!OWN[ofWho] || !other) return "";
   const p = dress(i, ofO(i, other), other), m = ofMatch(o, ofWho, p, other), L = LOOKS[i][other].mix, firsts = ofCur() === LOOKS[i][ofWho].mix[0] && ofO(i, other) === L[0]; // the reason is about the two number ones
