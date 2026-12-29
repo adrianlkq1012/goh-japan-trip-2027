@@ -250,10 +250,11 @@ const HER = [
    {n:"Check over denim jacket", pl:"sea walk", top:[T1,WR,"w-djk","w-check"], b:"w-black", s:"w-run", a:XG, why:"Warmer, and a short jacket is easier in the car. Sand and spray don't show on black trousers."},
    {n:"Coat over denim + cream", y:2, pl:"sea shrine walk", top:[T1,WR,"w-djk","w-coat"], b:"w-cream", s:"w-run", a:XG, why:"Your photo outfit, with the denim jacket in place of the shirt. Keep the cream trousers off the wet sand."},
    {n:"Coat + blue shirt", pl:"sea shrine", top:[T1,WR,"w-blue","w-coat"], b:"w-cream", s:"w-run", a:XG, why:"Pale blue and cream, the lightest colours of the trip. For a sunny day without much wind."}]},
- {idea:"All black with dark brown fur. No light colours, just different fabrics.",
-  pair:"Black tops and black trousers on both. Adrian's leather is smooth and Shanelle's fur is soft, so the fabrics do the work.",
-  trick:"Leave the fur open, so the black roll-neck and trousers make one long, dark line.",
-  mix:[{n:"Fur + black roll-neck", fit:1, pl:"night walk smart", top:[T1,"w-broll","w-fur"], b:"w-black", s:"w-boot", a:XG, why:"The warm one, for Shibuya at night. It's a long walking day, so change to the running shoes if the boots aren't broken in."},
+ {idea:"White shirt and white roll-neck under dark brown fur, with black trousers.",
+  pair:"Black trousers, dark boots and a dark jacket on both, his smooth leather and hers soft fur. Adrian is all black, so Shanelle's white shirt is the bright part.",
+  trick:"Leave the fur open and the shirt collar undone, so the white shirt and roll-neck both show. Tuck the shirt in.",
+  mix:[{n:"Fur + white shirt", pick:1, pl:"night walk smart", top:[T1,WR,"w-white","w-fur"], b:"w-black", s:"w-boot", a:XG, why:"Warm enough for Shibuya at night, and the white shows up well in photos after dark. It's a long walking day, so change to the running shoes if the boots aren't broken in."},
+   {n:"Fur + black roll-neck", pl:"night walk smart", top:[T1,"w-broll","w-fur"], b:"w-black", s:"w-boot", a:XG, why:"The warm one, for Shibuya at night. It's a long walking day, so change to the running shoes if the boots aren't broken in."},
    {n:"Coat + grey cardigan", y:1, pl:"walk shrine", top:[T1,WR,"w-grey","w-coat"], b:"w-black", s:"w-run", a:XG, why:"Soft shoes for the long gravel paths at Meiji Jingu and a full day in Harajuku and Shibuya."},
    {n:"Coat + black roll-neck", pl:"walk night", top:[T1,"w-broll","w-coat"], b:"w-black", s:"w-run", a:XG, why:"All black with the long coat open over it."},
    {n:"Fur + red cardigan", y:1, pl:"night walk", top:[T1,WR,"w-red","w-fur"], b:"w-cream", s:"w-run", a:XG, why:"The one for Shibuya at night. Red stands out next to his black."}]},
@@ -493,6 +494,10 @@ if (localStorage.getItem("gjo-order") === "19"){ // 29 Dec 2026: new number ones
 if (localStorage.getItem("gjo-order") === "20"){ // 30 Dec 2026: the long coat replaces the check jacket on her Day 9. Her own mix stays
   const s = ofSaved("her"); if (!Array.isArray(s[9])) delete s[9];
   localStorage.setItem("gjo-wear-her", JSON.stringify(s)); localStorage.setItem("gjo-order", "21");
+}
+if (localStorage.getItem("gjo-order") === "21"){ // 30 Dec 2026: the white shirt replaces the black roll-neck on her Day 4. Her own mix stays
+  const s = ofSaved("her"); if (!Array.isArray(s[4])) delete s[4];
+  localStorage.setItem("gjo-wear-her", JSON.stringify(s)); localStorage.setItem("gjo-order", "22");
 }
 function ofO(i, who){
   const L = LOOKS[i][who]; if (!L.mix) return L;
