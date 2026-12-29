@@ -59,7 +59,7 @@ const WEAR = {
   "socks-dark":["Dark socks","With the boots. Thick ones for the Fuji days","Extras"],
   "x-bag":["Black leather bag","Every day. Soft leather, so keep it dry in the snow","Extras"],
   "x-rings":["Rings: one gold, two silver","Gold engagement ring on the left hand, two silver on the right. Pull the gloves off slowly, cold fingers get thinner","Extras"],
-  "x-neck":["Thin silver necklace","Shows today, because the collar is open","Extras"],
+  "x-neck":["Thin silver necklace","Under an open collar, or on top of the T-shirt or knit","Extras"],
   "gloves-black":["Black gloves","Touch-screen tips, for the photos","Extras"],
   "r-thermal":["Extra Warm Heattech top","Goes on first, against the skin","Base layer"],
   "r-legs":["Extra Warm Heattech leggings","Under the trousers, for the Fuji days","Base layer"],
@@ -159,8 +159,8 @@ const HIM = [
    {n:"Leather + half-zip", pl:"snow sea", top:[TE,"a-half","a-vest","a-leather"], b:"a-bjean", s:"a-runner", a:XB, why:"The warmest of the four. The half-zip closes right up to the chin."},
    {n:"Leather + henley", pl:"snow", top:[TE,"a-henley","a-vest","a-leather"], b:"a-bjean", s:"a-runner", a:XB, why:"The lightest one, so keep the jacket closed by the lake."}]},
  {idea:"Dark brown, black and pale grey with blue jeans. Quiet colours against the snow, so the red pagoda stands out.",
-  trick:"Zip the black one right up on the steps. For the photo, open it halfway so the pale grey knit shows.",
-  mix:[{n:"Black zip over knit", pick:1, pl:"snow shrine sea", top:[T0,"a-knit","a-zip","a-brown"], b:"a-blue", s:"a-boot", a:XB, why:"Four thin layers for the coldest morning. In the car, take off the brown jacket and the black zip, so you don't sweat. Turn the jeans up if there's snow."},
+  trick:"Zip the black one right up on the steps. For the photo, open it halfway so the pale grey knit shows, with the necklace on top of it.",
+  mix:[{n:"Black zip over knit", pick:1, neck:1, pl:"snow shrine sea", top:[T0,"a-knit","a-zip","a-brown"], b:"a-blue", s:"a-boot", a:XB, why:"Four thin layers for the coldest morning. In the car, take off the brown jacket and the black zip, so you don't sweat. Turn the jeans up if there's snow."},
    {n:"Brown + light knit", pl:"snow sea", top:[T0,"a-knit","a-vest","a-brown"], b:"a-blue", s:"a-boot", a:XB, why:"Soft and warm for a long day in the car. Turn the corduroy collar up, because this neck is open, and turn the jeans up if there's snow."},
    {n:"Brown + half-zip", pl:"snow shrine", top:[T0,"a-half","a-vest","a-brown"], b:"a-trouser", s:"a-boot", a:XB, why:"The warmest of the three. Pick this one if the morning is very cold, and keep the trousers off the wet snow."}]},
  {idea:"Earth brown and soft blue by the sea. Warm colours look good against grey water.",
@@ -177,22 +177,22 @@ const HIM = [
    {n:"Coat + black zip", pl:"night smart", top:[TE,"a-zip","a-coat"], b:"a-bjean", s:"a-boot", a:XB, why:"Black from head to toe, with one white line down the middle."},
    {n:"Leather + cardigan", pl:"walk night", top:[TE,"a-cardi","a-leather"], b:"a-bjean", s:"a-runner", a:XB, why:"Softer, and the white shoes are kinder on a long walking day."}]},
  {idea:"Black leather, denim blue and dark brown. She wears the same colours today. Clean and smart for Ginza.",
-  trick:"Leave the shirt untucked, because it's cropped. Open the top two buttons, so the white T-shirt shows.",
-  mix:[{n:"Leather + denim shirt", pick:1, pl:"smart walk", top:[TE,"a-denim","a-leather"], b:"a-trouser", s:"a-boot", a:XB, why:"Black, blue and dark brown, clean enough for Ginza. It's a light one, so take the thin vest for the early morning at Tsukiji. Keep the trouser hems off the wet market floor."},
+  trick:"Leave the shirt untucked, because it's cropped. Open the top two buttons, so the white T-shirt shows, with the necklace on top of it.",
+  mix:[{n:"Leather + denim shirt", pick:1, neck:1, pl:"smart walk", top:[TE,"a-denim","a-leather"], b:"a-trouser", s:"a-boot", a:XB, why:"Black, blue and dark brown, clean enough for Ginza. It's a light one, so take the thin vest for the early morning at Tsukiji. Keep the trouser hems off the wet market floor."},
    {n:"Leather + light knit", y:2, pl:"smart walk", top:[T0,"a-knit","a-leather"], b:"a-light", s:"a-boot", a:XB, why:"Your photo outfit with the lightest jeans. The pale jeans stop the black from looking heavy. Turn the hems up at Tsukiji, because the market floor is wet."},
    {n:"Knit over denim shirt", pl:"smart shrine", top:[TE,"a-denim","a-knit","a-coat"], b:"a-trouser", s:"a-boot", a:XB, why:"Only the blue collar shows above the grey knit. Three layers under the long coat, so it's the warmest and smartest one for Ginza."},
    {n:"Brown + light knit", pl:"walk shrine smart", top:[T0,"a-knit","a-brown"], b:"a-trouser", s:"a-runner", a:XB, why:"Smart trousers with white shoes: relaxed and tidy at the same time."},
    {n:"Leather + black jeans", pl:"walk smart", top:[T0,"a-knit","a-leather"], b:"a-bjean", s:"a-runner", a:XB, why:"The safe one for the wet market floor: dark jeans, with white shoes to lift it."}]},
  {idea:"Dark brown, taupe and black, warm against the pale stone and glass at Azabudai Hills. She has dark brown on too.",
-  trick:"Undo the polo buttons so a little white T-shirt shows, and leave the jacket open.",
-  mix:[{n:"Brown + polo", pick:1, pl:"smart shrine walk", top:[TE,"a-polo","a-brown"], b:"a-bjean", s:"a-runner", a:XB, why:"Soft shoes for a day in the shops, and black jeans are a safe choice for the sukiyaki dinner. Take the thin vest for the cold queue outside."},
+  trick:"Undo the polo buttons so a little T-shirt shows, with the necklace on top of it. Leave the jacket open.",
+  mix:[{n:"Brown + polo", pick:1, neck:1, pl:"smart shrine walk", top:[TE,"a-polo","a-brown"], b:"a-bjean", s:"a-runner", a:XB, why:"Soft shoes for a day in the shops, and black jeans are a safe choice for the sukiyaki dinner. Take the thin vest for the cold queue outside."},
    {n:"Leather + polo", y:1, pl:"smart", top:[T0,"a-polo","a-leather"], b:"a-trouser", s:"a-boot", a:XB, why:"Black leather over two browns. The polo is light, so take the thin vest for the evening."},
    {n:"Coat + polo", pl:"smart", top:[T0,"a-polo","a-coat"], b:"a-trouser", s:"a-boot", a:XB, why:"Your two smartest pieces together. Button the polo right to the top."},
    {n:"Coat + light knit", pl:"walk smart", top:[T0,"a-knit","a-coat"], b:"a-blue", s:"a-runner", a:XB, why:"The lightest colours you own under one dark coat, with easy shoes for a day in the shops."},
    {n:"Henley + brown trousers", pl:"smart", top:[TE,"a-henley","a-coat"], b:"a-trouser", s:"a-boot", a:XB, why:"The long coat over the black henley. Open the top two buttons, so a little white shows between the blacks."}]},
  {idea:"Black coat, black zip, a little pale grey and dark brown trousers, quiet on purpose. Shinjuku brings the rest of the colour.",
-  trick:"Leave the coat open and the zip halfway down, so the pale grey knit shows under the signs.",
-  mix:[{n:"Coat + zip over knit", pick:1, pl:"night smart", top:[TE,"a-knit","a-zip","a-coat"], b:"a-trouser", s:"a-boot", a:XB, why:"Warm enough without Heattech, even for Kabukicho at night. Shinjuku is in and out of heated shops, so open the coat and the zip as soon as you go in. This is the longest walking day, so change to the white shoes if the boots get sore."},
+  trick:"Leave the coat open and the zip halfway down, so the pale grey knit shows under the signs, with the necklace on top of it.",
+  mix:[{n:"Coat + zip over knit", pick:1, neck:1, pl:"night smart", top:[TE,"a-knit","a-zip","a-coat"], b:"a-trouser", s:"a-boot", a:XB, why:"Warm enough without Heattech, even for Kabukicho at night. Shinjuku is in and out of heated shops, so open the coat and the zip as soon as you go in. This is the longest walking day, so change to the white shoes if the boots get sore."},
    {n:"Coat + black zip", y:1, pl:"night smart", top:[TE,"a-zip","a-coat"], b:"a-trouser", s:"a-boot", a:XB, why:"Your photo outfit, without the knit. Pick this one if it's a mild day."},
    {n:"Leather + cardigan", y:1, pl:"walk", top:[TE,"a-cardi","a-leather"], b:"a-blue", s:"a-runner", a:XB, why:"The collar makes it a bit smarter for Isetan in the morning. Take the thin vest for the night."},
    {n:"Leather + hoodie", pl:"walk night", top:[TE,"a-hood","a-leather"], b:"a-bjean", s:"a-runner", a:XB, why:"The one for neon photos: the leather catches the lights."},
@@ -341,7 +341,7 @@ function dress(i, o, who){
   const h = heat(i, o, who), hers = who === "her" || who === "mum", top = o.top.filter(id => !/thermal/.test(id)), v = o.top.includes("h-vthermal");
   if (i === 1 && OWN[who]){ const t = who === "him" ? TE : TW, c = mainTop(o, who); while (top[0] !== c) top.shift(); top.unshift(t); } // the T-shirt from the flight stays on
   if (h) top.unshift(hers ? "r-thermal" : v ? "h-vthermal" : "h-thermal"); else if (who === "him" && !/tee|oxford/.test(top[0])) top.unshift("h-tee");
-  return {...o, top, a: [...o.a, ...(who === "him" ? ["x-bag", "x-rings", ...(neckShows(top) ? ["x-neck"] : [])] : []), /boots?\b/.test(o.s) && o.s !== "w-cboot" ? "socks-dark" : "socks-white"], legs: h > 1 ? (hers ? "r-legs" : "h-legs") : null, heat: h};
+  return {...o, top, a: [...o.a, ...(who === "him" ? ["x-bag", "x-rings", ...(o.neck || neckShows(top) ? ["x-neck"] : [])] : []), /boots?\b/.test(o.s) && o.s !== "w-cboot" ? "socks-dark" : "socks-white"], legs: h > 1 ? (hers ? "r-legs" : "h-legs") : null, heat: h};
 }
 const FIRE = ["", "🔥", "🔥🔥"];
 function heatSay(i, o, who){
@@ -388,7 +388,7 @@ const mixOf = (who, j, c, b, s, a) => a === X0 ? {n:"Your mix", own:1, flat:1, t
 
 // ---- Flat lay: every piece at its real size (in cm) on a 200 cm wide table ----
 const OF_OFF = /glove/;
-// The necklace only shows with an open collar and no crew neck under it: the henley or an Oxford, with the V-neck Heattech or bare skin
+// The necklace shows when the collar is open and there is no crew neck under it: the henley or an Oxford, with the V-neck Heattech or bare skin. neck:1 on an outfit means it is worn on top of the T-shirt or knit
 const neckShows = top => /oxford/.test(top.join()) && !/tee|h-thermal/.test(top.join()) || top.includes("a-henley") && !/tee|h-thermal|a-(half|zip)/.test(top.join());
 let ofWho = localStorage.getItem("gjo-who") || "him", ofDay = 0, ofIn = false, ofSel = null, ofOwn = null, ofAll = false, ofBy = "weather", ofAllY = 0;
 // The mix chosen for each day is saved on the phone: a number, or the four pieces of an own mix
@@ -512,9 +512,8 @@ function flatLay(o){
   if (o.a.includes("x-bag")){ // his bag, rings and necklace: rows on the right, with the bag in the middle
     const has = q => o.a.find(id => q.test(id)), gl = has(/glove/), so = has(/socks/), ne = has(/neck/), R = 199;
     if (o.legs){
-      const m = right + 32; put(hot, Math.min(x - 1, 164), y, 1.12, 3, 3, "hot"); if (gl) put(gl, Math.min(x + 3, 171), y + 41, 1.15, -4, 3, "extra");
-      put("x-bag", right - 3, y + 84, 46 / WSIZE["x-bag"][2], -2, 3, "extra"); put(so, 173, y + 77, .95, 4, 3, "extra"); put("x-rings", 174, y + 106, 23 / WSIZE["x-rings"][2], 0, 3, "extra");
-      if (ne) put(ne, m + 6, y + 70, .9, 3, 3, "extra");
+      put(hot, Math.min(x - 1, 164), y, 1.12, 3, 3, "hot"); if (gl) put(gl, Math.min(x + 3, 171), y + 41, 1.15, -4, 3, "extra");
+      put("x-bag", right - 3, y + 84, 46 / WSIZE["x-bag"][2], -2, 3, "extra"); put(so, 173, y + 77, .95, 4, 3, "extra"); put("x-rings", ne ? 170 : 174, y + (ne ? 109 : 106), (ne ? 18 : 23) / WSIZE["x-rings"][2], 0, 3, "extra"); if (ne) put(ne, 187.5, y + 103, .9, 3, 3, "extra");
     } else {
       const row = (ids, y0) => { const w = ids.map(([id, w]) => w), sum = w.reduce((a, b) => a + b, 0), k = Math.min(1, (R - x) / sum), gap = (R - x - sum * k) / (ids.length + 1); let X = x + gap, m = 0;
         ids.forEach(([id, w], i) => { const q = w * k / WSIZE[id][2], H1 = h(id) * q; put(id, X, y0, q, id === "x-bag" ? -2 : [3, -4, 4][i], 3, id === hot ? "hot" : "extra"); X += w * k + gap; m = Math.max(m, H1); }); return y0 + m; };
