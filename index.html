@@ -385,40 +385,45 @@ html,body{height:100%}
   #sheet .chips{padding-top:14px}
   .topbar{left:442px}
 }
-/* Record expense (#expense): same beige and brown look as the planner */
+/* Record expense (#expense): same look as the rest of the site */
 .topbar{flex-direction:column;align-items:flex-start;gap:8px}
-.recbtn{position:absolute;left:10px;bottom:calc(100% + 12px);white-space:nowrap;transition:opacity .2s;text-decoration:none;background:#4e3d34;color:#efe6da;font-weight:700;font-size:13px;letter-spacing:.04em;padding:12px 16px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.recbtn{position:absolute;left:10px;bottom:calc(100% + 12px);white-space:nowrap;transition:opacity .2s;text-decoration:none;background:var(--text);color:var(--bg);font-weight:650;font-size:14px;padding:11px 16px 11px 13px;border:1.5px solid var(--bg);border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
 .recbtn[hidden]{display:none}.full .recbtn{opacity:0;pointer-events:none}
 @media (min-width:900px){.recbtn{left:calc(100% + 12px);bottom:24px}}
 @media (max-width:899px) and (max-height:600px){.sunopen .recbtn{opacity:0;pointer-events:none}}
 .sun{pointer-events:auto;border:0;background:var(--card);color:var(--text);font:inherit;font-size:13px;text-align:left;border-radius:20px;padding:0 14px 0 11px;box-shadow:0 2px 10px rgba(0,0,0,.18);cursor:pointer;font-variant-numeric:tabular-nums}
 .sun>span{display:flex;align-items:center;gap:7px;min-height:40px;font-weight:600}.sun>span i{font-style:normal;font-size:17px;line-height:1}.sun small{font-size:12px;font-weight:500;color:var(--muted)}
 .sun dl{display:grid;grid-template-columns:auto auto;gap:5px 18px;margin:0;padding:8px 0 12px;border-top:1px solid var(--line)}.sun dl[hidden]{display:none}.sun dt{color:var(--muted)}.sun dd{margin:0;text-align:right;font-weight:600}.sun dl p{grid-column:1/-1;margin:2px 0 0;font-size:12px;color:var(--muted)}
-.recbtn i{font-style:normal;background:#efe6da;color:#4e3d34;border-radius:999px;padding:1px 7px;margin-left:6px}
+.recbtn i{font-style:normal;background:var(--bg);color:var(--text);border-radius:999px;padding:1px 7px;margin-left:6px}
 .hasrec .toast{top:calc(116px + env(safe-area-inset-top))}
-#expwrap{position:fixed;inset:0;z-index:2000;overflow:auto;background:#e3d9cd;color:#1f2e2e;color-scheme:light}
+#expwrap{position:fixed;inset:0;z-index:2000;overflow:auto;background:var(--bg);color:var(--text);color-scheme:light dark}
 #expwrap[hidden],#expwrap [hidden]{display:none!important}
-.ex{max-width:520px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom))}
-.ex-back{display:inline-block;color:#4e3d34;text-decoration:none;font-weight:600;padding:10px 0}
-.ex h1{margin:4px 0 16px;background:#b8a692;padding:18px 14px 12px;font:400 28px/1 "Luckiest Guy",Impact,sans-serif;letter-spacing:.5px}
-.ex label{display:block;font:400 16px/1 "Luckiest Guy",Impact,sans-serif;letter-spacing:.4px;margin:16px 0 6px}
-.ex input,.ex select{display:block;width:100%;min-width:0;height:50px;border:0;border-radius:0;background:#97a093;color:#14201f;font:17px/1.2 -apple-system,system-ui,sans-serif;padding:0 12px;-webkit-appearance:none;appearance:none;text-align:left}
-.ex input::placeholder{color:#3f4a46}
-.ex select{background-image:linear-gradient(45deg,transparent 50%,#2c3633 50%),linear-gradient(135deg,#2c3633 50%,transparent 50%);background-position:calc(100% - 20px) 22px,calc(100% - 14px) 22px;background-size:6px 6px;background-repeat:no-repeat;padding-right:36px}
-.ex input:focus,.ex select:focus{outline:3px solid #4e3d34}
+.ex{max-width:520px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 14px calc(40px + env(safe-area-inset-bottom))}
+.ex-back{display:inline-flex;align-items:center;min-height:44px;color:var(--blue);text-decoration:none;font-weight:600;font-size:15px}
+.ex h1{margin:6px 0 4px;font-size:24px;font-weight:650;line-height:1.2}
+.ex-sub{margin:0 0 6px;font-size:13px;color:var(--muted);line-height:1.45}
+.ex label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:14px 2px 6px}
+.ex input,.ex select{display:block;width:100%;min-width:0;height:50px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--text);font:17px/1.2 -apple-system,system-ui,sans-serif;padding:0 14px;-webkit-appearance:none;appearance:none;text-align:left}
+.ex input::placeholder{color:var(--muted);opacity:.75}
+.ex select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 20px) 21px,calc(100% - 14px) 21px;background-size:6px 6px;background-repeat:no-repeat;padding-right:36px}
+.ex input:focus,.ex select:focus{outline:2px solid var(--blue);outline-offset:-1px}
+.ex-two{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.ex-two>div{min-width:0}
 .ex-date{position:relative}
 .ex-date input{color:transparent}
 .ex-date input::-webkit-datetime-edit,.ex-date input::-webkit-date-and-time-value{opacity:0}
 .ex-date input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
-.ex-date span{position:absolute;inset:0;display:flex;align-items:center;padding:0 12px;font-size:17px;color:#14201f;pointer-events:none}
-.ex-post{display:block;width:100%;height:60px;margin-top:26px;border:0;border-radius:14px;background:#4e3d34;color:#efe6da;font:400 19px "Alfa Slab One",Rockwell,serif;letter-spacing:.5px;cursor:pointer}
-.ex-post:disabled{opacity:.55}
-.ex-msg{margin-top:14px;padding:12px;border-radius:10px;font-weight:600;background:#cdd2c5}
-.ex-msg.err{background:#efc9bf}.ex-msg.wait{background:#f0dca0}
-.ex h2{font:400 16px "Luckiest Guy",Impact,sans-serif;margin:28px 0 4px}
-.ex-it{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #c9bba9;font-size:15px}
-.ex-it small{display:block;color:#5e5045}.ex-it b{white-space:nowrap}
-.ex-it button{border:0;background:none;color:#8a2f1b;font:600 14px system-ui;padding:12px 0 12px 8px;cursor:pointer}
+.ex-date span{position:absolute;inset:0;display:flex;align-items:center;padding:0 15px;font-size:17px;color:var(--text);pointer-events:none}
+.ex-post{display:block;width:100%;height:52px;margin-top:22px;border:0;border-radius:14px;background:var(--text);color:var(--bg);font:650 17px -apple-system,system-ui,sans-serif;cursor:pointer;transition:transform .12s,opacity .15s}
+.ex-post:active{transform:scale(.98)}.ex-post:disabled{opacity:.55}
+.ex-msg{margin-top:12px;padding:12px 14px;border-radius:14px;font-size:14px;font-weight:600;line-height:1.4;background:#dcfce7;color:#166534}
+.ex-msg.err{background:#fee2e2;color:#991b1b}.ex-msg.wait{background:#fef3c7;color:#854d0e}
+@media (prefers-color-scheme:dark){.ex-msg{background:#0f2e1a;color:#86efac}.ex-msg.err{background:#3b1212;color:#fca5a5}.ex-msg.wait{background:#33260a;color:#fcd34d}}
+.ex h2{font-size:17px;font-weight:650;margin:26px 0 8px}
+.ex-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:2px 14px}
+.ex-it{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}.ex-it:last-child{border-bottom:0}
+.ex-it small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}.ex-it b{white-space:nowrap;font-weight:650;font-variant-numeric:tabular-nums}
+.ex-it button{border:0;background:none;color:#dc2626;font:600 14px system-ui;padding:12px 0 12px 8px;min-height:44px;cursor:pointer}
+@media (prefers-color-scheme:dark){.ex-it button{color:#fca5a5}}
 </style>
 </head>
 <body>
@@ -433,19 +438,20 @@ html,body{height:100%}
 </div>
 <div id="expwrap" hidden><div class="ex">
   <a class="ex-back" href="#">‹ Back to the plan</a>
-  <h1>RECORD EXPENSE</h1>
+  <h1>Record expense</h1>
+  <p class="ex-sub">Goes straight into the family planner. No signal? It waits on this phone and sends later.</p>
   <form id="exlogin" autocomplete="off">
-    <label for="expass">FAMILY PASSCODE</label>
+    <label for="expass">Family passcode</label>
     <input id="expass" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" required>
-    <button class="ex-post" type="submit">CONTINUE</button>
+    <button class="ex-post" type="submit">Continue</button>
   </form>
   <form id="exform" autocomplete="off" hidden>
-    <label for="exdate">DATE</label><div class="ex-date"><input id="exdate" type="date" required><span id="exdshow" aria-hidden="true"></span></div>
-    <label for="excat">CATEGORY</label><select id="excat" required></select>
-    <label for="exitem">DESCRIPTION</label><input id="exitem" maxlength="200" placeholder="e.g. Lunch at yellow" required>
-    <label for="examt">AMOUNT (¥)</label><input id="examt" inputmode="numeric" placeholder="0" required>
-    <label for="exby">PAID BY</label><select id="exby" required></select>
-    <button class="ex-post" type="submit">POST EXPENSE</button>
+    <label for="exdate">Date</label><div class="ex-date"><input id="exdate" type="date" required><span id="exdshow" aria-hidden="true"></span></div>
+    <label for="excat">Category</label><select id="excat" required></select>
+    <label for="exitem">Description</label><input id="exitem" maxlength="200" placeholder="e.g. Lunch at yellow" required>
+    <div class="ex-two"><div><label for="examt">Amount (¥)</label><input id="examt" inputmode="numeric" placeholder="0" required></div>
+    <div><label for="exby">Paid by</label><select id="exby" required></select></div></div>
+    <button class="ex-post" type="submit">Post expense</button>
   </form>
   <div class="ex-msg" id="exmsg" role="status" hidden></div>
   <div id="exlist"></div>
@@ -456,7 +462,7 @@ html,body{height:100%}
   <div class="fabs"><button class="fab" id="me" aria-label="Show where I am" title="Show where I am">➤</button><button class="fab" id="fit" aria-label="Show the whole day" title="Show the whole day">⤢</button></div>
   <div class="toast" id="toast"></div>
   <section id="sheet">
-    <a class="recbtn" id="recbtn" href="#expense" hidden>＋ RECORD EXPENSE<i id="recn" hidden></i></a>
+    <a class="recbtn" id="recbtn" href="#expense" hidden>＋ Record expense<i id="recn" hidden></i></a>
     <div class="grab" id="grab" aria-label="Drag to resize"><i></i></div>
     <div class="chips" id="chips"></div>
     <div class="sc" id="sc">
@@ -1124,7 +1130,7 @@ const exToday = () => new Date(NOW().getTime() - DAY_STARTS * 36e5).toLocaleDate
 const exDMY = iso => iso ? iso.slice(8, 10) + "/" + iso.slice(5, 7) + "/" + iso.slice(2, 4) : "";
 let exPicked = false; // true once someone picks another date; until then the date follows today
 function exDate(v){ if (v) $x("exdate").value = v; $x("exdshow").textContent = exDMY($x("exdate").value) || "Choose a date"; }
-let exBusy = false, exFonts = false;
+let exBusy = false;
 async function exCall(body){
   const c = new AbortController(), t = setTimeout(() => c.abort(), 30000);
   try { // sent as plain text on purpose: Google's script links don't answer a JSON preflight
@@ -1144,7 +1150,7 @@ function exDraw(){
   });
   if (!exPicked) exDate(exToday());
   const row = (x, i, wait) => '<div class="ex-it"><span>' + esc(x.item) + "<small>" + esc(exDMY(x.date)) + " · " + esc(x.category) + " · " + esc(x.paidBy) + (x.error ? " · " + esc(x.error) : "") + "</small></span><span><b>" + yen(x.amount) + "</b>" + (wait ? ' <button type="button" data-exdel="' + esc(x.id) + '">Remove</button>' : "") + "</span></div>";
-  $x("exlist").innerHTML = (q.length ? "<h2>WAITING TO SEND</h2>" + q.map((x, i) => row(x, i, true)).join("") : "") + (sent.length ? "<h2>SENT FROM THIS PHONE</h2>" + sent.map((x, i) => row(x, i)).join("") : "");
+  $x("exlist").innerHTML = (q.length ? "<h2>Waiting to send</h2><div class=\"ex-box\">" + q.map((x, i) => row(x, i, true)).join("") + "</div>" : "") + (sent.length ? "<h2>Sent from this phone</h2><div class=\"ex-box\">" + sent.map((x, i) => row(x, i)).join("") + "</div>" : "");
   $x("recn").hidden = !q.length; $x("recn").textContent = q.length;
 }
 async function exFlush(){ // send everything waiting, oldest first
@@ -1173,7 +1179,6 @@ async function exFlush(){ // send everything waiting, oldest first
 function exOpen(on){
   $x("expwrap").hidden = !on;
   if (!on) return;
-  if (!exFonts){ exFonts = true; const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Luckiest+Guy&display=swap"; document.head.appendChild(l); }
   exMsg(""); exPicked = false; exDraw(); exFlush();
 }
 $x("exlogin").addEventListener("submit", async e => {
