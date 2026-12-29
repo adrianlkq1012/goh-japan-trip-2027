@@ -30,6 +30,7 @@ const F={
   jersey:(u,v)=>({h:.10*Math.sin(u*2.1)*Math.sin(v*2.1)+.05*vn(u*.7,v*.7),c:vn(u*.35,v*.35)*2.2}),
   poplin:(u,v)=>({h:.05*vn(u*.9,v*.9),c:vn(u*.5,v*.12)*1.6}),
   stripe:(u,v)=>{const s=((u%15)+15)%15;return{h:.05*vn(u*.9,v*.9),c:vn(u*.5,v*.12)*1.2,mix:s<4.2?ss(0,.8,s)*ss(4.2,3.4,s):0}},
+  oxstripe:(u,v)=>{const s=((u%12)+12)%12;return{h:.09*Math.sin(u*2.1)*Math.sin(v*2.1)+.05*vn(u*.9,v*.9),c:vn(u*.5,v*.2)*2,mix:s<6.2?ss(0,1,s)*ss(6.2,5.2,s):0}}, // even Oxford stripes
   wool:(u,v)=>({h:.34*fbm(u*.16,v*.16,3)+.22*vn(u*.8,v*.8),c:9*fbm(u*.09,v*.09,4)+7*vn(u*.75,v*.75)}),
   melange:(u,v)=>({h:.26*fbm(u*.16,v*.16,3)+.2*vn(u*.8,v*.8),c:22*vn(u*.42,v*.30)+12*vn(u*.95,v*.9)}),
   herring:(u,v)=>{const k=Math.floor(u/22),d=(k&1?1:-1),t=Math.sin((v+d*(u-k*22))*.62);return{h:.22*t+.2*vn(u*.8,v*.8),c:t*9+8*vn(u*.7,v*.7)}},
