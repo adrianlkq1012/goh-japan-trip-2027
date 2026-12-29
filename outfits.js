@@ -392,6 +392,9 @@ const mixOf = (who, j, c, b, s, a) => a === X0 ? {n:"Your mix", own:1, flat:1, t
 // ---- Flat lay: every piece at its real size (in cm) on a 200 cm wide table ----
 const OF_OFF = /glove/;
 // The necklace shows when the collar is open and there is no crew neck under it: the henley or an Oxford, with the V-neck Heattech or bare skin. neck:1 on an outfit means it is worn on top of the T-shirt or knit
+// Layers under the middle one that you can still see, from the outside in: a collar or roll-neck always shows, a T-shirt only under something that opens at the neck. The vest shows when the jacket is open
+const peeks = (o, who) => { const T = o.top.filter(x => !/thermal/.test(x)), c = mainTop(o, who), out = T.includes("a-vest") ? ["a-vest"] : [];
+  for (let k = T.indexOf(c) - 1; k >= 0; k--){ const shut = /a-(knit|half)|roll/.test(T[k + 1]), tee = /tee/.test(T[k]); if (shut && tee) break; out.push(T[k]); if (shut) break; } return out; };
 const neckShows = top => /oxford/.test(top.join()) && !/tee|h-thermal/.test(top.join()) || top.includes("a-henley") && !/tee|h-thermal|a-(half|zip)/.test(top.join());
 let ofWho = localStorage.getItem("gjo-who") || "him", ofDay = 0, ofIn = false, ofSel = null, ofOwn = null, ofAll = false, ofBy = "weather", ofAllY = 0;
 // The mix chosen for each day is saved on the phone: a number, or the four pieces of an own mix
@@ -636,9 +639,9 @@ function ofPair(i, o){
   const ids = Object.keys(WHO).filter(k => OWN[k]), other = ids.find(k => k !== ofWho); if (!OWN[ofWho] || !other) return "";
   const p = dress(i, ofO(i, other), other), m = ofMatch(o, ofWho, p, other), L = LOOKS[i][other].mix, firsts = ofCur() === LOOKS[i][ofWho].mix[0] && ofO(i, other) === L[0]; // the reason is about the two number ones
   const best = L.map((x, k) => [ofMatch(o, ofWho, dress(i, x, other), other), k]).sort((a, b) => b[0].n - a[0].n || a[1] - b[1])[0];
-  const col = (k, x) => { const t = mainTop(x, k), j = x.flat ? null : x.top[x.top.length - 1], im = (id, w, c) => '<img class="' + c + '" src="' + pic(id) + '" alt="' + esc(WEAR[id][0]) + '" style="width:' + (WSIZE[id][2] * w).toFixed(0) + '%">';
-    return '<button type="button" data-w="' + k + '"><span>' + (j ? im(j, .62, "j") : "") + im(t, .55, "t") + "</span>" + im(x.b, .66, "b") + im(x.s, .95, "s") + "<b>" + WHO[k] + "</b></button>"; };
-  return '<h3>Together in photos</h3><div class="of-fam">' + ids.map(k => col(k, k === ofWho ? o : p)).join("") + '</div><div class="of-match' + (m.ok ? "" : " no") + '"><b>' + (m.ok ? "✓ Matched" : "Not matched yet") + "</b>" + (m.ok ? m.c.map(c => '<span><i style="background:' + FAM[c][0] + '"></i>' + c + "</span>").join("") : best[0].ok ? "" : "<span>No shared colour, so this one stands out. Pick number 1 to match.</span>") + "</div>" +
+  const col = (k, x) => { const pk = peeks(x, k), t = mainTop(x, k), j = x.flat ? null : x.top[x.top.length - 1], im = (id, w, c, px) => '<img class="' + c + '" src="' + pic(id) + '" alt="' + esc(WEAR[id][0]) + '" style="width:' + (WSIZE[id][2] * w * (px ? 1.75 : 1)).toFixed(0) + (px ? "px" : "%") + '">';
+    return '<button type="button" data-w="' + k + '"><span>' + (j ? im(j, .62, "j") : "") + im(t, .55, "t") + "</span>" + '<span class="low"><i>' + im(x.b, .66, "b", 1) + im(x.s, .95, "s", 1) + "</i>" + (pk.length ? "<i>" + pk.map(id => im(id, .46, "u", 1)).join("") + "</i>" : "") + "</span><b>" + WHO[k] + "</b></button>"; };
+  return '<h3>Together in photos</h3><div class="of-fam">' + ids.map(k => col(k, k === ofWho ? o : p)).join("") + "</div>" + (peeks(o, ofWho).length || peeks(p, other).length ? '<p class="of-note">Next to the trousers: the layers that still show underneath.</p>' : "") + '<div class="of-match' + (m.ok ? "" : " no") + '"><b>' + (m.ok ? "✓ Matched" : "Not matched yet") + "</b>" + (m.ok ? m.c.map(c => '<span><i style="background:' + FAM[c][0] + '"></i>' + c + "</span>").join("") : best[0].ok ? "" : "<span>No shared colour, so this one stands out. Pick number 1 to match.</span>") + "</div>" +
     (firsts && LOOKS[i].her.pair ? '<p class="of-note">' + esc(LOOKS[i].her.pair) + "</p>" : "") +
     (!m.ok && best[0].ok ? '<button type="button" class="of-wear" data-pair="' + best[1] + '">Match it with ' + WHO[other] + "'s " + esc(L[best[1]].n) + "</button>" : "");
 }
