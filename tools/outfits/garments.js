@@ -71,13 +71,13 @@ T.shirt=o=>{const g=block({nk:78,nd:58,len:690,cuff:92,hc:-26,w:252,...o}),c=o.c
   ...(o.bd?[{d:dots([[X(56),y+106],[R(56),y+106]],6),fab:'rubber',col:bt,edge:3,puff:3,lift:3,wr:0}]:[]), // button-down collar
   {d:dots(b,8),fab:'rubber',col:bt,edge:3,puff:3,lift:3,wr:0},{d:dots(b.flatMap(([a,q])=>[[a-2.4,q],[a+2.4,q]]),1.3),fab:'rubber',col:sh(bt,.5),edge:1,puff:0,lift:0,wr:0}]}};
 // Knit polo
-T.polo=o=>{const g=block({nk:76,nd:52,...o}),c=o.col,f=o.fab||'fine',y=g.y,b=Array.from({length:o.nb||3},(_,i)=>[450,y+88+i*46]);
+T.polo=o=>{const g=block({nk:76,nd:52,...o}),c=o.col,f=o.fab||'fine',y=g.y,rb=o.rib||'rib',b=Array.from({length:o.nb||3},(_,i)=>[450,y+88+i*(o.bs||46)]);
   const leaf=`M${X(2)} ${y+50} C${X(36)} ${y+36} ${X(66)} ${y+10} ${X(g.nk+2)} ${y-20} C${X(g.nk+18)} ${y-12} ${X(g.nk+38)} ${y+22} ${X(g.nk+42)} ${y+42} C${X(100)} ${y+80} ${X(80)} ${y+100} ${X(62)} ${y+118} C${X(40)} ${y+94} ${X(18)} ${y+66} ${X(2)} ${y+50} Z`;
-  return{seed:o.seed||4,panels:[{d:`M${X(g.nk+2)} ${y-18} Q450 ${y-40} ${R(g.nk+2)} ${y-18} L${R(50)} ${y+66} L${X(50)} ${y+66} Z`,fab:'rib',col:sh(c,.72),edge:6,puff:2,lift:0,wr:.3},
-  ...g.sleeves({fab:f,col:c,edge:26,puff:11,lift:8}),...g.cuffs(50,{fab:'rib',col:sh(c,.97),edge:14,puff:9,lift:3,wr:.4}),
-  {d:g.body,fab:f,col:c,edge:22,puff:11,folds:g.bf},g.hem(48,{fab:'rib',col:sh(c,.97),edge:12,puff:10,lift:2,wr:.4}),
-  {d:`M${X(17)} ${y+48} L${R(17)} ${y+48} L${R(17)} ${b[b.length-1][1]+34} L${X(17)} ${b[b.length-1][1]+34} Z`,fab:'rib',col:sh(c,.97),edge:6,puff:4,lift:3,wr:.3},
-  {d:leaf,fab:'rib',col:c,edge:12,puff:10,lift:6,wr:.4,ang:-40},{d:mir(leaf),fab:'rib',col:c,edge:12,puff:10,lift:6,wr:.4,ang:40},
+  return{seed:o.seed||4,panels:[{d:`M${X(g.nk+2)} ${y-18} Q450 ${y-40} ${R(g.nk+2)} ${y-18} L${R(50)} ${y+66} L${X(50)} ${y+66} Z`,fab:rb,col:sh(c,.72),edge:6,puff:2,lift:0,wr:.3},
+  ...g.sleeves({fab:f,col:c,col2:o.col2,col3:o.col3,edge:26,puff:11,lift:8}),...g.cuffs(50,{fab:rb,col:sh(c,.97),edge:14,puff:9,lift:3,wr:.4}),
+  {d:g.body,fab:f,col:c,col2:o.col2,col3:o.col3,edge:22,puff:11,folds:g.bf},g.hem(48,{fab:rb,col:sh(c,.97),edge:12,puff:10,lift:2,wr:.4}),
+  {d:`M${X(17)} ${y+48} L${R(17)} ${y+48} L${R(17)} ${b[b.length-1][1]+34} L${X(17)} ${b[b.length-1][1]+34} Z`,fab:rb,col:sh(c,.97),edge:6,puff:4,lift:3,wr:.3},
+  {d:leaf,fab:rb,col:c,edge:12,puff:10,lift:6,wr:.4,ang:-40},{d:mir(leaf),fab:rb,col:c,edge:12,puff:10,lift:6,wr:.4,ang:40},
   {d:dots(b,8),fab:'rubber',col:o.btn||sh(c,.6),edge:4,puff:4,lift:3,wr:0,spec:.3}]}};
 // V cardigan, buttoned
 T.cardi=o=>{const g=block({nk:72,vee:232,w:240,len:590,...o}),c=o.col,f=o.fab||'knit',y=g.y,b=[0,1,2,3].map(i=>[450,y+266+i*88]);
