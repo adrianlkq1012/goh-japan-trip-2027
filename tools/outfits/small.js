@@ -68,6 +68,26 @@ T.sunnies=o=>{const c=o.col||'#2a211b',le='M-150 -86 C-60 -112 70 -110 140 -84 C
   return{seed:68,u:46,panels:[{d:lp(['M112 500 C130 420 300 372 560 392','M788 500 C770 410 600 350 330 366'],20,'round'),fab:'rubber',col:sh(c,.9),edge:9,puff:9,lift:14,wr:0,spec:.4},
   ...[-1,1].flatMap(s=>[{d:M(s,fp(le)),fab:'metal',col:o.lens||'#4a4038',edge:60,puff:16,lift:16,wr:0,spec:.35,fade:(x,y)=>-(y-560)*-.16},{d:M(s,lp(le,26,'round')),fab:'rubber',col:c,edge:13,puff:13,lift:6,wr:0,spec:.6}]),
   {d:lp('M392 520 Q450 476 508 520',24,'round'),fab:'rubber',col:c,edge:12,puff:13,lift:6,wr:0,spec:.6}]}};
+// Soft crescent shoulder bag with a wide strap, knotted ends and leather zip pulls. Drawn from a photo, in photo pixels, then scaled
+T.hobo=o=>{const c=o.col,q=d=>d.replace(/(-?[\d.]+) (-?[\d.]+)/g,(_,a,b)=>(30+a*.565).toFixed(1)+' '+(140+b*.565).toFixed(1)),f='leather',S=[5,3],
+  body='M150 632 C230 618 320 660 400 706 C470 748 540 780 640 804 C760 830 860 822 960 800 C1080 772 1200 690 1290 656 C1370 636 1440 640 1484 664 C1484 760 1440 860 1380 950 C1320 1040 1280 1120 1236 1150 C1190 1220 1150 1240 1120 1270 C1080 1330 1060 1362 1010 1364 L570 1364 C520 1350 480 1300 440 1246 C400 1200 350 1180 326 1144 C250 1040 150 900 96 790 C60 720 70 650 150 632 Z',
+  seams=['M556 782 C470 880 380 1020 330 1150','M644 806 C580 940 500 1100 440 1246','M710 816 C690 980 640 1180 580 1360','M858 816 C880 980 940 1180 1012 1360','M930 804 C980 940 1070 1100 1146 1238','M1012 780 C1100 880 1190 1010 1246 1146'].map(q),off=(d,k)=>d.replace(/([\d.]+) ([\d.]+)/g,(_,a,b)=>(+a+k)+' '+b);
+  return{seed:o.seed||240,u:18,sc:.42,panels:[
+  {d:q('M812 6 C850 4 880 24 900 50 C1010 160 1090 250 1180 350 C1270 440 1350 500 1408 560 L1340 584 C1240 520 1130 420 1050 330 C960 240 860 150 764 76 Z'),fab:f,col:sh(c,.86),edge:20,puff:12,lift:8,wr:1.4,folds:[[q('M860 80 C980 210 1130 370 1350 560'),12,-7,7]],spec:.3},
+  {d:q('M46 560 C120 470 200 400 280 320 C360 240 520 110 620 60 C690 20 760 0 830 4 C850 20 800 60 764 76 C660 130 560 210 480 280 C380 360 220 440 104 556 Z'),fab:f,col:c,edge:24,puff:15,lift:9,wr:1.6,folds:[[q('M110 530 C260 380 480 220 700 70'),16,6,8],[q('M200 470 C330 380 420 320 480 276'),9,-6,6]],spec:.36},
+  {d:q('M34 730 C10 760 4 850 6 880 C10 900 40 896 48 880 C62 820 66 770 56 730 Z'),fab:f,col:sh(c,.95),edge:12,puff:10,lift:6,wr:.8},{d:q('M18 712 L62 706 L64 746 L18 750 Z'),fab:f,col:c,edge:8,puff:8,lift:4,wr:.4},
+  {d:q(body),fab:f,col:c,edge:70,puff:34,lift:12,wr:2.1,spec:.38,folds:[[q('M190 720 C260 860 300 980 360 1100'),46,9,20],[q('M1390 720 C1330 860 1270 980 1210 1090'),46,8,20],[q('M780 880 C770 1030 790 1160 780 1290'),70,8,26]],seams,stitch:seams.flatMap(d=>[[off(d,5),S,1.5],[off(d,-5),S,1.5]])},
+  {d:q('M306 660 L352 672 L346 690 L322 684 Z'),fab:'metal',col:'#b9babd',edge:3,puff:3,lift:3,wr:0},
+  {d:q('M352 660 C380 646 402 660 404 676 C440 684 492 706 498 730 C496 756 460 752 430 734 C400 716 380 700 366 694 C350 690 344 672 352 660 Z'),fab:f,col:sh(c,1.05),edge:14,puff:12,lift:8,wr:.8},
+  {d:q('M30 572 C60 546 104 546 112 576 L130 640 C124 676 80 700 40 690 C32 660 26 610 30 572 Z'),fab:f,col:sh(c,1.05),edge:22,puff:18,lift:9,wr:1.2,folds:[[q('M50 580 C70 620 80 650 70 690'),12,-6,6]]},
+  {d:q('M1340 584 C1360 556 1400 544 1416 552 C1450 580 1474 620 1478 660 C1440 640 1390 640 1364 646 C1350 630 1338 606 1340 584 Z'),fab:f,col:sh(c,1.05),edge:22,puff:18,lift:9,wr:1.2,folds:[[q('M1376 570 C1410 590 1440 620 1460 650'),12,-6,6]]}]}};
+// Rings lying on the table: one gold band, then two silver ones. Shown larger than real, or nobody would see them
+T.rings=o=>{const ring=(x,y,r,w,col)=>({d:z=>{z.beginPath();z.lineWidth=w;z.ellipse(x,y,r,r*.94,0,0,7);z.stroke()},fab:'metal',col,edge:w/2,puff:w*.55,lift:12,wr:0,spec:.75});
+  return{seed:241,u:o.u||32,sc:.24,panels:[ring(200,560,128,40,o.gold||'#d9a441'),ring(520,470,122,30,o.silver||'#c3c6ca'),ring(700,630,122,38,o.silver||'#c3c6ca')]}};
+// Thin chain necklace, laid in a loop with the clasp at the top
+T.neck=o=>{const p='M430 190 C230 260 150 470 210 690 C260 860 370 930 450 930 C530 930 640 860 690 690 C750 470 670 260 470 190';
+  const chain=(w,dash,off,k)=>({d:z=>{z.lineWidth=w;z.lineCap='round';z.setLineDash(dash);z.lineDashOffset=off;z.stroke(new Path2D(p));z.setLineDash([])},fab:'metal',col:sh(o.col,k),edge:w/2,puff:w*.6,lift:9,wr:0,spec:.8});
+  return{seed:242,u:o.u||34,sc:.26,panels:[chain(13,[],0,.62),chain(17,[9,17],0,.86),{d:z=>{z.beginPath();z.lineWidth=9;z.arc(450,186,20,0,7);z.stroke()},fab:'metal',col:o.col,edge:6,puff:6,lift:6,wr:0,spec:.8}]}};
 T.socks=o=>{const c=o.col;const one=(dx,dy,k)=>{const M=f=>x=>{x.save();x.translate(dx,dy);f(x);x.restore()};return[
   {d:M(fp('M470 190 L650 190 C656 360 640 470 650 560 C664 690 610 750 520 760 C420 780 330 800 240 800 C160 796 150 700 216 672 C330 640 450 600 462 480 C474 400 466 300 470 190 Z')),fab:'rib',col:sh(c,k),edge:34,puff:22,lift:11,wr:1.1,fs:.8},
   {d:M(fp('M466 180 Q560 196 654 180 L654 262 Q560 280 466 262 Z')),fab:'rib',col:sh(o.top||c,k),edge:16,puff:12,lift:4,wr:.3,fs:.8},
