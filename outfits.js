@@ -208,10 +208,10 @@ const HIM = [
    {n:"Brown + denim shirt", pl:"shrine smart", top:[TE,"a-denim","a-brown"], b:"a-trouser", s:"a-boot", a:XB, why:"Blue between two browns. Buttoned up, the shirt is smart enough for the farewell dinner."},
    {n:"Henley + brown trousers", pl:"shrine smart", top:[TE,"a-henley","a-brown"], b:"a-trouser", s:"a-boot", a:XB, why:"Black between two browns. Open the top two buttons, so the white T-shirt shows at the neck."}]},
  {idea:"The heavy leather jacket goes on you, not in the suitcase. Underneath, just a T-shirt for KL.",
-  trick:"Pull the zip halfway down, so the white T-shirt shows at the neck.",
-  mix:[{n:"Half-zip + white tee", pick:1, zip:1, pl:"plane walk", top:[TE,"a-half","a-leather"], b:"a-light", s:"a-runner", a:XF, why:"The half-zip is warm on the plane, and you can open it when it gets hot. Take it off before landing, because the white T-shirt is all you need in KL. The boots and the long coat go in the suitcase."},
+  trick:"Leave the leather open and pull the zip halfway down, so the silver zips show and the black T-shirt sits underneath.",
+  mix:[{n:"Black zip + black tee", pick:1, pl:"plane walk", top:["h-btee","a-zip","a-leather"], b:"a-light", s:"a-runner", a:XF, why:"All black on top and the lightest jeans below. The zip jacket opens all the way, so it's easy to take off when the plane gets hot. In KL, the black T-shirt is all you need. The boots and the long coat go in the suitcase."},
+   {n:"Half-zip + white tee", zip:1, pl:"plane walk", top:[TE,"a-half","a-leather"], b:"a-light", s:"a-runner", a:XF, why:"The half-zip is warm on the plane, and you can open it when it gets hot. Take it off before landing, because the white T-shirt is all you need in KL. The boots and the long coat go in the suitcase."},
    {n:"Hoodie + black tee", pl:"plane walk", top:["h-btee","a-hood","a-leather"], b:"a-light", s:"a-runner", a:XF, why:"The hoodie is soft for the flight, and the hood makes a good pillow. Take it off before landing, because the black T-shirt is all you need in KL. The boots and the long coat go in the suitcase."},
-   {n:"Leather + hoodie", pl:"plane", top:[TE,"a-hood","a-leather"], b:"a-bjean", s:"a-boot", a:XF, why:"The hood makes a good pillow on the flight, and wearing the boots frees more space in the suitcase."},
    {n:"Leather + denim shirt", pl:"plane walk", top:[TE,"a-denim","a-leather"], b:"a-bjean", s:"a-runner", a:XF, why:"The easy one, and the shirt works open over the T-shirt in KL."},
    {n:"Coat + hoodie", pl:"plane walk", top:[TE,"a-hood","a-coat"], b:"a-blue", s:"a-runner", a:XF, why:"Only if the long coat turns out heavier than the leather jacket, or the suitcase won't close. The coat takes more space."}]}
 ];
@@ -283,7 +283,7 @@ const HER = [
    {n:"Coat + grey cardigan", pl:"shrine smart", top:[T1,WR,"w-grey","w-coat"], b:"w-cream", s:"w-boot", a:XG, why:"Calm greys and cream in front of the red. Warmer than the belted jacket."},
    {n:"Check + brown polo", pl:"shrine smart", top:[T1,"w-polo","w-check"], b:"w-wide", s:"w-boot", a:XG, why:"Brown checks, a dark brown polo and dark trousers. A warm one for a cold morning."}]},
  {idea:"The flight outfit again, now with the long coat. Easy layers that come off one by one.",
-  pair:"Blue jeans on both of you, his pale and hers darker, with a white T-shirt showing at the neck. His black leather and half-zip stand out next to her taupe coat and grey cardigan.",
+  pair:"Blue jeans on both of you, his pale and hers darker. He's all black on top, so her taupe coat and grey cardigan are the soft part.",
   trick:"Wear the coat on the plane, so there's more room in the suitcase for shopping.",
   mix:[{n:"Coat + grey cardigan", fit:1, pl:"plane walk", top:[TW,"w-grey","w-coat"], b:"w-bjean", s:"w-run", a:XF, why:"The softest one for the flight. Take the cardigan off before landing, because the T-shirt is all you need in KL."},
    {n:"Coat + blue shirt", y:1, pl:"plane walk", top:[WR,"w-blue","w-coat"], b:"w-indigo", s:"w-run", a:XF, why:"Soft shoes for the flight. Wearing the coat leaves more room for shopping."},
