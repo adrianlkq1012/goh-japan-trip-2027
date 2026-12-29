@@ -208,8 +208,9 @@ const HIM = [
    {n:"Brown + denim shirt", pl:"shrine smart", top:[TE,"a-denim","a-brown"], b:"a-trouser", s:"a-boot", a:XB, why:"Blue between two browns. Buttoned up, the shirt is smart enough for the farewell dinner."},
    {n:"Henley + brown trousers", pl:"shrine smart", top:[TE,"a-henley","a-brown"], b:"a-trouser", s:"a-boot", a:XB, why:"Black between two browns. Open the top two buttons, so the white T-shirt shows at the neck."}]},
  {idea:"The heavy leather jacket goes on you, not in the suitcase. Underneath, just a T-shirt for KL.",
-  mix:[{n:"Hoodie + black tee", pick:1, pl:"plane walk", top:["h-btee","a-hood","a-leather"], b:"a-light", s:"a-runner", a:XF, why:"The hoodie is soft for the flight, and the hood makes a good pillow. Take it off before landing, because the black T-shirt is all you need in KL. The boots and the long coat go in the suitcase."},
-   {n:"Leather + half-zip", y:3, pl:"plane walk", top:[TE,"a-half","a-leather"], b:"a-blue", s:"a-runner", a:XF, why:"Your photo outfit with the leather jacket. Soft shoes for the flight. The boots and the long coat go in the suitcase."},
+  trick:"Pull the zip halfway down, so the white T-shirt shows at the neck.",
+  mix:[{n:"Half-zip + white tee", pick:1, zip:1, pl:"plane walk", top:[TE,"a-half","a-leather"], b:"a-light", s:"a-runner", a:XF, why:"The half-zip is warm on the plane, and you can open it when it gets hot. Take it off before landing, because the white T-shirt is all you need in KL. The boots and the long coat go in the suitcase."},
+   {n:"Hoodie + black tee", pl:"plane walk", top:["h-btee","a-hood","a-leather"], b:"a-light", s:"a-runner", a:XF, why:"The hoodie is soft for the flight, and the hood makes a good pillow. Take it off before landing, because the black T-shirt is all you need in KL. The boots and the long coat go in the suitcase."},
    {n:"Leather + hoodie", pl:"plane", top:[TE,"a-hood","a-leather"], b:"a-bjean", s:"a-boot", a:XF, why:"The hood makes a good pillow on the flight, and wearing the boots frees more space in the suitcase."},
    {n:"Leather + denim shirt", pl:"plane walk", top:[TE,"a-denim","a-leather"], b:"a-bjean", s:"a-runner", a:XF, why:"The easy one, and the shirt works open over the T-shirt in KL."},
    {n:"Coat + hoodie", pl:"plane walk", top:[TE,"a-hood","a-coat"], b:"a-blue", s:"a-runner", a:XF, why:"Only if the long coat turns out heavier than the leather jacket, or the suitcase won't close. The coat takes more space."}]}
@@ -282,7 +283,7 @@ const HER = [
    {n:"Coat + grey cardigan", pl:"shrine smart", top:[T1,WR,"w-grey","w-coat"], b:"w-cream", s:"w-boot", a:XG, why:"Calm greys and cream in front of the red. Warmer than the belted jacket."},
    {n:"Check + brown polo", pl:"shrine smart", top:[T1,"w-polo","w-check"], b:"w-wide", s:"w-boot", a:XG, why:"Brown checks, a dark brown polo and dark trousers. A warm one for a cold morning."}]},
  {idea:"The flight outfit again, now with the long coat. Easy layers that come off one by one.",
-  pair:"Soft grey on top and blue jeans on both of you. His jeans are pale and hers are darker, and his black leather stands out next to her taupe coat.",
+  pair:"Blue jeans on both of you, his pale and hers darker, with a white T-shirt showing at the neck. His black leather and half-zip stand out next to her taupe coat and grey cardigan.",
   trick:"Wear the coat on the plane, so there's more room in the suitcase for shopping.",
   mix:[{n:"Coat + grey cardigan", fit:1, pl:"plane walk", top:[TW,"w-grey","w-coat"], b:"w-bjean", s:"w-run", a:XF, why:"The softest one for the flight. Take the cardigan off before landing, because the T-shirt is all you need in KL."},
    {n:"Coat + blue shirt", y:1, pl:"plane walk", top:[WR,"w-blue","w-coat"], b:"w-indigo", s:"w-run", a:XF, why:"Soft shoes for the flight. Wearing the coat leaves more room for shopping."},
@@ -392,9 +393,9 @@ const mixOf = (who, j, c, b, s, a) => a === X0 ? {n:"Your mix", own:1, flat:1, t
 // ---- Flat lay: every piece at its real size (in cm) on a 200 cm wide table ----
 const OF_OFF = /glove/;
 // The necklace shows when the collar is open and there is no crew neck under it: the henley or an Oxford, with the V-neck Heattech or bare skin. neck:1 on an outfit means it is worn on top of the T-shirt or knit
-// Layers under the middle one that you can still see, from the outside in: a collar or roll-neck always shows, a T-shirt only under something that opens at the neck. The vest shows when the jacket is open
+// Layers under the middle one that you can still see, from the outside in: a collar or roll-neck always shows, a T-shirt only under something that opens at the neck (zip:1 = the half-zip is worn half open). The vest shows when the jacket is open
 const peeks = (o, who) => { const T = o.top.filter(x => !/thermal/.test(x)), c = mainTop(o, who), out = T.includes("a-vest") ? ["a-vest"] : [];
-  for (let k = T.indexOf(c) - 1; k >= 0; k--){ const shut = /a-(knit|half)|roll/.test(T[k + 1]), tee = /tee/.test(T[k]); if (shut && tee) break; out.push(T[k]); if (shut) break; } return out; };
+  for (let k = T.indexOf(c) - 1; k >= 0; k--){ const shut = !(o.zip && T[k + 1] === "a-half") && /a-(knit|half)|roll/.test(T[k + 1]), tee = /tee/.test(T[k]); if (shut && tee) break; out.push(T[k]); if (shut) break; } return out; };
 const neckShows = top => /oxford/.test(top.join()) && !/tee|h-thermal/.test(top.join()) || top.includes("a-henley") && !/tee|h-thermal|a-(half|zip)/.test(top.join());
 let ofWho = localStorage.getItem("gjo-who") || "him", ofDay = 0, ofIn = false, ofSel = null, ofOwn = null, ofAll = false, ofBy = "weather", ofAllY = 0;
 // The mix chosen for each day is saved on the phone: a number, or the four pieces of an own mix
