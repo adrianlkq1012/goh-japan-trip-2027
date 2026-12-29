@@ -171,6 +171,27 @@ body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system
 .ck-hd{display:flex;gap:10px;align-items:flex-start;padding:12px;cursor:pointer;width:100%;background:none;border:0;font:inherit;color:inherit;text-align:left}
 .ck-box{flex:0 0 24px;height:24px;border-radius:7px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;margin-top:1px}
 .ck-it.done .ck-box{background:#16a34a;border-color:#16a34a;color:#fff}
+.ck-row{display:flex;align-items:flex-start}.ck-row .ck-hd{padding-left:0;flex:1;min-width:0}
+.ck-tick{flex:0 0 46px;display:flex;justify-content:center;padding:12px 0 14px;border:0;background:none;color:inherit;font:inherit;align-self:stretch;cursor:pointer}
+.ck-tick:not(:disabled) .ck-box{border-color:var(--muted)}.ck-it.done .ck-tick .ck-box{border-color:#16a34a}.ck-tick:disabled{cursor:default}
+.ck-tick .ck-box{transition:transform .12s,background-color .15s}.ck-tick:not(:disabled):active .ck-box{transform:scale(.88)}.ck-it.busy .ck-box{opacity:.45}
+#ckdlg{border:0;border-radius:20px;padding:18px 16px 14px;width:min(360px,calc(100vw - 28px));background:var(--card);color:var(--text);box-shadow:0 12px 44px rgba(0,0,0,.4);color-scheme:light dark}
+#ckdlg::backdrop{background:rgba(0,0,0,.55)}
+#ckdlg h2{margin:0;font-size:19px;font-weight:650;line-height:1.25}#ckdlg p{margin:4px 0 0;font-size:13px;color:var(--muted);line-height:1.45}
+#ckdlg label,#ckdlg legend{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:14px 2px 6px;padding:0}
+#ckdlg input[type=time],#ckdlg input[type=password]{display:block;width:100%;min-width:0;height:50px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--text);font:17px/1.2 -apple-system,system-ui,sans-serif;padding:0 14px;-webkit-appearance:none;appearance:none;text-align:left}
+#ckdlg input::-webkit-date-and-time-value{text-align:left}#ckdlg input[type=password]{letter-spacing:.2em}
+#ckdlg input:focus-visible{outline:2px solid var(--blue);outline-offset:-1px}
+.ckd-two{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.ckd-two>div{min-width:0}.ckd-two.one{grid-template-columns:1fr}
+.ckd-pax{display:flex;align-items:center;justify-content:space-between;height:50px;border:1px solid var(--line);border-radius:14px;background:var(--bg);overflow:hidden}
+.ckd-pax button{width:46px;height:100%;border:0;background:none;color:var(--text);font-size:22px;cursor:pointer}.ckd-pax output{font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
+#ckdlg fieldset{border:0;margin:14px 0 0;padding:0;min-width:0}
+.ckd-o{display:flex!important;align-items:center;gap:10px;margin:0 0 6px!important;padding:10px 12px!important;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--text)!important;font-size:15px!important;min-height:46px;cursor:pointer}
+.ckd-o input{accent-color:#16a34a;width:20px;height:20px;margin:0;flex:none}.ckd-o:has(:checked){border-color:#16a34a}
+.ckd-err{color:#dc2626!important;font-weight:600;margin-top:10px!important}@media (prefers-color-scheme:dark){.ckd-err{color:#fca5a5!important}}
+.ckd-go,.ckd-no{display:block;width:100%;min-height:50px;border:0;border-radius:14px;font:650 16px -apple-system,system-ui,sans-serif;cursor:pointer}
+.ckd-go{margin-top:16px;background:var(--text);color:var(--bg)}.ckd-go:disabled{opacity:.55}.ckd-no{min-height:44px;margin-top:4px;background:none;color:var(--muted);font-weight:600;font-size:15px}.ckd-no.un{color:#dc2626}
+@media (prefers-color-scheme:dark){.ckd-no.un{color:#fca5a5}}
 .ck-t{flex:1;min-width:0}
 .ck-t b{display:block;font-weight:600;line-height:1.3}
 .ck-it.done .ck-t b{color:var(--muted)}
@@ -328,7 +349,7 @@ html,body{height:100%}
 .fab{width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:var(--text);box-shadow:0 2px 10px rgba(0,0,0,.2);font-size:19px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
 .fab.on{color:#1a73e8}
 .fab small{font-size:10px;font-weight:700}
-.toast{position:absolute;z-index:600;left:50%;top:calc(62px + env(safe-area-inset-top));transform:translateX(-50%);background:rgba(20,20,20,.85);color:#fff;font-size:13px;padding:8px 14px;border-radius:999px;max-width:88vw;text-align:center;pointer-events:none;opacity:0;transition:opacity .25s}
+.toast{position:fixed;z-index:600;left:50%;top:calc(62px + env(safe-area-inset-top));transform:translateX(-50%);background:rgba(20,20,20,.85);color:#fff;font-size:13px;padding:8px 14px;border-radius:999px;max-width:88vw;text-align:center;pointer-events:none;opacity:0;transition:opacity .25s}
 .toast.on{opacity:1}
 #sheet{position:absolute;z-index:700;left:0;right:0;bottom:0;height:50%;background:var(--bg);border-radius:20px 20px 0 0;box-shadow:0 -4px 22px rgba(0,0,0,.2);display:flex;flex-direction:column;transition:height .32s cubic-bezier(.2,.8,.2,1);will-change:height}
 #sheet.drag{transition:none}
@@ -429,7 +450,9 @@ html,body{height:100%}
 <body>
 <div class="wrap" id="ckwrap" hidden>
   <div id="ckview"></div>
+  <dialog id="ckdlg" aria-labelledby="ckdh"></dialog>
 </div>
+<div class="toast" id="toast" role="status"></div>
 <div class="wrap" id="ofwrap" hidden>
   <div id="ofview"></div>
 </div>
@@ -460,7 +483,6 @@ html,body{height:100%}
   <div id="map"></div>
   <div class="topbar"><div class="brand">🗻 <b>Goh Japan Trip 2027</b><span>View only</span></div><button type="button" class="sun" id="sun" aria-expanded="false"><span></span><dl hidden></dl></button></div>
   <div class="fabs"><button class="fab" id="me" aria-label="Show where I am" title="Show where I am">➤</button><button class="fab" id="fit" aria-label="Show the whole day" title="Show the whole day">⤢</button></div>
-  <div class="toast" id="toast"></div>
   <section id="sheet">
     <a class="recbtn" id="recbtn" href="#expense" hidden>＋ Record expense<i id="recn" hidden></i></a>
     <div class="grab" id="grab" aria-label="Drag to resize"><i></i></div>
@@ -577,7 +599,8 @@ async function load(){
 function build(data, cached){
   DAYS = data.days.map(d => ({...d, stops: data.stops.filter(s => s.Day === d.Day && s.Lat && s.Lng)
     .map(s => ({...s, lat: +s.Lat, lng: +s.Lng, opts: opts(s)}))}));
-  CHECK = (data.check || []).filter(c => c.Item);
+  CHECK = (data.check || []).filter(c => c.Item).map(c => { const o = ckNew.get(ckKey(c)); return o && Date.now() - o.at < 18e4 ? {...c, ...o.v} : c; });
+  linkBookings();
   ALTS = (data.alts || []).filter(a => a.Place && a.Lat && a.Lng).map(a => ({...a, lat: +a.Lat, lng: +a.Lng}));
   FLIGHTS = (data.flights || []).filter(f => f.Flight && f.Departs && f.Arrives);
   drawChecklist();
@@ -1030,8 +1053,37 @@ document.getElementById("me").onclick = () => {
 document.getElementById("fit").onclick = () => { closeCard(); fitDay(true); };
 
 // ---- Checklist page (#checklist) ------------------------------------------------
-// Read-only. Source: the "Checklist" tab. Status "Done" or "Booked" ticks an item;
-// the Booking cell holds "Label: value" lines shown as the green booking details box.
+// Source: the "Checklist" tab. Status "Done" or "Booked" ticks an item; the Booking cell
+// holds "Label: value" lines shown as the green booking details box. The family can tick
+// items here: TICK_URL is a small script in that sheet, and the family code is checked
+// there, never here. Empty TICK_URL = the boxes can only be read.
+const TICK_URL = "";
+const ckKey = c => c.Day + "|" + c.Item;
+const ckNew = new Map(JSON.parse(localStorage.getItem("gjx-cknew") || "[]").filter(x => Date.now() - x[1].at < 18e4)); // what this phone just saved, used until Google's copy has caught up
+const ckGot = c => ({time: (/^Time booked:\s*(\d\d:\d\d)/m.exec(c.Booking || "") || [])[1] || "", pax: (/^Pax:\s*(\d+)/m.exec(c.Booking || "") || [])[1] || ""});
+// The stop a checklist item belongs to: the same day first, else the first match on any day
+function ckStop(c){
+  const hit = d => c.Stop && d ? d.stops.findIndex(s => s.Place.toLowerCase().includes(c.Stop.toLowerCase())) : -1;
+  let di = DAYS.findIndex(d => d.Day === c.Day), si = hit(DAYS[di]);
+  if (si < 0){ di = DAYS.findIndex(d => hit(d) >= 0); si = hit(DAYS[di]); }
+  return {di, si, st: si >= 0 ? DAYS[di].stops[si] : null};
+}
+const ckOpts = c => { const {st} = ckStop(c); return /^(Book|Decide)$/.test(c.Type) && st ? st.opts.map(o => { const m = /^Option\s+([A-Z])\s*[·:-]?\s*(.*)$/.exec(o.label) || [, "", o.label]; return {id: m[1], n: m[2]}; }) : []; };
+// A booking ticked on the checklist also shows as Booked on the plan
+function linkBookings(){
+  DAYS.forEach(d => d.stops.forEach(s => { s.food0 ??= s.Food || ""; s.Food = s.food0; }));
+  CHECK.forEach(c => {
+    const {time, pax} = ckGot(c), {st} = ckStop(c), off = /^skipped$/i.test(c.Status || "");
+    if (!st || !isDone(c) || !(c.Type === "Book" || time) || /^Booked:/m.test(st.food0)) return;
+    const say = "Booked: " + ([pax && pax + " pax", time && "at " + time].filter(Boolean).join(" ") || "ticked on the checklist"), pick = ckPick(c);
+    let sec = "", put = off; const out = [];
+    st.Food.split("\n").forEach(l => { const o = /^Option ([A-Z])\b/.exec(l); if (o) sec = o[1];
+      const line = /^(Book|Reserve):/.exec(l), here = !pick || !sec || sec === pick;
+      if (line && here && !put){ out.push(say); put = true; } else if (!line || line[1] !== "Book") out.push(l); });
+    if (!put) out.push(say);
+    st.Food = out.filter(Boolean).join("\n");
+  });
+}
 const CKTYPES = {"Book":"p-book","Buy":"p-buy","To do":"p-do","Decide":"p-decide"};
 // Chosen (column K) holds the picked option letter, e.g. "A". A Decide item is done once a letter is chosen.
 const ckPick = c => (c.Chosen || "").trim().toUpperCase().replace(/^OPTION\s*/, "");
@@ -1043,7 +1095,7 @@ function drawChecklist(){
   const left = k => CHECK.filter(c => !isDone(c) && c.Type === k).length;
   const sections = [["pre", "Before you fly", "by Mon 1 Feb"]].concat(DAYS.filter(d => d.Day !== "0").map(d => [d.Day, "Day " + d.Day + " · " + d.Title, fmtDate(d.Date)]));
   const show = c => ckFilter === "All" || (ckFilter === "Done" ? isDone(c) : !isDone(c) && c.Type === ckFilter);
-  let h = '<div class="ck-top"><a class="ck-back" href="#">‹ Back to the plan</a></div><h1>Trip checklist</h1><p class="ck-sub">Everything to book, buy and sort out, day by day. Tap an item for details.</p>' +
+  let h = '<div class="ck-top"><a class="ck-back" href="#">‹ Back to the plan</a></div><h1>Trip checklist</h1><p class="ck-sub">Everything to book, buy and sort out, day by day. ' + (TICK_URL ? "Tap a box to tick it, or an item for details." : "Tap an item for details.") + '</p>' +
     '<div class="ck-prog"><b>' + done + " of " + tot + ' done</b><div class="ck-bar"><i style="width:' + (tot ? done / tot * 100 : 0) + '%"></i></div><div class="ck-nums">' +
     Object.entries(CKTYPES).map(([k, cl]) => left(k) ? '<span class="pill ' + cl + '">' + left(k) + " " + (k === "To do" ? "to do" : "to " + k.toLowerCase()) + "</span>" : "").join("") + '<span class="pill p-ok">' + done + " done</span></div></div>" +
     '<div class="ck-f">' + ["All", "Book", "Buy", "To do", "Decide", "Done"].map(f => '<button data-ckf="' + f + '"' + (f === ckFilter ? ' class="on"' : "") + ">" + f + "</button>").join("") + "</div>";
@@ -1058,20 +1110,16 @@ function drawChecklist(){
     its.forEach(({c, i}) => {
       const dn = isDone(c), cl = CKTYPES[c.Type] || "p-do";
       const bk = (c.Booking || "").split("\n").map(l => l.trim()).filter(Boolean);
-      // "See on the plan": the matching stop on the same day, else the first match on any day (for "Before you fly" items)
-      const hit = (d) => c.Stop ? d.stops.findIndex(s => s.Place.toLowerCase().includes(c.Stop.toLowerCase())) : -1;
-      let di = DAYS.findIndex(d => d.Day === day), si = di >= 0 ? hit(DAYS[di]) : -1;
-      if (si < 0){ di = DAYS.findIndex(d => hit(d) >= 0); si = di >= 0 ? hit(DAYS[di]) : -1; }
+      const {di, si, st} = ckStop(c), pick = ckPick(c), bookedIt = /^booked$/i.test(c.Status || ""), got = ckGot(c);
       // The stop's options (Book and Decide items only). Picked one is ticked; the others are crossed out.
-      const st = si >= 0 ? DAYS[di].stops[si] : null, pick = ckPick(c), bookedIt = /^booked$/i.test(c.Status || "");
       const os = /^(Book|Decide)$/.test(c.Type) && st && st.opts.length ? st.opts : [];
       const optHtml = os.length ? '<span class="ck-opts">' + os.map(o => {
         const m = /^Option\s+([A-Z])\s*[·:-]?\s*(.*)$/.exec(o.label) || [, "", o.label], on = pick && m[1] === pick;
         return '<span class="ck-o' + (on ? " on" : pick ? " out" : "") + '"><i>' + esc(m[1] || "•") + "</i>" + esc(m[2]) + (on ? '<em>' + (bookedIt ? "✓ Chosen · Booked" : "✓ Chosen") + "</em>" : "") + "</span>";
       }).join("") + "</span>" : "";
-      const pillTxt = !dn ? esc(c.Type) : /^skipped$/i.test(c.Status || "") ? "Not needed" : c.Type === "Book" ? "✓ Booked" : c.Type === "Decide" && pick ? "✓ Chosen: Option " + esc(pick) : "✓ Done";
-      h += '<div class="ck-it' + (dn ? " done" : "") + '" id="ck' + i + '"><button class="ck-hd" data-cko="' + i + '"><span class="ck-box">' + (dn ? "✓" : "") + '</span><span class="ck-t"><b>' + esc(ampm(c.Item)) + "</b>" + (c.Detail ? "<small>" + esc(ampm(c.Detail)) + "</small>" : "") + optHtml +
-        '<span class="pill ' + (dn ? "p-ok" : cl) + '">' + pillTxt + '</span></span><span class="chev">⌄</span></button><div class="ck-body">' +
+      const pillTxt = !dn ? esc(c.Type) : /^skipped$/i.test(c.Status || "") ? "Not needed" : (c.Type === "Book" ? "✓ Booked" : c.Type === "Decide" && pick ? "✓ Chosen: Option " + esc(pick) : "✓ Done") + (got.time ? " · " + ampm(got.time) : "") + (got.pax ? " · " + got.pax + " pax" : "");
+      h += '<div class="ck-it' + (dn ? " done" : "") + '" id="ck' + i + '"><div class="ck-row"><button type="button" class="ck-tick" data-cktick="' + i + '" aria-pressed="' + dn + '" aria-label="' + (dn ? "Untick: " : "Tick: ") + esc(c.Item) + '"' + (TICK_URL ? "" : " disabled") + '><span class="ck-box">' + (dn ? "✓" : "") + '</span></button><button class="ck-hd" data-cko="' + i + '"><span class="ck-t"><b>' + esc(ampm(c.Item)) + "</b>" + (c.Detail ? "<small>" + esc(ampm(c.Detail)) + "</small>" : "") + optHtml +
+        '<span class="pill ' + (dn ? "p-ok" : cl) + '">' + pillTxt + '</span></span><span class="chev">⌄</span></button></div><div class="ck-body">' +
         (bk.length ? '<div class="ck-det"><h4>✓ Booking details</h4>' + bk.map(l => { const k = l.indexOf(":"); return k > 0 && k < 22 ? "<div><b>" + esc(l.slice(0, k)) + "</b><span>" + esc(ampm(l.slice(k + 1).trim())) + "</span></div>" : "<div><b></b><span>" + esc(ampm(l)) + "</span></div>"; }).join("") + "</div>" : "") +
         (c.How ? '<p class="ck-how">' + esc(ampm(c.How)) + "</p>" : "") + '<div class="btns">' +
         (c.Link ? '<a class="btn' + (dn ? "" : " go") + '" target="_blank" rel="noopener" href="' + esc(c.Link) + '">' + (c.Type === "Book" ? "🔗 Book / open in Google Maps" : "🔗 Open link") + "</a>" : "") +
@@ -1083,12 +1131,75 @@ function drawChecklist(){
   v.innerHTML = h;
 }
 document.addEventListener("click", e => {
-  const q = e.target.closest("[data-ckf],[data-cko],[data-ckgo]"); if (!q) return;
+  const q = e.target.closest("[data-ckf],[data-cko],[data-ckgo],[data-cktick]"); if (!q) return;
+  if (q.dataset.cktick){ ckTap(CHECK[+q.dataset.cktick]); return; }
   if (q.dataset.ckf){ ckFilter = q.dataset.ckf; drawChecklist(); return; }
   if (q.dataset.cko){ document.getElementById("ck" + q.dataset.cko).classList.toggle("open"); return; }
   e.preventDefault(); const [di, si] = q.dataset.ckgo.split(",").map(Number);
   location.hash = ""; route(); show(di); openStop(si);
 });
+// Ticking: ask for the family code once per phone, then a window for bookings and choices
+const ckDlg = document.getElementById("ckdlg");
+async function ckCall(body){
+  const c = new AbortController(), t = setTimeout(() => c.abort(), 30000);
+  try { // sent as plain text on purpose, like the expense form
+    const r = await fetch(TICK_URL, {method: "POST", body: JSON.stringify({passcode: exGet("ck", ""), ...body}), signal: c.signal});
+    if (!r.ok) throw r.status;
+    return await r.json();
+  } finally { clearTimeout(t); }
+}
+function ckAsk(html, go){ // small window; go() returns an error text to show, or nothing to close it
+  ckDlg.innerHTML = '<form autocomplete="off">' + html + '<p class="ckd-err" role="alert" hidden></p><div class="ckd-b"></div></form>';
+  const f = ckDlg.firstChild, err = f.querySelector(".ckd-err"), b = f.querySelector(".ckd-go");
+  f.querySelector(".ckd-b").append(...f.querySelectorAll(".ckd-go,.ckd-no"));
+  const run = async un => { b.disabled = true; err.hidden = true; const say = await go(f, un); b.disabled = false; if (say){ err.textContent = say; err.hidden = false; } else ckDlg.close(); };
+  f.onsubmit = e => { e.preventDefault(); if (!b.disabled) run(false); };
+  f.onclick = e => { const n = e.target.closest("[data-step],[data-no],[data-un]"); if (!n) return;
+    if (n.dataset.step){ const o = f.querySelector("output"); o.value = Math.min(20, Math.max(1, +o.value + +n.dataset.step)); }
+    else if ("un" in n.dataset){ if (!b.disabled) run(true); } else ckDlg.close(); };
+  if (!ckDlg.open) ckDlg.showModal();
+}
+ckDlg.addEventListener("click", e => { if (e.target === ckDlg) ckDlg.close(); });
+function ckCode(then, why){
+  ckAsk('<h2 id="ckdh">Family code</h2><p>' + esc(why || "Type it once to tick the checklist. This phone will remember it.") + '</p><label for="ckdc">Code</label><input id="ckdc" type="password" inputmode="numeric" autocomplete="off" required><button class="ckd-go" type="submit">Continue</button><button class="ckd-no" type="button" data-no>Cancel</button>', async f => {
+    exSet("ck", f.querySelector("input").value.trim());
+    try { const r = await ckCall({action: "hello"}); if (r.ok){ setTimeout(then, 0); return; } exSet("ck", ""); f.querySelector("input").select(); return r.message; }
+    catch (e) { exSet("ck", ""); return "Can’t reach the checklist. Check your signal and try again."; }
+  });
+}
+async function ckSave(c, v){ // returns an error text, or nothing when saved
+  const i = CHECK.indexOf(c); document.getElementById("ck" + i)?.classList.add("busy");
+  let say = "";
+  try {
+    const r = await ckCall({action: "tick", day: c.Day, item: c.Item, ...v});
+    if (r.ok){
+      const now = CHECK.find(x => ckKey(x) === ckKey(c)) || c; Object.assign(now, r.item); ckNew.set(ckKey(c), {at: Date.now(), v: r.item}); exSet("cknew", [...ckNew]);
+      try { const d = JSON.parse(localStorage.getItem("gjt27")); d.check.filter(x => ckKey(x) === ckKey(c)).forEach(x => Object.assign(x, r.item)); localStorage.setItem("gjt27", JSON.stringify(d)); } catch (e) {}
+      linkBookings(); toBook(); show(current, true);
+    } else { say = r.message; if (r.code === "passcode"){ exSet("ck", ""); say = "The family code has changed. Tap the box again to type the new one."; } }
+  } catch (e) { say = "Not saved. Check your signal and try again."; }
+  const open = [...document.querySelectorAll(".ck-it.open")].map(x => x.id); drawChecklist(); open.forEach(id => document.getElementById(id)?.classList.add("open"));
+  return say;
+}
+function ckTap(c){
+  if (!TICK_URL || !c || document.querySelector(".ck-it.busy")) return;
+  if (!exGet("ck", "")) return ckCode(() => ckTap(c));
+  const dn = isDone(c), os = ckOpts(c).filter(o => o.id);
+  if (c.Type !== "Book" && !(c.Type === "Decide" && os.length)) return ckSave(c, {done: !dn}).then(say => toast(say || (dn ? "Unticked" : "✓ Ticked")));
+  const got = ckGot(c), pick = ckPick(c), txt = c.Item + " " + (c.Detail || ""), book = c.Type === "Book", size = (/\bfor (\d+)\b/.exec(txt) || [])[1];
+  const ask = book || !/no booking needed/i.test(txt), pax = !book || !!size || !!got.pax;
+  const time = got.time || (book && !dn ? (/\b\d\d:\d\d\b/.exec(txt) || [""])[0] : "");
+  ckAsk('<h2 id="ckdh">' + (book ? dn ? "Change the booking" : "Booked it?" : "Which one?") + "</h2><p>" + esc(ampm(c.Item)) + "</p>" +
+    (os.length ? "<fieldset><legend>" + (book ? "Which one did you book?" : "Your choice") + "</legend>" + os.map(o => '<label class="ckd-o"><input type="radio" name="o" value="' + esc(o.id) + '"' + (o.id === pick ? " checked" : "") + " required>" + esc(o.id + " · " + o.n) + "</label>").join("") + "</fieldset>" : "") +
+    (ask ? '<div class="ckd-two' + (pax ? "" : " one") + '"><div><label for="ckdt">' + (book ? "Time booked" : "Time, if you booked") + '</label><input id="ckdt" type="time" value="' + time + '"></div>' +
+      (pax ? '<div><label>Pax</label><div class="ckd-pax"><button type="button" data-step="-1" aria-label="One less">−</button><output>' + (got.pax || size || 6) + '</output><button type="button" data-step="1" aria-label="One more">+</button></div></div>' : "") + "</div>" : "") +
+    '<button class="ckd-go" type="submit">' + (book ? "Save booking" : "Save") + "</button>" + (dn ? '<button class="ckd-no un" type="button" data-un>' + (book ? "Not booked any more" : "Clear this choice") + "</button>" : "") + '<button class="ckd-no" type="button" data-no>Cancel</button>',
+    async (f, un) => {
+      const t = f.querySelector("[type=time]")?.value || "", o = f.querySelector("[name=o]:checked")?.value || "", p = f.querySelector("output")?.value || "";
+      const say = await ckSave(c, un ? {done: false} : {done: true, pick: o, time: t, pax: book || t ? p : ""});
+      if (!say) toast(un ? "Unticked" : "✓ Saved"); return say;
+    });
+}
 // ---- Alternatives page (#alternatives) -------------------------------------------
 // Read-only. Source: the "Alternatives" tab: places we looked at but didn't pick, kept as a Plan B.
 // Columns: Day | For | Place | Note | Lat | Lng | Tag | Photo | Photo credit | Food
