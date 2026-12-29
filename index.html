@@ -387,13 +387,15 @@ html,body{height:100%}
 }
 /* Record expense (#expense): same beige and brown look as the planner */
 .topbar{flex-direction:column;align-items:flex-start;gap:8px}
-.recbtn{pointer-events:auto;text-decoration:none;background:#4e3d34;color:#efe6da;font-weight:700;font-size:13px;letter-spacing:.04em;padding:12px 16px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
-.recbtn[hidden]{display:none}
+.recbtn{position:absolute;left:10px;bottom:calc(100% + 12px);white-space:nowrap;transition:opacity .2s;text-decoration:none;background:#4e3d34;color:#efe6da;font-weight:700;font-size:13px;letter-spacing:.04em;padding:12px 16px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.recbtn[hidden]{display:none}.full .recbtn{opacity:0;pointer-events:none}
+@media (min-width:900px){.recbtn{left:calc(100% + 12px);bottom:24px}}
+@media (max-width:899px) and (max-height:600px){.sunopen .recbtn{opacity:0;pointer-events:none}}
 .sun{pointer-events:auto;border:0;background:var(--card);color:var(--text);font:inherit;font-size:13px;text-align:left;border-radius:20px;padding:0 14px 0 11px;box-shadow:0 2px 10px rgba(0,0,0,.18);cursor:pointer;font-variant-numeric:tabular-nums}
 .sun>span{display:flex;align-items:center;gap:7px;min-height:40px;font-weight:600}.sun>span i{font-style:normal;font-size:17px;line-height:1}.sun small{font-size:12px;font-weight:500;color:var(--muted)}
 .sun dl{display:grid;grid-template-columns:auto auto;gap:5px 18px;margin:0;padding:8px 0 12px;border-top:1px solid var(--line)}.sun dl[hidden]{display:none}.sun dt{color:var(--muted)}.sun dd{margin:0;text-align:right;font-weight:600}.sun dl p{grid-column:1/-1;margin:2px 0 0;font-size:12px;color:var(--muted)}
 .recbtn i{font-style:normal;background:#efe6da;color:#4e3d34;border-radius:999px;padding:1px 7px;margin-left:6px}
-.hasrec .toast{top:calc(118px + env(safe-area-inset-top))}
+.hasrec .toast{top:calc(116px + env(safe-area-inset-top))}
 #expwrap{position:fixed;inset:0;z-index:2000;overflow:auto;background:#e3d9cd;color:#1f2e2e;color-scheme:light}
 #expwrap[hidden],#expwrap [hidden]{display:none!important}
 .ex{max-width:520px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom))}
@@ -450,10 +452,11 @@ html,body{height:100%}
 </div></div>
 <div id="mainwrap">
   <div id="map"></div>
-  <div class="topbar"><div class="brand">🗻 <b>Goh Japan Trip 2027</b><span>View only</span></div><a class="recbtn" id="recbtn" href="#expense" hidden>＋ RECORD EXPENSE<i id="recn" hidden></i></a><button type="button" class="sun" id="sun" aria-expanded="false"><span></span><dl hidden></dl></button></div>
+  <div class="topbar"><div class="brand">🗻 <b>Goh Japan Trip 2027</b><span>View only</span></div><button type="button" class="sun" id="sun" aria-expanded="false"><span></span><dl hidden></dl></button></div>
   <div class="fabs"><button class="fab" id="me" aria-label="Show where I am" title="Show where I am">➤</button><button class="fab" id="fit" aria-label="Show the whole day" title="Show the whole day">⤢</button></div>
   <div class="toast" id="toast"></div>
   <section id="sheet">
+    <a class="recbtn" id="recbtn" href="#expense" hidden>＋ RECORD EXPENSE<i id="recn" hidden></i></a>
     <div class="grab" id="grab" aria-label="Drag to resize"><i></i></div>
     <div class="chips" id="chips"></div>
     <div class="sc" id="sc">
@@ -789,7 +792,7 @@ function mapLight(){
   box.firstChild.innerHTML = "<i>" + i + "</i>" + s;
   box.lastChild.innerHTML = [["Sunrise", up], ["Golden light from", down - 60], ["Sunset", down], ["Dark by", down + 27]].map(r => "<dt>" + r[0] + "</dt><dd>" + hhmm(r[1]) + "</dd>").join("") + "<p>Today in Tokyo, Japan time</p>";
 }
-document.getElementById("sun").onclick = e => { const b = e.currentTarget, open = b.lastChild.hidden; b.lastChild.hidden = !open; b.setAttribute("aria-expanded", open); };
+document.getElementById("sun").onclick = e => { const b = e.currentTarget, open = b.lastChild.hidden; b.lastChild.hidden = !open; b.setAttribute("aria-expanded", open); document.body.classList.toggle("sunopen", open); };
 mapLight();
 map.attributionControl.setPosition("topleft");
 const layer = L.layerGroup().addTo(map);
@@ -801,7 +804,7 @@ let pins = [], sel = -1, listScroll = 0;
 // ---- Bottom sheet: peek / half / full ----------------------------------------
 const SNAP = {peek: () => 168, half: () => Math.round(innerHeight * .5), full: () => innerHeight - 70 - (parseInt(getComputedStyle(document.documentElement).getPropertyValue("--sat")) || 0)};
 let snap = "half";
-function setSnap(n){ snap = n; if (wide()){ sheet.style.height = ""; return; } sheet.style.height = SNAP[n]() + "px"; document.querySelector(".fabs").style.opacity = n === "full" ? 0 : 1; }
+function setSnap(n){ snap = n; document.body.classList.toggle("full", n === "full" && !wide()); if (wide()){ sheet.style.height = ""; return; } sheet.style.height = SNAP[n]() + "px"; document.querySelector(".fabs").style.opacity = n === "full" ? 0 : 1; }
 const sheetH = () => wide() ? 0 : sheet.getBoundingClientRect().height;
 (function dragSheet(){
   let y0 = null, h0 = 0, moved = false, t0 = 0;
@@ -826,7 +829,7 @@ const sheetH = () => wide() ? 0 : sheet.getBoundingClientRect().height;
   addEventListener("resize", () => setSnap(snap));
 })();
 // Map framing that leaves room for the sheet (bottom on phones, left on laptops)
-const pad = () => wide() ? {paddingTopLeft:[450, 70], paddingBottomRight:[40, 40]} : {paddingTopLeft:[30, 70], paddingBottomRight:[30, sheetH() + 24]};
+const pad = () => wide() ? {paddingTopLeft:[450, 70], paddingBottomRight:[40, 40]} : {paddingTopLeft:[30, 70], paddingBottomRight:[30, sheetH() + 60]};
 function fitDay(animate){
   const d = DAYS[current]; if (!d) return;
   const pts = d.stops.flatMap(s => [[s.lat, s.lng]].concat(s.opts.map(o => [o.lat, o.lng])));
