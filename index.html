@@ -572,7 +572,7 @@ const toMin = t => { const m = /^(\d{1,2}):(\d{2})$/.exec(t || ""); return m ? +
 // Times are stored as 24-hour "HH:MM" in the sheet and shown as 12-hour AM/PM
 const hhmm = n => { const h = Math.floor(n / 60) % 24; return ((h + 11) % 12 + 1) + ":" + String(n % 60).padStart(2, "0") + (h < 12 ? " AM" : " PM"); };
 // Any 24-hour time inside free text (notes, food info, subtitles) shown as AM/PM too
-const ampm = txt => String(txt ?? "").replace(/\b([01]?\d|2[0-3]):([0-5]\d)\b/g, (_, h, m) => hhmm(+h * 60 + +m));
+const ampm = txt => String(txt ?? "").replace(/\b([01]?\d|2[0-3]):([0-5]\d)\b(?!\s*[AP]M\b)/g, (_, h, m) => hhmm(+h * 60 + +m));
 // Booking reminder: a Food line "Book: ..." = still to book, "Booked: ..." = done
 const bookState = s => /^Booked:/m.test(s.Food || "") ? "booked" : /^Book:/m.test(s.Food || "") ? "book" : "";
 const t12 = t => toMin(t) != null ? hhmm(toMin(t)) : (t || "");
@@ -870,9 +870,11 @@ const sheetH = () => wide() ? 0 : sheet.getBoundingClientRect().height;
 })();
 // Map framing that leaves room for the sheet (bottom on phones, left on laptops)
 const pad = () => wide() ? {paddingTopLeft:[450, 70], paddingBottomRight:[40, 40]} : {paddingTopLeft:[30, 70], paddingBottomRight:[30, sheetH() + 60]};
+let mapWaiting = false; // the map is hidden behind the checklist or another page: frame it once it shows
 function fitDay(animate){
   const d = DAYS[current]; if (!d) return;
   const pts = d.stops.flatMap(s => [[s.lat, s.lng]].concat(s.opts.map(o => [o.lat, o.lng])));
+  if (!map.getContainer().clientWidth){ mapWaiting = true; map.setView(pts[0] || [35.68, 139.76], 11, {animate:false}); return; }
   if (!pts.length){ map.setView(d["Weather lat"] ? [+d["Weather lat"], +d["Weather lng"]] : [35.68, 139.76], 11); return; }
   if (pts.length === 1){ flyTo(pts[0], 15, animate); return; }
   map.flyToBounds(pts, {...pad(), maxZoom:16, animate: !!animate, duration:.8});
@@ -1073,10 +1075,12 @@ const TICK_URL = "https://script.google.com/macros/s/AKfycbw-K9BcQwTtFcn1LiXQA9R
 const ckKey = c => c.Day + "|" + c.Item;
 const ckNew = new Map(JSON.parse(localStorage.getItem("gjx-cknew") || "[]").filter(x => Date.now() - x[1].at < 18e4)); // what this phone just saved, used until Google's copy has caught up
 const ckGot = c => ({time: (/^Time booked:\s*(\d\d:\d\d)/m.exec(c.Booking || "") || [])[1] || "", pax: (/^Pax:\s*(\d+)/m.exec(c.Booking || "") || [])[1] || ""});
-// The stop a checklist item belongs to: the same day first, else the first match on any day
+// The stop a checklist item belongs to: the same day first, else the first match on any day.
+// "9|Narita Airport T1" in the Stop column = look on Day 9 first (for a place that is on more than one day)
 function ckStop(c){
-  const hit = d => c.Stop && d ? d.stops.findIndex(s => s.Place.toLowerCase().includes(c.Stop.toLowerCase())) : -1;
-  let di = DAYS.findIndex(d => d.Day === c.Day), si = hit(DAYS[di]);
+  const m = /^(\d+)\|(.+)$/.exec(c.Stop || ""), name = (m ? m[2] : c.Stop || "").trim().toLowerCase();
+  const hit = d => name && d ? d.stops.findIndex(s => s.Place.toLowerCase().includes(name)) : -1;
+  let di = DAYS.findIndex(d => d.Day === (m ? m[1] : c.Day)), si = hit(DAYS[di]);
   if (si < 0){ di = DAYS.findIndex(d => hit(d) >= 0); si = hit(DAYS[di]); }
   return {di, si, st: si >= 0 ? DAYS[di].stops[si] : null};
 }
@@ -1340,7 +1344,10 @@ function route(){
   document.getElementById("ofwrap").hidden = !of;
   document.getElementById("mainwrap").hidden = ck || alt || of;
   if (of) ofStrip();
-  if (ck || alt || of) window.scrollTo(0, 0); else setTimeout(() => { map.invalidateSize(); setSnap(snap); }, 0);
+  if (ck || alt || of) window.scrollTo(0, 0); else {
+    map.invalidateSize({pan:false}); if (mapWaiting){ mapWaiting = false; fitDay(false); }
+    setTimeout(() => { map.invalidateSize(); setSnap(snap); }, 0);
+  }
 }
 window.addEventListener("hashchange", route);
 let CHECK = [], ALTS = [], FLIGHTS = [];
