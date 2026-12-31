@@ -120,6 +120,11 @@ body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system
 .food div.book{background:#dc2626;color:#fff;border-radius:8px;padding:6px 8px;margin:2px 0 4px;border-top:0}
 .food div.book b{color:#fff}
 .food div.book.ok{background:#16a34a}
+.food button.book{display:grid;grid-template-columns:78px 1fr;gap:8px;width:100%;margin:2px 0 4px;padding:8px;border:0;border-radius:8px;background:#16a34a;color:#fff;font:inherit;line-height:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s ease-out}
+.food button.book b{color:#fff}
+.food button.book em{grid-column:1/-1;display:flex;align-items:center;justify-content:center;min-height:40px;border-radius:8px;background:#fff;color:#166534;font-style:normal;font-weight:700}
+.food button.book:active{transform:scale(.98)}
+.food button.book:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .tobook{margin:8px 0 0;background:#fee2e2;color:#991b1b;border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.5}
 .tobook a{color:inherit;font-weight:600}
 @media (prefers-color-scheme: dark){.tobook{background:#450a0a;color:#fecaca}}
@@ -465,9 +470,9 @@ html,body{height:100%}
 <body>
 <div class="wrap" id="ckwrap" hidden>
   <div id="ckview"></div>
-  <dialog id="ckdlg" aria-labelledby="ckdh"></dialog>
-  <dialog id="cfdlg" aria-labelledby="cfh"></dialog>
 </div>
+<dialog id="ckdlg" aria-labelledby="ckdh"></dialog>
+<dialog id="cfdlg" aria-labelledby="cfh"></dialog>
 <div class="toast" id="toast" role="status"></div>
 <div class="wrap" id="ofwrap" hidden>
   <div id="ofview"></div>
@@ -541,12 +546,14 @@ const shareTag = f => { const r = shareList(f); return !r.length ? "" : r.every(
 // Booking rules: Food lines "Rule: ..." (one per rule) become one box on the plan and on the checklist
 const ruleList = f => String(f || "").split("\n").filter(l => /^Rule:/.test(l)).map(l => l.slice(5).trim());
 const ruleBox = r => r.length ? '<div class="rules"><h4>📋 Booking rules</h4><ul>' + r.map(x => "<li>" + esc(ampm(x)) + "</li>").join("") + "</ul></div>" : "";
-function foodBox(f){
+// cf = the checklist item whose booking confirmation the green Booked box opens (none = a plain box)
+function foodBox(f, cf){
   if (!f) return "";
   const rules = ruleBox(ruleList(f)); f = f.split("\n").filter(l => !/^Rule:/.test(l)).join("\n");
   const shares = shareList(f);
   const rows = f.split("\n").filter(Boolean).map(l => { if (/^Option [A-Z]\b/.test(l)){ const sh = shares.find(x => x.o === l[7]); return "<h5>" + esc(l) + (sh ? sharePill(sh.ok) : "") + "</h5>"; }
     const bk = /^(Book|Booked):\s*(.*)$/.exec(l);
+    if (bk && bk[1] === "Booked" && cf) return '<button type="button" class="book" data-ckcfk="' + esc(ckKey(cf)) + '"><b>✅ Booked</b><span>' + esc(ampm(bk[2])) + "</span><em>🎫 Show booking confirmation</em></button>";
     if (bk) return '<div class="book' + (bk[1] === "Booked" ? " ok" : "") + '"><b>' + (bk[1] === "Booked" ? "✅ Booked" : "📅 Book") + "</b><span>" + esc(ampm(bk[2])) + "</span></div>"; const i = l.indexOf(":"); return i > 0 && i < 16 ? "<div><b>" + esc(l.slice(0, i)) + "</b><span>" + esc(ampm(l.slice(i + 1).trim())) + "</span></div>" : "<div><b></b><span>" + esc(ampm(l)) + "</span></div>"; });
   return '<div class="food"><h4>🍽 Food info</h4>' + rows.join("") + "</div>" + rules;
 }
@@ -1031,7 +1038,7 @@ function openStop(k){
     (imgs.length ? '<div class="pics">' + gallery(imgs, photoCaps(s), s.Place) + "</div>" : "") +
     (stayMin(s) != null && toMin(s.Time) != null ? '<div class="timing">' + (stayMin(s) > 0 ? "<span>Arrive<b>" + esc(t12(s.Time)) + "</b>" + os.filter(o => o.arr != null).map(o => "<small>Option " + esc(optLetter(o)) + ": " + hhmm(o.arr) + "</small>").join("") + "</span><span>Spend about<b>" + dur(stayMin(s)) + "</b></span><span>Leave by<b>" + hhmm(leaveAt(s)) + "</b>" + own.map(l => "<small>" + esc(l.o.label.split("·")[0].trim()) + ": " + hhmm(l.lv) + "</small>").join("") + os.filter(o => o.out != null).map(o => "<small>Option " + esc(optLetter(o)) + ": " + hhmm(o.out) + "</small>").join("") + "</span>" : "<span>Leave at<b>" + esc(t12(s.Time)) + "</b></span>") + "</div>" : "") +
     flightsOn(d).filter(([f]) => f.Stop && s.Place.includes(f.Stop)).map(([f, arr]) => flightHtml(f, arr)).join("") +
-    '<div class="getthere"></div>' + (s.Note ? '<p class="note">' + esc(ampm(s.Note)) + "</p>" : "") + foodBox(s.Food) + '<div class="btns">' +
+    '<div class="getthere"></div>' + (s.Note ? '<p class="note">' + esc(ampm(s.Note)) + "</p>" : "") + foodBox(s.Food, ckBooked(s)) + '<div class="btns">' +
     (prev ? (os.length ? ways.map(l => '<a class="btn go" target="_blank" rel="noopener" href="' + dir(l.o, l.m, l.from) + '">🧭 Directions to ' + esc(l.o.label) + " from " + esc(l.from.name || nice(prev.Place)) + "</a>").join("")
       : '<a class="btn go" target="_blank" rel="noopener" href="' + dir(s, m, from) + '">🧭 Directions from ' + esc(prev.opts.length && ways.some(l => l.via) ? prev.opts[0].label : nice(prev.Place)) + "</a>" + ways.filter(l => l.via).map(l => '<a class="btn go" target="_blank" rel="noopener" href="' + dir(s, l.m, l.from) + '">🧭 Directions from ' + esc(l.from.label) + "</a>").join("")) : "") +
     (os.length ? os.map(o => '<a class="btn" target="_blank" rel="noopener" href="' + dir(o, o.mode || m) + '">📍 ' + esc(o.label.split("·")[0].trim()) + " from where I am</a>").join("")
@@ -1102,6 +1109,8 @@ function ckStop(c){
   return {di, si, st: si >= 0 ? DAYS[di].stops[si] : null};
 }
 const ckOpts = c => { const {st} = ckStop(c); return /^(Book|Decide)$/.test(c.Type) && st ? st.opts.map(o => { const m = /^Option\s+([A-Z])\s*[·:-]?\s*(.*)$/.exec(o.label) || [, "", o.label]; return {id: m[1], n: m[2]}; }) : []; };
+// The booked checklist item for a stop: its confirmation opens from the green box on the plan
+const ckBooked = s => TICK_URL ? CHECK.find(c => isDone(c) && !/^skipped$/i.test(c.Status || "") && (c.Type === "Book" || ckGot(c).time) && ckStop(c).st === s) : null;
 // A booking ticked on the checklist also shows as Booked on the plan
 function linkBookings(){
   DAYS.forEach(d => d.stops.forEach(s => { s.food0 ??= s.Food || ""; s.Food = s.food0; }));
@@ -1166,7 +1175,8 @@ function drawChecklist(){
   v.innerHTML = h;
 }
 document.addEventListener("click", e => {
-  const q = e.target.closest("[data-ckf],[data-cko],[data-ckgo],[data-cktick],[data-ckcf]"); if (!q) return;
+  const q = e.target.closest("[data-ckf],[data-cko],[data-ckgo],[data-cktick],[data-ckcf],[data-ckcfk]"); if (!q) return;
+  if (q.dataset.ckcfk){ cfOpen(CHECK.find(c => ckKey(c) === q.dataset.ckcfk)); return; }
   if (q.dataset.ckcf){ cfOpen(CHECK[+q.dataset.ckcf]); return; }
   if (q.dataset.cktick){ ckTap(CHECK[+q.dataset.cktick]); return; }
   if (q.dataset.ckf){ ckFilter = q.dataset.ckf; drawChecklist(); return; }
