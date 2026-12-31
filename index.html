@@ -209,6 +209,15 @@ body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system
 .ck-t .pill{margin-top:6px;font-size:11px;padding:1px 8px}
 .ck-it .chev{margin-top:2px}
 .ck-it.open .chev{transform:rotate(180deg)}
+#cfdlg{border:0;padding:0;margin:0;width:100vw;max-width:none;height:100dvh;max-height:none;background:#fff;color:#1d1d1b;color-scheme:light;overflow:auto;overscroll-behavior:contain}
+.cf{display:flex;flex-direction:column;min-height:100%;max-width:640px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom))}
+.cf-top{display:flex;align-items:flex-start;gap:10px}.cf-top h2{flex:1;min-width:0;margin:9px 0 0;font-size:19px;font-weight:650;line-height:1.25;text-wrap:balance}.cf-top small{display:block;margin-top:2px;font-size:14px;font-weight:500;color:#6b6a64}
+.cf-x{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:#f1f0ec;color:#1d1d1b;font-size:18px;cursor:pointer}
+.cf-ja{margin:12px 0 0;padding:12px 14px;border-radius:14px;background:#dcfce7;color:#14532d;font-size:19px;font-weight:650;line-height:1.4}.cf-ja small{display:block;margin-top:3px;font-size:13px;font-weight:500}
+.cf-pics{flex:1;margin-top:12px}.cf-pics img{display:block;width:100%;height:auto;border-radius:12px;outline:1px solid rgba(0,0,0,.12);outline-offset:-1px;margin-bottom:12px}
+.cf-msg{margin:0;padding:28px 10px;text-align:center;color:#6b6a64;font-size:15px;line-height:1.5;text-wrap:pretty}
+.cf-add{display:flex;align-items:center;justify-content:center;min-height:48px;border:1px solid #e6e4dc;border-radius:14px;font-size:15px;font-weight:600;cursor:pointer}.cf-add:has(:focus-visible){outline:2px solid #1d4ed8}.cf-add.off{opacity:.5;pointer-events:none}
+.cf-add input{position:absolute;opacity:0;width:1px;height:1px}
 .ck-body{display:none;border-top:1px solid var(--line);padding:12px}
 .ck-it.open .ck-body{display:block}
 .ck-how{font-size:13px;margin:0 0 10px;white-space:pre-line}
@@ -454,6 +463,7 @@ html,body{height:100%}
 <div class="wrap" id="ckwrap" hidden>
   <div id="ckview"></div>
   <dialog id="ckdlg" aria-labelledby="ckdh"></dialog>
+  <dialog id="cfdlg" aria-labelledby="cfh"></dialog>
 </div>
 <div class="toast" id="toast" role="status"></div>
 <div class="wrap" id="ofwrap" hidden>
@@ -1138,7 +1148,8 @@ function drawChecklist(){
         '<span class="pill ' + (dn ? "p-ok" : cl) + '">' + pillTxt + '</span></span><span class="chev">⌄</span></button></div><div class="ck-body">' +
         (bk.length ? '<div class="ck-det"><h4>✓ Booking details</h4>' + bk.map(l => { const k = l.indexOf(":"); return k > 0 && k < 22 ? "<div><b>" + esc(l.slice(0, k)) + "</b><span>" + esc(ampm(l.slice(k + 1).trim())) + "</span></div>" : "<div><b></b><span>" + esc(ampm(l)) + "</span></div>"; }).join("") + "</div>" : "") +
         (c.How ? '<p class="ck-how">' + esc(ampm(c.How)) + "</p>" : "") + '<div class="btns">' +
-        (c.Link ? '<a class="btn' + (dn ? "" : " go") + '" target="_blank" rel="noopener" href="' + esc(c.Link) + '">' + (c.Type === "Book" ? "🔗 Book / open in Google Maps" : "🔗 Open link") + "</a>" : "") +
+        (TICK_URL && dn && !/^skipped$/i.test(c.Status || "") && (c.Type === "Book" || got.time) ? '<button type="button" class="btn go" data-ckcf="' + i + '">🎫 Show booking confirmation</button>' : "") +
+        (c.Link ? '<a class="btn' + (dn ? "" : " go") + '" target="_blank" rel="noopener" href="' + esc(c.Link) + '">' + (c.Type !== "Book" ? "🔗 Open link" : /google\.[a-z.]+\/maps/.test(c.Link) ? "🔗 Book / open in Google Maps" : "🔗 Open the booking page") + "</a>" : "") +
         (c.Phone ? '<a class="btn" href="tel:' + esc(c.Phone.replace(/[^\d+]/g, "")) + '">📞 Call</a>' : "") +
         (si >= 0 ? '<a class="btn" href="#" data-ckgo="' + di + "," + si + '">📍 See on the plan</a>' : "") + "</div></div></div>";
     });
@@ -1147,7 +1158,8 @@ function drawChecklist(){
   v.innerHTML = h;
 }
 document.addEventListener("click", e => {
-  const q = e.target.closest("[data-ckf],[data-cko],[data-ckgo],[data-cktick]"); if (!q) return;
+  const q = e.target.closest("[data-ckf],[data-cko],[data-ckgo],[data-cktick],[data-ckcf]"); if (!q) return;
+  if (q.dataset.ckcf){ cfOpen(CHECK[+q.dataset.ckcf]); return; }
   if (q.dataset.cktick){ ckTap(CHECK[+q.dataset.cktick]); return; }
   if (q.dataset.ckf){ ckFilter = q.dataset.ckf; drawChecklist(); return; }
   if (q.dataset.cko){ document.getElementById("ck" + q.dataset.cko).classList.toggle("open"); return; }
@@ -1216,6 +1228,61 @@ function ckTap(c){
       if (!say) toast(un ? "Unticked" : "✓ Saved"); return say;
     });
 }
+// Booking confirmations: pictures in a private Drive folder, sent by the same script only with the
+// family code. Nothing private is ever in this page or its sheet. Once opened, a copy stays on the
+// phone (cache "gjx-conf") so it still opens at the restaurant with no signal.
+const cfDlg = document.getElementById("cfdlg");
+let cfNow = null;
+const cfUrl = c => "confirmation/" + encodeURIComponent(ckKey(c));
+async function cfKept(c, imgs){ // read the copy on this phone, or save a new one
+  try { const box = await caches.open("gjx-conf");
+    if (imgs) return await box.put(cfUrl(c), new Response(JSON.stringify(imgs)));
+    const r = await box.match(cfUrl(c)); return r ? await r.json() : [];
+  } catch (e) { return []; }
+}
+function cfDraw(imgs, msg){
+  const box = cfDlg.querySelector(".cf-pics"), ok = (imgs || []).filter(x => /^image\/(png|jpeg|webp)$/.test(x.type) && /^[\w+/=]+$/.test(x.data));
+  cfDlg.querySelector(".cf-ja").hidden = !ok.length;
+  box.innerHTML = ok.map(x => '<img alt="Booking confirmation" src="data:' + x.type + ";base64," + x.data + '">').join("") + (msg ? '<p class="cf-msg">' + esc(msg) + "</p>" : "");
+}
+async function cfOpen(c){
+  if (!c) return;
+  if (!exGet("ck", "")) return ckCode(() => cfOpen(c), "Booking confirmations are private. Type it once and this phone will remember it.");
+  cfNow = c;
+  cfDlg.innerHTML = '<div class="cf"><div class="cf-top"><h2 id="cfh">' + esc(c.Item.split(" · ")[0]) + "<small>" + esc(ampm(c.Item.split(" · ").slice(1).join(" · "))) + '</small></h2><button type="button" class="cf-x" data-cfx aria-label="Close">✕</button></div>' +
+    '<p class="cf-ja" lang="ja" hidden>予約しています。こちらが予約の確認画面です。<small lang="en">“We have a booking. This is our confirmation.”</small></p>' +
+    '<div class="cf-pics" aria-live="polite"></div><label class="cf-add"><span>＋ Add a screenshot</span><input type="file" accept="image/*"></label></div>';
+  if (!cfDlg.open) cfDlg.showModal();
+  cfDlg.scrollTop = 0;
+  const kept = await cfKept(c); if (cfNow !== c) return;
+  cfDraw(kept, kept.length ? "" : "Getting the confirmation…");
+  let r = null; try { r = await ckCall({action: "confirmation", day: c.Day, item: c.Item}); } catch (e) {}
+  if (r && r.ok) cfKept(c, r.images);
+  if (cfNow !== c || !cfDlg.open) return;
+  if (r && r.ok) return cfDraw(r.images, r.images.length ? "" : "No confirmation saved for this one yet. Add a screenshot of the booking email or page below.");
+  if (r && r.code === "passcode"){ exSet("ck", ""); cfDlg.close(); return ckCode(() => cfOpen(c), "The family code has changed. Type the new one."); }
+  if (!kept.length) cfDraw([], !r ? "Can’t reach it right now. Check your signal and try again." : r.code === "bad" ? "This needs the newest checklist script first." : r.message);
+}
+async function cfAdd(file){ // shrink it on the phone, then save it to the private folder
+  const c = cfNow, lab = cfDlg.querySelector(".cf-add"), say = t => { lab.firstChild.textContent = t; };
+  lab.classList.add("off"); say("Saving…");
+  let err = "";
+  try {
+    const im = new Image(), src = URL.createObjectURL(file);
+    try { im.src = src; await im.decode(); } finally { URL.revokeObjectURL(src); }
+    const k = Math.min(1, 1400 / im.naturalWidth, 3200 / im.naturalHeight), cv = document.createElement("canvas");
+    cv.width = Math.round(im.naturalWidth * k); cv.height = Math.round(im.naturalHeight * k);
+    const g = cv.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, cv.width, cv.height); g.drawImage(im, 0, 0, cv.width, cv.height);
+    const r = await ckCall({action: "addConfirmation", day: c.Day, item: c.Item, data: cv.toDataURL("image/jpeg", .85).split(",")[1]});
+    if (!r.ok) err = r.code === "bad" ? "This needs the newest checklist script first." : r.message;
+  } catch (e) { err = e.name === "EncodingError" ? "That file isn’t a picture. Try a screenshot." : "Not saved. Check your signal and try again."; }
+  if (cfNow !== c || !cfDlg.open) return toast(err || "✓ Confirmation saved");
+  lab.classList.remove("off"); say("＋ Add a screenshot"); cfDlg.querySelector("[type=file]").value = "";
+  if (err) return cfDraw(await cfKept(c), err);
+  cfOpen(c);
+}
+cfDlg.addEventListener("click", e => { if (e.target.closest("[data-cfx]")) cfDlg.close(); });
+cfDlg.addEventListener("change", e => { if (e.target.files && e.target.files[0]) cfAdd(e.target.files[0]); });
 // ---- Alternatives page (#alternatives) -------------------------------------------
 // Read-only. Source: the "Alternatives" tab: places we looked at but didn't pick, kept as a Plan B.
 // Columns: Day | For | Place | Note | Lat | Lng | Tag | Photo | Photo credit | Food
