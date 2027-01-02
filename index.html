@@ -420,17 +420,20 @@ html,body{height:100%}
 #card .getthere{margin:0 0 10px}
 #card .getthere .leg{margin:0;border-left:0;padding:8px 12px;background:var(--blue-bg);border-radius:12px;margin-bottom:6px}
 .foot{margin-bottom:10px}
+/* Laptops: the plan is a floating window at the bottom right, one thing in each other corner */
 @media (min-width:900px){
-  #sheet{top:0;bottom:0;left:0;right:auto;width:430px;height:auto!important;border-radius:0;box-shadow:4px 0 22px rgba(0,0,0,.15)}
+  #sheet{left:auto;right:18px;bottom:18px;width:430px;height:76%!important;min-height:min(520px,100% - 92px);max-height:calc(100% - 92px);border-radius:20px;box-shadow:0 2px 10px rgba(0,0,0,.18),0 12px 36px rgba(0,0,0,.2)}
   .grab{display:none}
-  #sheet .chips{padding-top:14px}
-  .topbar{left:442px}
+  #sheet .chips{padding-top:14px;scroll-padding:0 12px}
+  .sc{border-radius:0 0 20px 20px;scrollbar-width:thin}
+  .topbar{left:18px}
+  .fabs{flex-direction:row;right:18px}
 }
 /* Record expense (#expense): same look as the rest of the site */
 .topbar{flex-direction:column;align-items:flex-start;gap:8px}
 .recbtn{position:absolute;left:10px;bottom:calc(100% + 12px);white-space:nowrap;transition:opacity .2s;text-decoration:none;background:var(--text);color:var(--bg);font-weight:650;font-size:14px;padding:11px 16px 11px 13px;border:1.5px solid var(--bg);border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.25)}
 .recbtn[hidden]{display:none}.full .recbtn{opacity:0;pointer-events:none}
-@media (min-width:900px){.recbtn{left:calc(100% + 12px);bottom:24px}}
+@media (min-width:900px){.recbtn{position:fixed;left:18px;bottom:18px}}
 @media (max-width:899px) and (max-height:600px){.sunopen .recbtn{opacity:0;pointer-events:none}}
 .sun{pointer-events:auto;border:0;background:var(--card);color:var(--text);font:inherit;font-size:13px;text-align:left;border-radius:20px;padding:0 14px 0 11px;box-shadow:0 2px 10px rgba(0,0,0,.18);cursor:pointer;font-variant-numeric:tabular-nums}
 .sun>span{display:flex;align-items:center;gap:7px;min-height:40px;font-weight:600}.sun>span i{font-style:normal;font-size:17px;line-height:1}.sun small{font-size:12px;font-weight:500;color:var(--muted)}
@@ -892,8 +895,8 @@ const sheetH = () => wide() ? 0 : sheet.getBoundingClientRect().height;
     else if (sh0 <= 0 && sc.scrollTop <= 0 && dy > 50){ setSnap(snap === "full" ? "half" : "peek"); sy = null; } }, {passive:true});
   addEventListener("resize", () => setSnap(snap));
 })();
-// Map framing that leaves room for the sheet (bottom on phones, left on laptops)
-const pad = () => wide() ? {paddingTopLeft:[450, 70], paddingBottomRight:[40, 40]} : {paddingTopLeft:[30, 70], paddingBottomRight:[30, sheetH() + 60]};
+// Map framing that leaves room for the sheet (bottom on phones, right on laptops)
+const pad = () => wide() ? {paddingTopLeft:[50, 120], paddingBottomRight:[488, 80]} : {paddingTopLeft:[30, 70], paddingBottomRight:[30, sheetH() + 60]};
 let mapWaiting = false; // the map is hidden behind the checklist or another page: frame it once it shows
 function fitDay(animate){
   const d = DAYS[current]; if (!d) return;
@@ -905,7 +908,7 @@ function fitDay(animate){
 }
 function flyTo(ll, z, animate){ // put the point in the middle of the visible part of the map
   const size = map.getSize(), zoom = z ?? map.getZoom(), p = map.project(ll, zoom);
-  const visH = size.y - (wide() ? 0 : sheetH()), off = wide() ? L.point(-215, 0) : L.point(0, size.y / 2 - (70 + (visH - 70) / 2));
+  const visH = size.y - (wide() ? 0 : sheetH()), off = wide() ? L.point(224, 0) : L.point(0, size.y / 2 - (70 + (visH - 70) / 2));
   const c = map.unproject(p.add(off), zoom);
   animate === false ? map.setView(c, zoom) : map.flyTo(c, zoom, {duration:.7});
 }
